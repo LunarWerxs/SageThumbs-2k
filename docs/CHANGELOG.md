@@ -13,7 +13,7 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 
 **New**
 
-- **Each file type can have its own thumbnail corner: Windows' icon, the SageThumbs format mark, or nothing**
+- **Each file type can have its own thumbnail corner: Windows' icon, the SageThumbs format mark, or nothing** (#95)
 
 **Changed**
 
