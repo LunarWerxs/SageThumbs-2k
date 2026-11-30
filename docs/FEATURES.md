@@ -672,10 +672,18 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   plain text; never on a Microsoft Store app's own file icon, such as Notepad's on a `.txt`,
   which Windows draws from a PNG inside the app), or *nothing*. Picking either of the last two also stops Explorer painting over the
   corner, which the two separate switches this replaced could not guarantee. **The installer
-  asks this once on a first install**, and it is changeable here at any time. When the corner
+  asks this once on a first install**, and it is changeable here at any time. **One file type
+  can have a different corner**: on the File types page, right-click it and pick Windows' icon,
+  the format mark, nothing, or the same as Appearance (so PSD and AI can keep Photoshop's and
+  Illustrator's icons while everything else shows the mark). The Corner column shows each type
+  that has its own choice, and every extension of one format (`.jpg` and `.jpeg`, `.tif` and
+  `.tiff`) changes together. When the corner
   holds a SageThumbs format mark, **Format mark size** picks how big it is drawn (Small, the
   original, or Medium or Large for reading the format at a glance); it is a bigger share of a
-  small icon, so it stays readable there, and the same share of every thumbnail from 256 px up. Alongside it:
+  small icon, so it stays readable there, and the same share of every thumbnail from 256 px up. A
+  JPEG that stores a same-shape small copy of itself (an EXIF thumbnail) is drawn by Windows from
+  that copy in Large icons and smaller, before any thumbnail handler is asked, so those tiles carry
+  no mark; `st2k doctor "<file>"` says when a file is one of these. Alongside it:
   **paint a checkerboard behind transparent thumbnails** (off by default; Explorer normally
   shows the folder background through them), **its colours** (Automatic, Dark so white images
   stand out, or any two of your own from the Windows colour picker; the same colours draw the

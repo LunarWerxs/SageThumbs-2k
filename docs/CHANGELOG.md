@@ -7,6 +7,44 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 5.3.0
+
+**TL;DR**
+
+**New**
+
+- **Each file type can have its own thumbnail corner: Windows' icon, the SageThumbs format mark, or nothing**
+
+**Changed**
+
+- **`st2k doctor` explains a JPEG that shows no format mark in Large icons: Windows draws it from a small picture stored in the file**
+
+**Fixed**
+
+- **`st2k doctor` no longer reports a failure for camera RAW files (`.nef`, `.cr2`) that Explorer shows fine**
+
+**Everything in 5.3.0**
+
+- **Each file type can have its own thumbnail corner.** The corner choice on the Appearance page used to apply to every
+  format at once, so you could have the program's icon everywhere or the format mark everywhere. Now, on the File types
+  page, right-click one or more file types and pick what goes in their corner: Windows' file-type icon, the SageThumbs
+  format mark, nothing, or the same as Appearance. For example, PSD and AI files can keep Photoshop's and Illustrator's
+  icons while PNG, JPEG, WebP and CDR show the format mark. Thumbnails are drawn in both cases. A new Corner column shows
+  each file type that has its own choice. All the extensions of one format change together (`.jpg`, `.jpeg`, `.jpe` and
+  `.jfif`; `.tif` and `.tiff`), because Windows reads the corner icon once for all of them. A file type set to Windows'
+  icon also keeps its own program's thumbnails, so CorelDRAW can draw `.cdr` while every other format has the mark. When
+  two different formats belong to the same program (Windows Photos opens every camera RAW type) and one asks for the mark
+  while the other asks for Windows' icon, the second shows a bare corner, and `st2k doctor` lists each such program.
+- **`st2k doctor` explains a JPEG drawn without the format mark.** Many JPEGs carry a small copy of the photo inside the
+  file (an EXIF thumbnail). When that copy has the same shape as the photo and is big enough, Windows draws the tile
+  from it itself in Large icons and smaller, without asking any thumbnail program, so those tiles have no format mark
+  and look a little soft; Extra large icons shows the SageThumbs tile. `st2k doctor <file>` now says when a file is
+  one of these, the size of its stored copy, and which icon views it affects. There is nothing to repair.
+- **`st2k doctor` no longer fails camera RAW files that Explorer shows fine.** Its check of Explorer's own thumbnail
+  said "the shell returned NO thumbnail" for real `.nef` and `.cr2` files. Outside Explorer, Windows' first step on
+  those files (reading the small picture stored in them) fails, and Windows stopped there instead of going on to
+  SageThumbs as Explorer does. The check now asks again without that step and reports the thumbnail SageThumbs draws.
+
 ## 5.2.2
 
 **TL;DR**

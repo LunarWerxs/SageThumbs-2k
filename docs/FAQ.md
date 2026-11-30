@@ -95,6 +95,24 @@ desktop included.
 </details>
 
 <details>
+<summary><b>Some JPEGs show no format mark in Large icons, but do in Extra large icons</b></summary>
+
+Those JPEGs carry a small copy of the photo inside the file (an EXIF thumbnail, usually about
+160 pixels across). When that copy has the same shape as the photo, Windows draws Large icons and
+smaller straight from it, before it asks any thumbnail program, SageThumbs included. So those
+tiles have no format mark or checkerboard, and they look a little soft because the small copy is
+scaled up. Extra large icons needs a bigger picture than the copy, so Windows asks SageThumbs and
+the mark appears. A JPEG without such a copy, or whose copy has a different shape (common with
+cameras that store a 4:3 copy of a 3:2 photo), gets the mark at every size.
+
+This is how Windows' thumbnail cache works: no SageThumbs setting changes it, and rebuilding the
+thumbnail cache does not either. To check one file, run
+`st2k doctor "<the file>"`: its **Embedded thumbnail** line says when Windows draws the file
+itself, how big the stored copy is, and which icon views it affects.
+
+</details>
+
+<details>
 <summary><b>A video I rotated plays upright everywhere but shows sideways in the thumbnail</b></summary>
 
 That's fixed. Some editors write a rotation flag instead of re-encoding the pixels (for example
