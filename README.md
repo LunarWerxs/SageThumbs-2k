@@ -106,6 +106,7 @@ The original **SageThumbs** was a Windows legend. It made Explorer show thumbnai
 | 💬 **Send feedback** | A box in the About card mails a suggestion, bug report or format request straight to the developer: no GitHub account, no email address required (leave one only if you want a reply), just a tick promising you are not being a jerk. A failed send puts your text on the clipboard so nothing is lost |
 | ⌨️ **Keyboard & screen readers** | The Quick preview's caption toolbar and video controls are reachable with **Tab**, walked with the arrow keys and pressed with Enter or Space, with a visible focus ring; **Escape** returns to the content. Every category in the Settings nav rail reports its name and selected state, so Narrator and NVDA announce where you are |
 | 🔍 **True transparency** | Real premultiplied-ARGB alpha, so Explorer shows the folder background through a transparent PNG instead of a baked-in grey grid. Prefer the classic look? One switch puts the checkerboard back |
+| 🔲 **Your corner, per file type** | Choose what sits in each thumbnail's corner (Windows' file-type icon, the SageThumbs format mark, or nothing) separately for every format from Settings ▸ File types. PSD can keep Photoshop's icon while PNG and JPEG show the mark |
 
 <div align="center">
 <img src="assets/screenshots/preview1.png" alt="Windows Explorer showing real thumbnails for camera RAW, PSD, AVIF, OpenEXR, JPEG-XL, comics and more" width="840" />
