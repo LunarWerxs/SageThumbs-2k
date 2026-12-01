@@ -13,7 +13,6 @@ A **Windows 11** shell extension that adds Explorer thumbnails, a right-click im
 ![Formats](https://img.shields.io/badge/formats-435-2ea44f)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](#-license)
-[![CI](https://github.com/LunarWerxs/SageThumbs-2k/actions/workflows/ci.yml/badge.svg)](https://github.com/LunarWerxs/SageThumbs-2k/actions)
 [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
 
 <a href="https://sourceforge.net/projects/sagethumbs-2k/"><img src="https://a.fsdn.com/con/app/syndication/badge_img_direct/oss-rising-star/oss-rising-star/?variant_id=sf" alt="SourceForge Rising Star award" width="110" /></a>
@@ -231,9 +230,9 @@ Most thumbnail handlers are a weekend hack. This one's been put through the wrin
 - **Retro**: **pi1–pi3/pc1–pc3** (Atari ST DEGAS), **tny/tn1–tn3** (Atari ST Tiny), **koa/kla/fli** (Commodore 64), **ham/sham** (Amiga HAM), wbmp, otb, mtv, aai, avs, hrz, xwd, Sun raster, all read natively
 - **Icons**: ico, cur, **ani** (animated cursors), **icns** (Apple)
 - **Docs & audio**: pdf, **doc/docx/docm, xls/xlsx/xlsm/xlsb, ppt/pptx/pptm/ppsx** (MS Office), odt/ods/odp, **key/pages/numbers** (Apple iWork), **indd/indt** (InDesign), **vsd/vsdx/vsdm/vstx/vssx** (Visio), **pub** (Publisher), djvu, **txt/md/json/xml/log/csv/ini/reg/rtf/nfo/diz** (text, off by default) + mp3/flac/ogg/opus/m4a/wma/**dsf** (DSD)/ape/…
-- **Video**: mkv/mk3d/webm, mp4/m4v/lrv/mov, avi, wmv, flv, mpg/mpeg/m1v/m2v/mpv/mp2v/m2p, vob, 3gp/3g2, ts/m2ts/mts/m2t/trp, ogv, divx, …: a representative frame (30% in by default, adjustable in Settings) via the OS **Media Foundation** codecs, plus **FLV** (VP6 / Sorenson Spark), **HDR VP9** (Profile 2/3, 10- and 12-bit) and **MPEG-1/2** (VideoCD-era `.mpg`, bare `.m1v`/`.m2v`, DVD-style `.vob`, and MPEG-2 inside `.ts`/`.m2ts`/`.mts` recordings) decoded by SageThumbs itself in a short-lived helper process
+- **Video**: mkv/mk3d/webm, mp4/m4v/lrv/mov, avi, wmv, flv, mpg/mpeg/m1v/m2v/mpv/mp2v/m2p, vob, 3gp/3g2, ts/m2ts/mts/m2t/trp, ogv, divx, …: a representative frame (30% in by default, adjustable in Settings) via the OS **Media Foundation** codecs, plus **FLV** (VP6 / Sorenson Spark), **HDR VP9** (Profile 2/3, 10- and 12-bit), **MPEG-1/2** (VideoCD-era `.mpg`, bare `.m1v`/`.m2v`, DVD-style `.vob`, and MPEG-2 inside `.ts`/`.m2ts`/`.mts` recordings), **Apple ProRes** (422 Proxy to 4444 XQ, with transparency), **Hap**, **Resolume DXV3**, **QuickTime Animation** and PNG/TIFF-frame `.mov` decoded by SageThumbs itself in a short-lived helper process
 
-*(PostScript without an embedded raster preview and font-only ImageMagick coders are excluded for safety; PDF uses the in-box OS renderer. Video frames normally come from Windows' own Media Foundation codecs. Where Windows has no codec (FLV's VP6 and Sorenson Spark, VP9 Profile 2/3 HDR, 10-bit H.264, and MPEG-1/2 in program, elementary and transport streams), SageThumbs decodes the frame itself in a separate short-lived process, so a corrupt file costs one thumbnail rather than disturbing Explorer. Anything neither side can decode keeps its default icon.)*
+*(PostScript without an embedded raster preview and font-only ImageMagick coders are excluded for safety; PDF uses the in-box OS renderer. Video frames normally come from Windows' own Media Foundation codecs. Where Windows has no codec (FLV's VP6 and Sorenson Spark, VP9 Profile 2/3 HDR, 10-bit H.264, MPEG-1/2 in program, elementary and transport streams, and in `.mov` files Apple ProRes, Hap, Resolume DXV3, QuickTime Animation and PNG/TIFF frames), SageThumbs decodes the frame itself in a separate short-lived process, so a corrupt file costs one thumbnail rather than disturbing Explorer. Anything neither side can decode keeps its default icon.)*
 
 </details>
 
@@ -268,7 +267,7 @@ free download built and maintained by one person.
 <details>
 <summary><b>What are the system requirements?</b></summary>
 
-Windows 11, 64-bit. It ships as a native x64 installer, plus a separately built native ARM64
+Windows 10 or 11, 64-bit. It ships as a native x64 installer, plus a separately built native ARM64
 installer for Windows on Arm with the same format coverage. There's also a portable zip for
 per-user use with no admin rights. No other software is required: the installer bundles
 everything it needs, including the ImageMagick engine used for the more obscure formats.
