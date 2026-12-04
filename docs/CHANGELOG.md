@@ -7,6 +7,89 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 5.5.0
+
+**TL;DR**
+
+**Changed**
+
+- **Thumbnails of most picture formats are drawn faster**
+- **Thumbnails in network, cloud and synced folders need far fewer reads from Explorer**
+- **Big ZIP, CBZ, EPUB and APK archives get their thumbnails much faster**
+- **PDF and multi-page DjVu thumbnails read only the first page instead of the whole file**
+- **Video thumbnails that SageThumbs 2K decodes itself arrive faster**
+- **GIMP `.xcf` and OpenEXR thumbnails read far less of the file**
+- **The Windows 11 right-click menu opens faster with many files selected**
+- **Convert, Resize, Rotate, Compress and the other batch actions finish sooner on many files**
+- **Convert to JPEG and Compress to size use much less memory, and Compress to size gives a sharper picture**
+- **Combine to PDF keeps JPEG pages exactly as they are, with no second compression**
+- **Searchable PDFs and Combine to CBZ are faster, and Combine to CBZ needs half the temporary disk space**
+- **Copying or saving an HDR screenshot is several times faster**
+- **Quick Preview opens big code, log and CSV files and long animations faster, with less memory**
+- **Quick Preview's source view of a CSV, TSV or PSV file shows the file itself**
+- **Applying settings and Repair rewrite only the registry entries that changed**
+- **Rebuild thumbnail cache and Repair file associations are in the Basic view of Settings**
+
+**Fixed**
+
+- **An installed copy no longer draws nothing when another program, or an old portable copy, registered a thumbnailer for your account only**
+- **A silent or winget install refreshes Explorer's cached icons at your next sign-in**
+
+**Everything in 5.5.0**
+
+- **Thumbnails of most picture formats are drawn faster.** The decoders and the step that shrinks a picture to tile
+  size are now built for speed rather than size, and the shrink step itself was rewritten, so BMP, PNG, WebP, TIFF,
+  JPEG XL, SVG, DjVu and many other formats reach the screen sooner. HDR pictures are toned down to the screen with a
+  lookup table instead of a costly calculation per pixel. The pictures look the same as before.
+- **Thumbnails in network, cloud and synced folders need far fewer reads from Explorer.** Explorer hands each file to
+  SageThumbs 2K as a stream, and every small read used to be a separate round trip; reads are now gathered into larger
+  blocks, a movie's index is read once instead of twice, and the file's name and size are asked for once per thumbnail
+  instead of up to ten times. A file in a cloud folder that SageThumbs 2K draws itself no longer looks up the cloud
+  provider's settings first.
+- **Big ZIP, CBZ, EPUB and APK archives get their thumbnails much faster.** The list of pages comes from the archive's
+  table of contents instead of visiting every entry, and the cover is chosen without sorting every page name.
+- **PDF and multi-page DjVu thumbnails read only the first page instead of the whole file.** A large PDF or DjVu book
+  used to be read into memory in full, sometimes several copies of it, to draw page one.
+- **Video thumbnails that SageThumbs 2K decodes itself arrive faster.** AVIF, H.264 10-bit, VP9, MPEG-1/2, FLV, ProRes,
+  Hap, DXV and QuickTime frames are handed back from their helper process as plain pixels instead of being compressed
+  and uncompressed on the way.
+- **GIMP `.xcf` and OpenEXR thumbnails read far less of the file.** An `.xcf` with many layers no longer reads a full
+  megabyte per layer to find each layer's header, and OpenEXR, TIFF and camera RAW files are read in larger blocks.
+- **The Windows 11 right-click menu opens faster with many files selected.** The selection is examined once for the
+  whole menu instead of once per menu entry.
+- **Convert, Resize, Rotate, Compress and the other batch actions finish sooner on many files.** Each file is still
+  handled in a separate helper process, so a file that crashes the decoder fails alone, but helpers are now reused
+  across the batch instead of started once per file, and waiting for a helper no longer adds a delay to every file.
+- **Convert to JPEG and Compress to size use much less memory, and Compress to size gives a sharper picture.** A photo
+  without transparency is no longer copied twice to put it on a white background, metadata is carried into the new file
+  without writing it twice, and Compress to size scales the picture once to the right size instead of shrinking it in
+  up to eight steps.
+- **Combine to PDF keeps JPEG pages exactly as they are.** A plain JPEG page is placed in the PDF unchanged instead of
+  being decoded and compressed again, which is faster and loses no quality. Pages that need turning or colour handling
+  are converted as before.
+- **Searchable PDFs and Combine to CBZ are faster.** Text recognition reads each page's pixels directly and reuses one
+  recognition engine for the whole document, and Combine to CBZ writes the comic in one pass without a temporary copy.
+- **Copying or saving an HDR screenshot is several times faster.**
+- **Quick Preview opens big code, log and CSV files and long animations faster, with less memory.** Syntax colouring
+  no longer keeps a separate piece of text for every word, CSV files go straight into the table, and an animation
+  starts playing after its first frame and keeps only a few frames in memory at a time.
+- **Quick Preview's source view of a CSV, TSV or PSV file shows the file itself** rather than the table converted to
+  Markdown.
+- **Applying settings and Repair rewrite only the registry entries that changed.** They used to remove and write back
+  well over a thousand entries every time.
+- **Rebuild thumbnail cache and Repair file associations are in the Basic view of Settings**, on the Repair &
+  updates page beside Check for problems. They are the two fixes people reach for most, and they were only shown
+  with Advanced switched on.
+- **An installed copy no longer draws nothing when another program, or an old portable copy, registered a thumbnailer
+  for your account only.** Windows reads a thumbnailer registered for one account ahead of one registered for the whole
+  PC, so such a registration hid the installed copy for every file type it covered, while the portable copy, which
+  registers for your account itself, worked. Setup and Settings now clear a leftover portable registration and take
+  those file types back, remembering what was there. The next time Settings opens it asks once whether to keep it
+  that way: No gives them back, and Repair file associations takes them again. Uninstalling gives them back too.
+  `st2k doctor` reports both kinds of override.
+- **A silent or winget install refreshes Explorer's cached icons at your next sign-in.** Only the interactive install
+  offered to restart File Explorer, so after a silent one, files Explorer had already shown kept their plain icons.
+
 ## 5.4.0
 
 **TL;DR**

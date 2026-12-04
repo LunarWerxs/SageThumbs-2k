@@ -37,10 +37,25 @@ The three most common causes it finds:
 1. **Windows is set to "Always show icons, never thumbnails".** File Explorer, View, Options,
    View tab, untick it. A group policy can also force this on managed machines.
 2. **Another program took the file types.** Photo tools often claim `.jpg`, `.png` and RAW on
-   install. Fix it in Settings, Advanced, **Repair file associations**, which re-registers every
+   install. Fix it in Settings, Repair & updates, **Repair file associations**, which re-registers every
    format you have enabled and then clears the thumbnail cache.
 3. **Your antivirus quarantined the DLL during setup.** See
    [Antivirus and SmartScreen](#antivirus-and-smartscreen).
+
+</details>
+
+<details>
+<summary><b>The portable copy showed thumbnails, the installed one did not</b></summary>
+
+The installer registers SageThumbs 2K for the whole PC, and Windows reads a thumbnailer registered
+for your account alone ahead of that. Two things put one there: another program that installed
+for your account only, and an earlier portable copy that was deleted without being switched off
+first. The portable copy registers for your account itself, which is why it worked.
+
+Since 5.5.0, setup and Settings clear a leftover portable registration and take those file types
+back, remembering what was there. The next time Settings opens, it asks once whether to keep it
+that way; No hands them back to the other program, and Settings, Repair & updates, **Repair
+file associations** takes them again later. `st2k doctor` lists both under "Per-user overrides".
 
 </details>
 
@@ -88,8 +103,8 @@ Versions before 3.0.5 enlarged it to fill the tile, which is the difference most
 noticed. Colours can shift a little on a file that carries a colour profile, because SageThumbs
 honours the profile.
 
-To hand a format back to Windows: Settings, File types, untick it, then Settings, Advanced,
-**Rebuild thumbnail cache**. Windows draws that format again from the next browse, on the
+To hand a format back to Windows: Settings, File types, untick it, then Settings, Repair &
+updates, **Rebuild thumbnail cache**. Windows draws that format again from the next browse, on the
 desktop included.
 
 </details>
@@ -314,7 +329,7 @@ Scanners that judge what a program *does* (Kaspersky's among them) are a separat
 list, creates its scheduled tasks through `schtasks.exe`, or ends Explorer to restart it.
 
 If a scanner quarantines the DLL, thumbnails stop working and setup will tell you so. Allow the
-install folder, then run Settings, Advanced, **Repair file associations**. Reports of specific
+install folder, then run Settings, Repair & updates, **Repair file associations**. Reports of specific
 scanners flagging a release are welcome; we submit them.
 
 ---
@@ -344,7 +359,7 @@ Three things need registrations only an installer can make: the Explorer **previ
 <summary><b>I moved the folder and thumbnails stopped</b></summary>
 
 The registration records the exact path of the DLL, so moving the folder breaks it. Unregister
-before you move it, then register again in the new location (Settings, Advanced).
+before you move it, then register again in the new location (Settings, General).
 
 ---
 
@@ -368,7 +383,7 @@ Normal Windows uninstall (Settings, Apps). It removes the registrations too. Win
 thumbnails it cached while SageThumbs was installed; the uninstaller asks whether to clear that
 cache at the next restart (unticked keeps everything, and Windows' Disk Cleanup can clear it any
 time later). Unattended uninstalls leave it alone unless the command carries `/RESETTHUMBCACHE`.
-For the portable copy, unregister first (Settings, Advanced), then delete the folder.
+For the portable copy, unregister first (Settings, General), then delete the folder.
 
 ---
 
