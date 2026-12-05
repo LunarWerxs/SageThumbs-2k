@@ -71,9 +71,22 @@ File types.
 
 If it is one particular video, run `st2k doctor <that file>` and read the **Video codec** line.
 Video frames decode through the codecs Windows ships, and two things stop that: a codec Windows
-does not have (HEVC and AV1 are Store add-ons, and the doctor names the one to install), or an
-H.264 file in a profile the Windows decoder does not implement at all. 10-bit H.264 ("Hi10p",
-the usual format of anime encodes) is one of those, and SageThumbs decodes it itself. 4:4:4 and
+does not have, or an H.264 file in a profile the Windows decoder does not implement at all.
+HEVC (H.265: iPhone `.mov`, most phone `.mp4`, and `.ts` / `.m2ts` / `.mts` recordings) is an
+exception to the first: when Windows lacks the paid "HEVC Video Extensions", the Full install
+decodes a keyframe through the HEVC decoder inside its bundled ImageMagick instead, slower but
+with no add-on, 4:2:2, 4:4:4, monochrome and interlaced recordings included, and HEIC photos
+and HEIF image sequences (`.heics`) take the same route. Only the Compact install, which has no
+ImageMagick, still needs the Store extension for them. AV1 (`.mp4`, `.mkv`, `.webm`) is the
+other exception: without the free "AV1 Video Extension", SageThumbs decodes a keyframe with its
+own AV1 decoder, the one it uses for `.avif` pictures. The preview still needs the Store
+extension to play either kind of video. Dolby Vision HEVC takes the same route: profile 8
+files decode as the HDR10 picture underneath, and profile 5 files (whose picture comes out
+green on anything that ignores Dolby Vision) get their colours from the Dolby Vision data in
+the frame, which SageThumbs applies itself. Dolby Vision is Dolby's patented format; whether
+that part ships is the owner's decision. 10-bit H.264 ("Hi10p",
+the usual format of anime encodes) is one of those, and SageThumbs decodes it itself, in `.mkv`,
+`.mp4` and `.ts` / `.m2ts` / `.mts` files alike. 4:4:4 and
 4:2:2 colour, which some encoders write when asked for `yuv444p` or similar, are skipped on
 purpose and instantly, because the Windows 10 decoder hangs on such files rather than declining
 them. Re-encode those as ordinary 8-bit 4:2:0 H.264 (`ffmpeg -c:v libx264 -pix_fmt yuv420p`),
@@ -192,6 +205,8 @@ pane, which run in their own isolated process where a slow or hostile file canno
 It may be switched off. It starts **on**, unless another Space-bar previewer (QuickLook,
 Seer) was already installed, because two of them fight over every press of Space. Turn it on
 in Settings, Quick preview. It runs a small background helper, the same one the hotkeys use.
+Choosing **No thanks** when asked about the free trial switches it off too, and Space goes back
+to Windows; switch it on again to be asked again.
 
 </details>
 
@@ -432,6 +447,24 @@ works.
 </details>
 
 ## Licensing
+
+<details>
+<summary><b>Does anything become paid after 14 days?</b></summary>
+
+Thumbnails, Explorer's preview pane, the right-click menu and the `st2k` command line are free
+for home use and stay free. **Supporter** (US$2 a month or US$20 a year) adds Quick preview,
+the screenshot tool, OCR, settings sync and the tools for AI assistants. Each of those has its
+own free 14-day trial, and a trial starts only when you choose **Start free trial**: the first
+time you reach for one, SageThumbs 2K asks. **No thanks** starts nothing; for Quick preview
+and the screenshot tool it also gives Space or the capture key back to Windows. Three days
+before a trial ends, a notice says so. When it ends, that feature asks for Supporter, and
+everything free stays as it was. OCR on the command line, settings sync and the AI assistant
+tools start their trials from **Settings ▸ Licence ▸ Start a free trial…**. No card, no
+sign-up, nothing to cancel. One exception: a copy with a licence on record that can't reach the
+licence server right now is not asked; the feature keeps working on its trial until the licence
+is confirmed, so a paid copy that is offline is never offered a trial it does not need.
+
+</details>
 
 <details>
 <summary><b>Can I use this at work?</b></summary>

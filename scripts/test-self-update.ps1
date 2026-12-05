@@ -210,6 +210,9 @@ function Select-UninstallPhase([int]$Root, $All) {
 # programs' entries are kept byte for byte, and the registry is read with the .NET API so an empty
 # string (a delete's destination) is not lost.
 function Reset-SelfHostedInstall {
+    # The tray helper is asked to close before the kill, so it takes its tray icon with it.
+    . (Join-Path $PSScriptRoot '_close-tray-helper.ps1')
+    $null = Close-TrayHelper -Under $installDir
     Get-Process -ErrorAction SilentlyContinue |
         Where-Object { $_.ProcessName -like 'SageThumbs2K*' -and $_.Path -and $_.Path.StartsWith($installDir + '\', [StringComparison]::OrdinalIgnoreCase) } |
         Stop-Process -Force -ErrorAction SilentlyContinue

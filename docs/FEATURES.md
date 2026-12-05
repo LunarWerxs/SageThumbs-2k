@@ -19,14 +19,24 @@ documentation.)
 > settings sync across PCs (signing in and out stay free: the sign-in also carries a licence)
 > and the MCP server's tools for AI assistants (`st2k --mcp`; the plain `st2k` command line
 > stays free). Each
-> has its own 14-day trial, which starts the first time that feature is used, with a notice
-> that says so (no card, no sign-up, nothing to cancel), so a trial used up on one never costs
-> another. Once a feature's trial is over, reaching for it opens the pay screen: what Supporter
+> has its own 14-day trial (no card, no sign-up, nothing to cancel), so a trial used up on one
+> never costs another, and a trial starts only when the user says yes: the first use asks
+> "Try it free for 14 days?" with **Start free trial** and **No thanks**. No thanks starts no
+> clock and, for Quick preview and screenshots, gives Space or the capture key back to Windows
+> as Not now does; neither Space nor Enter answers the question until a button has the focus.
+> OCR on the command line, the MCP tools and settings sync have no window to ask in: their
+> trials start from **Settings ▸ Licence ▸ Start a free trial…** (sync also asks at sign-in).
+> With three days or fewer left, a notice says the trial is ending, once per feature, from the
+> feature in use or the daily background check. Once a feature's trial is over, reaching for it opens the pay screen: what Supporter
 > adds, the price, Become a supporter, Enter a licence key, a short note from the developer on
 > why the plan exists. On the Quick preview and screenshot screens, Not now (or Esc, or the
 > close box) gives Space or Print Screen back to Windows; Buy and Enter a key keep the feature
 > armed, so a redeemed key works at once. Settings ▸ Licence opens on the plan: Free (with each running
-> trial and its days left), Supporter or Business, and Become a supporter until it is paid. A
+> trial and its days left), Supporter or Business, and Become a supporter until it is paid; under it
+> the quiet links **Start a free trial…** and, while signed out, **Already paid? Sign in…** (the
+> sign-in brings a licence the Connections account holds). Once paid, the plan reads in green with
+> a tick and a thank-you, and a licence from the account says "Licensed through your Connections
+> account" instead of naming a key. Its two folds open one at a time. A
 > Supporter key (told apart by the product in Pay's signed certificate) unlocks all five
 > and is never a work licence; Business installs and Business licences (US$5 a month or US$50 a
 > year per installation) get everything (`st2k_base::plan`, `st2k_appkit::paywall`). A key
@@ -48,12 +58,12 @@ grouped):
 
 | Category | Examples | How |
 |---|---|---|
-| **Image** (278) | png, jpg, gif, bmp, tiff, webp, heic/heif/**heics/heifs/hif**, avif/**avifs** (AVIF sequences, first frame), psd, **xcf** (GIMP), **psp/pspimage + pspbrush/pspframe/psptube/pspshape/pspselection/pspmask/tub** (the Paint Shop Pro family, incl. LZ77 composites), **iff/ilbm/lbm** (Amiga ILBM), **neo** (Atari ST NEOchrome, low resolution), **pcraft** (PhotoCraft, flattened preview), **vectorcraft/drawcraft** (VectorCraft documents: the embedded preview, else page one of the embedded PDF; gzip-compressed files too), **c4d** (Cinema 4D preview), **cdr/cdt/cmx** (CorelDRAW DISP preview), tga, **dds** (every block format BC1 to BC7, incl. BC6H HDR, natively), **vtf** (Valve Source-engine textures) and **ktx** (Khronos KTX 1 textures: S3TC, RGTC, BPTC and plain RGB/RGBA; the ETC and ASTC mobile formats are not read), exr, ico, **ani** (animated cursors, first frame), **icns** (Apple), **six/sixel** (DEC SIXEL terminal graphics, decoded natively), **jxr/wdp/hdp/wmp** (JPEG XR / HD Photo), jp2/**jpf/jpx**, hdr/**rgbe/xyze**, svg/svgz, **wmf/emf/emz/wmz** (metafiles), **swf** (Adobe Flash movies: drawn from the movie's own shapes and pictures, past an opening preloader), **sketch/procreate/skp/3dm/dwg/max/c4d/xd/cdr/cdt** (design/CAD/3D), **dxf** (the preview AutoCAD and BricsCAD save into the file; most DXF files from other programs carry none and keep the stock icon), **blend/.blend1–32** (Blender + auto-saves), **ai** (Illustrator), **eps** (embedded preview), **f3d** (Autodesk Fusion 360), **stl/obj/ply** (3D-print models, RENDERED: parsed and flat-shaded by SageThumbs' own tiny software rasterizer, since a mesh has no baked-in preview to extract), **apk/apks/xapk/apkm** (Android packages: the launcher icon named by the app manifest, resolved through the compiled resource table; adaptive and vector icons are drawn from their layers, and an icon that cannot be resolved keeps the stock icon rather than an unrelated picture from inside the app), **nupkg/vsix** (NuGet and Visual Studio / VS Code packages: the icon the package manifest names), **appx/msix/appxbundle/msixbundle** (Windows app packages and bundles: the logo the package manifest names), **crx** (Chrome extensions: the icon the extension manifest names), **ipa** (iPhone and iPad app packages: the app's icon as its `Info.plist` names it, XML or binary, with Apple's crushed CgBI PNGs decoded), **pi1–pi3/pc1–pc3** (Atari ST DEGAS and DEGAS Elite), **tny/tn1–tn3** (Atari ST Tiny), **koa/kla/fli** (Commodore 64 Koala Paint and FLI), **gbr/gih/pat** (GIMP brushes, image hoses and patterns), **wbmp/otb/mtv/aai/avs/hrz/xwd** (wireless and Nokia bitmaps, MTV ray-tracer, Dune AAI, AVS X, slow-scan television and X Window dumps), all read by SageThumbs' own decoders, and more names the same formats go by: **jif/jfi/pjpeg/pjp/thm** (JPEG), **btf/tf8** (BigTIFF), **rgb/rgba/int/inta** (SGI), **im1/im8/im24/im32** (Sun raster), **epsf** (EPS), **ait** (Illustrator template), **ham/sham** (Amiga HAM), **pic** (Radiance HDR), … | image crate / WIC / ImageMagick / resvg (SVG) / manifest+resource-table lookup (APK) / manifest lookup (app packages, Chrome extensions) |
+| **Image** (278) | png, jpg, gif, bmp, tiff, webp, heic/heif/**heics/heifs/hif** (HEIF sequences, first frame, also with no still image of their own), avif/**avifs** (AVIF sequences, first frame, likewise), psd, **xcf** (GIMP), **psp/pspimage + pspbrush/pspframe/psptube/pspshape/pspselection/pspmask/tub** (the Paint Shop Pro family, incl. LZ77 composites), **iff/ilbm/lbm** (Amiga ILBM), **neo** (Atari ST NEOchrome, low resolution), **pcraft** (PhotoCraft, flattened preview), **vectorcraft/drawcraft** (VectorCraft documents: the embedded preview, else page one of the embedded PDF; gzip-compressed files too), **c4d** (Cinema 4D preview), **cdr/cdt/cmx** (CorelDRAW DISP preview), tga, **dds** (every block format BC1 to BC7, incl. BC6H HDR, natively), **vtf** (Valve Source-engine textures) and **ktx** (Khronos KTX 1 textures: S3TC, RGTC, BPTC and plain RGB/RGBA; the ETC and ASTC mobile formats are not read), exr, ico, **ani** (animated cursors, first frame), **icns** (Apple), **six/sixel** (DEC SIXEL terminal graphics, decoded natively), **jxr/wdp/hdp/wmp** (JPEG XR / HD Photo), jp2/**jpf/jpx**, hdr/**rgbe/xyze**, svg/svgz, **wmf/emf/emz/wmz** (metafiles), **swf** (Adobe Flash movies: drawn from the movie's own shapes and pictures, past an opening preloader), **sketch/procreate/skp/3dm/dwg/max/c4d/xd/cdr/cdt** (design/CAD/3D), **dxf** (the preview AutoCAD and BricsCAD save into the file; most DXF files from other programs carry none and keep the stock icon), **blend/.blend1–32** (Blender + auto-saves), **ai** (Illustrator), **eps** (embedded preview), **f3d** (Autodesk Fusion 360), **stl/obj/ply** (3D-print models, RENDERED: parsed and flat-shaded by SageThumbs' own tiny software rasterizer, since a mesh has no baked-in preview to extract), **apk/apks/xapk/apkm** (Android packages: the launcher icon named by the app manifest, resolved through the compiled resource table; adaptive and vector icons are drawn from their layers, and an icon that cannot be resolved keeps the stock icon rather than an unrelated picture from inside the app), **nupkg/vsix** (NuGet and Visual Studio / VS Code packages: the icon the package manifest names), **appx/msix/appxbundle/msixbundle** (Windows app packages and bundles: the logo the package manifest names), **crx** (Chrome extensions: the icon the extension manifest names), **ipa** (iPhone and iPad app packages: the app's icon as its `Info.plist` names it, XML or binary, with Apple's crushed CgBI PNGs decoded), **pi1–pi3/pc1–pc3** (Atari ST DEGAS and DEGAS Elite), **tny/tn1–tn3** (Atari ST Tiny), **koa/kla/fli** (Commodore 64 Koala Paint and FLI), **gbr/gih/pat** (GIMP brushes, image hoses and patterns), **wbmp/otb/mtv/aai/avs/hrz/xwd** (wireless and Nokia bitmaps, MTV ray-tracer, Dune AAI, AVS X, slow-scan television and X Window dumps), all read by SageThumbs' own decoders, and more names the same formats go by: **jif/jfi/pjpeg/pjp/thm** (JPEG), **btf/tf8** (BigTIFF), **rgb/rgba/int/inta** (SGI), **im1/im8/im24/im32** (Sun raster), **epsf** (EPS), **ait** (Illustrator template), **ham/sham** (Amiga HAM), **pic** (Radiance HDR), … | image crate / WIC / ImageMagick / resvg (SVG) / manifest+resource-table lookup (APK) / manifest lookup (app packages, Chrome extensions) |
 | **Camera RAW** (34) | cr2/cr3, nef, arw, dng, raf, orf, rw2, pef, x3f, **bay/cap/dcs/drf/ori/ptx/pxn**, … | WIC (Raw Image Extension) / ImageMagick / embedded-JPEG preview |
 | **Ebook & comics** (12) | epub, mobi/azw/azw3, **prc** (Mobipocket), fb2/fbz, cbz, cb7, **cbr**, **cbt**, **phz** (zip comic) | native-Rust cover extraction (zip/7z/tar/**rar** via the pure-Rust `rars` crate + hand-parsed MOBI); an oversized CB7 received through a name-less shell stream keeps its stock icon rather than risking an expensive 7z directory scan |
 | **Document** (59) | **pdf** (page 1), **djv/djvu** (pure-Rust `djvu-rs` codec), **doc/docx/docm + dot/dotx** (Word), **xls/xlsx/xlsm/xlsb + xlt/xltx** (Excel), **ppt/pptx/pptm + pps/ppsx + pot/potx** (PowerPoint), **odt/ods/odp/odg/…** (OpenDocument), **key/pages/numbers** (Apple iWork), **indd** (InDesign), **vsd/vsdx/vsdm + vstx/vssx** (Visio drawings, templates and stencils: a stencil shows a preview only when Visio saved one with it, which most do not), **pub** (Publisher), **ggb** (GeoGebra), **xmind** (XMind mind maps: the map picture XMind saves), **thmx** (Office themes), **otg** (OpenDocument Graphics templates), and the **text types, off by default** (Settings turns text thumbnails on): **txt, md, json, xml, log, csv, ini, reg, rtf** (the opening lines drawn as a page) and **nfo/diz** (drawn in the DOS code page, so their block art lines up) | OS `Windows.Data.Pdf` (PDF); pure-Rust `djvu-rs` (DjVu); embedded preview extraction (Office OOXML `docProps/thumbnail` + legacy OLE `\x05SummaryInformation` / iWork / InDesign / Visio / Publisher); the text page drawn by SageThumbs itself (text types) |
 | **Audio** (19) | mp3, flac, ogg, opus, m4a, wma, ape, wavpack, musepack, **wav, aiff, aiff-c, dsf** (DSD), **dff** (DSDIFF) | embedded album art via `lofty`; **plus a drawn waveform for raw-PCM WAV/AIFF/AIFF-C with no cover art**, and a hand-rolled ASF parser for WMA (cover art + tags) which `lofty` can't read |
-| **Video** (30) | **mkv** (Matroska) and **mk3d** (Matroska 3D), **webm**, mp4/m4v and **lrv** (the low-resolution preview MP4 some action cameras record beside the full one), mov, avi, wmv, **m2t/trp** (transport streams), …  | a representative frame (30 % in by default, not the intro; adjustable in Settings ▸ Appearance) via the OS **Media Foundation** codecs. MP4/MOV (`moov`) and Matroska/WebM (Cues) parse the container's own index to read just the one keyframe nearest the chosen point (single-digit MB); AVI/WMV let MF's demuxer seek over a block-caching stream, never streaming the whole movie. **Codecs Windows does not ship are decoded by SageThumbs itself**, in pure Rust and in a separate short-lived process: **FLV** (H.264 handed to Windows; VP6 and Sorenson Spark decoded here), **VP9 Profile 2/3** (10- and 12-bit HDR, which Windows declines even with its own VP9 extension installed), **10-bit H.264** (High 10, the usual choice for anime encodes; Windows' H.264 decoder stops at 8-bit) and **MPEG-1/2** in program, elementary and transport streams (VideoCD-era `.mpg`, bare `.m1v`/`.m2v`, DVD-style `.vob`, and MPEG-2 inside `.ts`/`.m2ts`/`.mts` recordings: Windows opens none of the first two on any edition and the rest only with a Store add-on; decoded here whenever Windows declines. Interlaced field-coded recordings are the one shape still left to the OS). **Resolume DXV3** `.mov` (the DXD3 codec of Resolume Alley, Wire and Arena) has the frame at the chosen point decoded here, at any frame size: DXT1, DXT5 and the YCoCg high-quality modes. **Apple ProRes** `.mov` (422 Proxy, LT, 422, HQ, 4444 and 4444 XQ, progressive or interlaced) is decoded here too, a 4444 file's transparency kept, reading only as much of the frame as the tile needs (1/2 of a 1080p frame's detail, 1/4 of a 4K one's). So are **Hap** `.mov` (Hap, Hap Alpha, Hap Q, Hap Q Alpha and Hap R, the VJ codec of Resolume, TouchDesigner and VDMX; not Hap HDR), **QuickTime Animation** (16-, 24- and 32-bit, with alpha; not the paletted depths), uncompressed **2vuy** and **v210** capture files (Blackmagic, AJA), and `.mov` files made of **PNG** or **TIFF** frames, the usual After Effects exports with transparency. Classic QuickTime movies with no `ftyp` header are read the same way. |
+| **Video** (30) | **mkv** (Matroska) and **mk3d** (Matroska 3D), **webm**, mp4/m4v and **lrv** (the low-resolution preview MP4 some action cameras record beside the full one), mov, avi, wmv, **m2t/trp** (transport streams), …  | a representative frame (30 % in by default, not the intro; adjustable in Settings ▸ Appearance) via the OS **Media Foundation** codecs. MP4/MOV (`moov`) and Matroska/WebM (Cues) parse the container's own index to read just the one keyframe nearest the chosen point (single-digit MB); AVI/WMV let MF's demuxer seek over a block-caching stream, never streaming the whole movie. **Codecs Windows does not ship are decoded by SageThumbs itself**, in pure Rust and in a separate short-lived process: **FLV** (H.264 handed to Windows; VP6 and Sorenson Spark decoded here), **VP9 Profile 2/3** (10- and 12-bit HDR, which Windows declines even with its own VP9 extension installed), **10-bit H.264** (High 10, the usual choice for anime encodes, in Matroska, MP4 and transport streams; Windows' H.264 decoder stops at 8-bit) and **MPEG-1/2** in program, elementary and transport streams (VideoCD-era `.mpg`, bare `.m1v`/`.m2v`, DVD-style `.vob`, and MPEG-2 inside `.ts`/`.m2ts`/`.mts` recordings: Windows opens none of the first two on any edition and the rest only with a Store add-on; decoded here whenever Windows declines. Interlaced field-coded recordings are the one shape still left to the OS). **Resolume DXV3** `.mov` (the DXD3 codec of Resolume Alley, Wire and Arena) has the frame at the chosen point decoded here, at any frame size: DXT1, DXT5 and the YCoCg high-quality modes. **Apple ProRes** `.mov` (422 Proxy, LT, 422, HQ, 4444 and 4444 XQ, progressive or interlaced) is decoded here too, a 4444 file's transparency kept, reading only as much of the frame as the tile needs (1/2 of a 1080p frame's detail, 1/4 of a 4K one's). So are **Hap** `.mov` (Hap, Hap Alpha, Hap Q, Hap Q Alpha and Hap R, the VJ codec of Resolume, TouchDesigner and VDMX; not Hap HDR), **QuickTime Animation** (16-, 24- and 32-bit, with alpha; not the paletted depths), uncompressed **2vuy** and **v210** capture files (Blackmagic, AJA), and `.mov` files made of **PNG** or **TIFF** frames, the usual After Effects exports with transparency. Classic QuickTime movies with no `ftyp` header are read the same way. |
 | **Archive** (3) | **zip**, **rar**, **7z** | the images INSIDE the archive, including SVG: a single cover, or by default a contact-sheet collage of up to four (Settings ▸ Ebook/comic). Identified generic archives honor **Max file size** before their directory is parsed; an oversized 7z is also rejected safely when its shell stream has no filename. ZIP/RAR and non-solid 7z read only the picked images; 7z extraction is single-threaded with an 8 MiB aggregate image budget. Solid 7z scans only a small bounded prefix and falls back to the stock icon when its images are buried too deeply. No readable image (or encrypted) keeps the stock icon |
 
 *Counts sum to **435** (canonical source: `formats::FORMATS.len()`; `st2k formats` prints
@@ -132,7 +142,9 @@ its stock icon.
 
 **Per-type toggle:** the Options dialog lists every format with a checkbox; turn
 any on/off (multi-select with Shift/Ctrl, then Space or right-click → Check/
-Uncheck/Toggle selected).
+Uncheck/Toggle selected). Right-clicking a row also offers a **category** submenu,
+Check all / Uncheck all / Toggle all, which sets every format in that row's category
+at once (every video format, say), and a **Thumbnail corner** submenu for the selected types.
 
 **Details for the formats Windows can't read:** a companion **property handler**
 (`IPropertyStore`) surfaces each file's facts in Explorer the same way the built-in
@@ -429,7 +441,21 @@ plus these viewer-only extras:
   bar **says which**: "No sound: DTS isn't supported by Windows" (Windows ships no DTS decoder),
   or "Still frame: HEVC video needs the HEVC Video Extensions from the Microsoft Store". Codec
   packs such as K-Lite cannot fill that gap, because they plug into DirectShow, not the Media
-  Foundation the preview plays through.
+  Foundation the preview plays through. Playback still needs that extension, but the still
+  frame and the Explorer thumbnail do not: without it, the Full install decodes an HEVC
+  keyframe (MP4/MOV, Matroska, and MPEG transport streams: `.ts`, `.m2ts`, `.mts`; 4:2:0,
+  4:2:2, 4:4:4 and monochrome, progressive or interlaced) through the bundled ImageMagick's
+  HEVC decoder. Dolby Vision profile 8 decodes as its HDR10 base
+  layer; profile 5, whose base layer is Dolby's own IPTPQc2 colour space and comes out green
+  as plain HEVC, has the keyframe's RPU (reshaping curves and colour matrices) applied by
+  SageThumbs' own Rust code before the usual HDR tone map, and matches a libplacebo render of
+  the same frame. That covers MP4/MOV and transport streams; a profile 5 `.mkv` is not yet corrected, since Matroska
+  does not say which Dolby Vision profile a track is, so it still decodes as plain HEVC and shows green. Dolby Vision is
+  Dolby's patented format; shipping that part is the owner's
+  call. AV1 video (MP4 and Matroska/WebM) works the same way
+  without the Store's AV1 Video Extension: SageThumbs decodes a keyframe with its own AV1
+  decoder, the one `.avif` pictures use. Such a file now shows that frame rather than its
+  embedded cover art, as an H.264 file always has.
 - **Animated GIF / APNG / animated WebP / animated JPEG XL** play frame-by-frame (respecting each frame's delay).
 - **Font specimens** for `.ttf`/`.otf`/`.ttc` **and `.woff`**: the font's own name, a pangram at
   several sizes, and an A–Z / a–z / 0–9 glyph sheet, all rendered in the font itself (via the OS
@@ -639,7 +665,10 @@ Right-click menu · Screenshots · Screenshot files · Quick action · Repair & 
 Data & Backup · Licence) on
 the left with a content page on the right: **toggle switches**, category icons, and a titled
 header per page. Everyday knobs up front; Diagnostics / Updates / the hotkey service sit under
-**Repair & updates**. (Fixed-size window; the old single long scroll is gone.)
+**Repair & updates**. (No single long scroll: each page fits the window.) The window can be
+**resized** from any edge or corner: its default size is also its smallest, a bigger window gives
+the pages the room (the File types list grows to fill it), and it reopens at the size it was left
+at, kept on that PC and not synced.
 
 **Advanced switch**: a small switch beside the search box on every page. Off, the window shows a
 **Basic** view of the common options on nine pages (Ebook/comic, Screenshot files and Quick action
@@ -673,9 +702,9 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   which Windows draws from a PNG inside the app), or *nothing*. Picking either of the last two also stops Explorer painting over the
   corner, which the two separate switches this replaced could not guarantee. **The installer
   asks this once on a first install**, and it is changeable here at any time. **One file type
-  can have a different corner**: on the File types page, right-click it and pick Windows' icon,
-  the format mark, nothing, or the same as Appearance (so PSD and AI can keep Photoshop's and
-  Illustrator's icons while everything else shows the mark). The Corner column shows each type
+  can have a different corner**: on the File types page, right-click it and pick **Thumbnail
+  corner** → Same as Appearance, Windows icon, Format mark, or Nothing (so PSD and AI can keep
+  Photoshop's and Illustrator's icons while everything else shows the mark). The Corner column shows each type
   that has its own choice, and every extension of one format (`.jpg` and `.jpeg`, `.tif` and
   `.tiff`) changes together. When the corner
   holds a SageThumbs format mark, **Format mark size** picks how big it is drawn (Small, the
@@ -942,13 +971,15 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   use in-box WinRT APIs (`Windows.Data.Pdf`, `Windows.Media.Ocr`); zero added
   bytes. The screenshot editor's **Copy text (OCR)** rides the same recognizer as the
   right-click verb, so screen OCR cost nothing in download size either. PDF *writing* (Combine-to-PDF) is a hand-rolled minimal `/DCTDecode` PDF;
-  no PDF library. HEIC normally decodes through WIC: Microsoft's free **HEIF Image
-  Extensions** (+ **HEVC Video Extensions** for iPhone HEIC) provide that path. **AVIF is
+  no PDF library. HEIC decodes through WIC when Windows has an HEVC decoder (the
+  **HEIF Image Extensions** + the paid **HEVC Video Extensions** from the Store). Without
+  one, an HEVC HEIC goes straight to the bundled ImageMagick, whose HEIF engine carries its
+  own HEVC decoder (libde265), and so does a keyframe of HEVC video. **AVIF is
   decoded by SageThumbs itself** (the Rust AV1 decoder `rav1d` plus our own container,
   colour and HDR code), in a short-lived helper process so a damaged file can never take
   Explorer down; it needs no Store extension. The installer also retains ImageMagick's
-  HEIF engine because the advertised AVIF writer requires it and it provides a long-tail
-  fallback.
+  HEIF engine because the advertised AVIF writer requires it and because it is the HEVC
+  decoder for HEIC and HEVC video on a PC without the Store extension.
 - **Trimmed ImageMagick** is bundled for the long tail of formats (RAW, DICOM, PCX,
   J2K, …), and every install carries it. The measured magick-only set (the formats that
   depend on it): the JPEG-2000 family (j2c/j2k/jp2/jpc/jpf/jpm/jpx), film/print scans
@@ -1081,7 +1112,8 @@ bundle anything new**; only surface existing functions.
    arg-parser over the same functions the menu uses. (Shipped as a separate binary, not a
    flag on the Options app.)
 2. ✅ **MCP server mode** (`st2k --mcp`, stdio JSON-RPC 2.0; a Supporter feature whose
-   14-day trial starts on the first tool call, never on start-up or `tools/list`): exposes **15** MCP
+   14-day trial the user starts in Settings ▸ Licence; until then a tool call answers with
+   where to start it, and start-up and `tools/list` never ask): exposes **15** MCP
    tools (`tools/list` + `tools/call`) so an agent auto-discovers and calls them: the
    core verbs (now including **`cbz`**) plus **`view`** (which decodes any of the 435
    formats to a PNG **image block**) so an AI agent can actually *see* the file,
@@ -1103,8 +1135,8 @@ verbs require an explicit output argument (`rotate`/`resize` write an `(edited)`
 > **New.** In **Settings ▸ Data & Backup**, a **"Sync settings…"** button lets you sign in
 > with a Connections account and sync your SageThumbs preferences across your PCs. It's
 > **opt-in and off by default**; no network happens unless you click it. Syncing is a
-> Supporter feature with its own 14-day trial, which starts on the first sync; past it with no
-> licence, the sign-in stands (it is also how a licence bought on another PC reaches this one),
+> Supporter feature with its own 14-day trial, offered at sign-in (or from Settings ▸ Licence ▸
+> Start a free trial…) and started only on a yes; before it or past it with no licence, the sign-in stands (it is also how a licence bought on another PC reaches this one),
 > nothing syncs, the row reads "Signed in, not syncing" with a **Sign out** button, and a fresh
 > sign-in opens the pay screen.
 

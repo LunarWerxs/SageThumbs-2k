@@ -7,6 +7,125 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 5.6.0
+
+**TL;DR**
+
+**New**
+
+- **A notice three days before a trial ends**
+- **The Settings window can be resized, and opens at the size you left it**
+- **Tick or untick a whole category of file types at once**
+- **HEVC (H.265) videos and HEIC photos get thumbnails without Microsoft's paid HEVC extension**
+- **AV1 videos get thumbnails without Microsoft's AV1 extension**
+- **HEIC and AVIF image sequences, and 10-bit H.264 recordings, get thumbnails**
+- **Dolby Vision MP4, MOV and transport-stream videos show their real colours, not green**
+
+**Changed**
+
+- **A Supporter feature's free trial starts only when you say so**
+- **Starting a trial for OCR on the command line, settings sync or the AI assistant tools**
+- **Settings that only matter under another setting sit under it, and grey out while it is off**
+- **Quick Preview turns PDF pages faster**
+- **The format mark on thumbnails is drawn once, not for every thumbnail**
+- **The screenshot tool repaints only what changed as the mouse moves**
+- **JPEG 2000 and FITS thumbnails take less work**
+- **The File types right-click menu is shorter, and its corner choices sit under "Thumbnail corner"**
+
+**Fixed**
+
+- **The screenshot tool snaps to the window under the mouse again**
+- **Dropdowns and number boxes in Settings no longer crowd the row above them**
+- **Long translations in Settings wrap instead of being cut off**
+- **Updating no longer leaves a second, dead SageThumbs icon in the notification area**
+- **The File types right-click menu's divider is dark in dark mode**
+- **HDR HEIC, AVIF and HEVC thumbnails no longer have crushed blacks**
+
+**Everything in 5.6.0**
+
+- **A Supporter feature's free trial starts only when you say so.** Quick preview, the screenshot tool, OCR, settings
+  sync and the AI assistant tools each have a free 14-day trial. It used to start silently the first time the feature
+  was used, and Quick preview is on from the start, so the first press of Space in Explorer started a clock nobody had
+  chosen. Now the first use asks: *Start free trial* starts the 14 days and opens the feature; *No thanks* starts
+  nothing, and for Quick preview or the screenshot tool gives Space or the capture key back to Windows (switch it back
+  on in Settings to be asked again). Thumbnails and the right-click menu stay free, as always. Neither Space nor Enter
+  answers the question by accident: pick a button with the mouse or Tab. A trial already running keeps its days.
+- **A notice three days before a trial ends.** Once per feature, with three days or fewer left, a notification says
+  so and what happens after. Clicking it opens Settings ▸ Licence.
+- **The Settings window can be resized, and opens at the size you left it.** Drag any edge or corner to make it bigger;
+  the pages get the extra room, the File types list grows to fill the window, and the controls on the right stay
+  against its right edge. Its default size is also its smallest. The size is kept on this PC, not synced.
+- **Tick or untick a whole category of file types at once.** Right-click a row on Settings ▸ File types and the menu
+  has a submenu named after the row's category (Video, Image, Audio, Document and so on) with **Check all**, **Uncheck
+  all** and **Toggle all**. They change every format of that category, including any a search or "Show only the
+  selected file types" is hiding at the moment; Toggle sets them all to the opposite of the row you clicked.
+- **HEVC (H.265) videos and HEIC photos get thumbnails without Microsoft's paid HEVC extension.** Windows decodes
+  HEVC only with the "HEVC Video Extensions" from the Microsoft Store, which costs money, so on most PCs an iPhone or
+  camera video in HEVC showed a plain icon. SageThumbs already ships an HEVC decoder inside its ImageMagick (the HEIF
+  engine it uses for HEIC photos), and now uses it: when Windows cannot decode an HEVC MP4, MOV, MKV or MPEG transport
+  stream (`.ts`, `.m2ts`, `.mts`, as camcorders and TV recordings write), SageThumbs takes one keyframe from the file
+  and decodes it there: 8- and 10-bit, 4:2:0, 4:2:2, 4:4:4 and black-and-white, interlaced recordings included, and a HEIC photo goes straight to it instead of waiting for
+  Windows to fail first. A PC that has the Microsoft extension keeps using it. Such a video now shows a frame of the
+  video rather than its embedded cover art. Not in the Compact install, which has no ImageMagick.
+- **AV1 videos get thumbnails without Microsoft's AV1 extension.** An AV1 MP4, MKV or WebM showed a plain icon on a
+  PC without the "AV1 Video Extension" from the Microsoft Store. SageThumbs already decodes AV1 for AVIF photos, and now
+  decodes one keyframe of an AV1 video the same way, in the same separate, time- and memory-limited process. A PC
+  with the Microsoft extension keeps using it.
+- **HEIC and AVIF image sequences, and 10-bit H.264 recordings, get thumbnails.** A `.heics` or `.avifs` image
+  sequence with no still picture of its own showed a plain icon (ImageMagick gives up on it); SageThumbs now shows its
+  first picture. A 10-bit ("High 10") H.264 MPEG transport stream (`.ts`, `.m2ts`, `.mts`), which Windows cannot decode,
+  now gets a thumbnail through SageThumbs' own H.264 decoder, as such MP4 and MKV files already did, interlaced
+  recordings included. MKV files that pack several frames into one block are read too.
+- **Dolby Vision MP4, MOV and transport-stream videos show their real colours, not green.** Dolby Vision profile 5 video (streaming downloads and
+  some phone and camera recordings) stores its picture in Dolby's own colour space, so anything that ignores the Dolby
+  Vision data shows it washed-out green. SageThumbs now reads that data from the keyframe and applies it itself, so the
+  thumbnail matches what a Dolby Vision player shows. Profile 8 video, whose picture is ordinary HDR10, already looked
+  right and still does. An HEVC MP4 that keeps its decoder settings only inside the first frame (as some Dolby Vision
+  files do) now gets a thumbnail too. This covers MP4, MOV and MPEG transport streams (`.ts`, `.m2ts`, `.mts`). A profile 5
+  Matroska (`.mkv`) file is not corrected yet: Matroska does not say which Dolby Vision profile a track is, so it still
+  shows green. Dolby Vision is Dolby's patented format; whether a paid release ships this part is
+  the owner's call.
+- **Starting a trial for OCR on the command line, settings sync or the AI assistant tools.** These have no window to
+  ask in, so `st2k ocr` and the MCP tools now say where to start the trial instead of starting it: **Settings ▸
+  Licence ▸ Start a free trial…**. Signing in to sync settings asks at sign-in.
+- **Settings that only matter under another setting sit under it, and grey out while it is off.** "Prefer embedded"
+  and the cloud-folder switch sit under Enable thumbnails, the menu preview under the right-click menu, the checker
+  colours under the checkerboard, the capture hotkey under the screenshot hotkey, the quick-save hotkey under
+  quick-save, and the custom action's pickers under its switch, each indented one step per level with its caption
+  dimmed alongside it. Quick preview's "Never preview these extensions" box moved below the switches it used to split.
+- **Quick Preview turns PDF pages faster.** Quick Preview's PDF viewer asked the PDF engine for each page as a PNG and decoded it straight back to pixels; it now takes the page uncompressed, so paging through a document skips a compress and decompress per page.
+- **The format mark on thumbnails is drawn once, not for every thumbnail.** The small format chip in a thumbnail's corner was drawn again for every file; the last few drawn chips are now kept and reused, and pasting one onto a thumbnail does less arithmetic per pixel. The thumbnails look exactly as before.
+- **The screenshot tool repaints only what changed as the mouse moves.** Moving the mouse over the capture overlay dimmed and redrew the whole screen on every move; it now redraws only the area that changed, which matters most on large or multiple monitors.
+- **JPEG 2000 and FITS thumbnails take less work.** The JPEG 2000 decoder's final transform runs in place instead of copying each row and column, and the FITS (astronomy image) decoder reuses one row buffer and picks its brightness range without sorting every pixel. The pictures are identical.
+- **The File types right-click menu is shorter, and its corner choices sit under "Thumbnail corner".** The four
+  items that choose what a format's thumbnails show in their corner each started "Corner:", which did not say which
+  corner, and made the menu long. They now sit in a **Thumbnail corner** submenu, named the way the Corner column
+  shows them: **Same as Appearance**, **Windows icon**, **Format mark** and **Nothing**.
+- **The screenshot tool snaps to the window under the mouse again.** On a PC with a pen or touch screen, Windows keeps
+  an invisible, click-through layer over the whole screen, and the NVIDIA overlay keeps another; the snap took them for
+  the window under the mouse, so it always outlined the whole screen. It now looks past them, and a click before the
+  mouse has moved snaps to the window it is over.
+- **Dropdowns and number boxes in Settings no longer crowd the row above them.** The Menu preview dropdown sat almost
+  on the right-click menu switch, the blur strength box touched the capture delay dropdown, the JPEG quality box
+  touched the screenshot format dropdown, and the switch above the Quick preview extensions box cut off the top of its
+  frame. Every such field now sits in the middle of its row, and its frame ends where the switches do.
+- **Long translations in Settings wrap instead of being cut off.** The text-thumbnails switch on File types (Italian,
+  Russian, Ukrainian) and the plan line on the Licence page (French, Vietnamese) take a second line when they need it,
+  and the File types list keeps room for its whole Description heading at every display scaling.
+- **Updating no longer leaves a second, dead SageThumbs icon in the notification area.** Setup closed the tray
+  helper by force before replacing it, and a helper closed that way never removes its icon, so each update left one
+  that stayed until the mouse passed over it. Setup and uninstall now ask the helper to close first and force only
+  one that does not, and a helper that starts after a forced close clears the icon its predecessor left.
+- **The File types right-click menu's divider is dark in dark mode.** The line between the check items and the corner
+  items drew as a white outlined box on the dark menu; it is now a thin grey line like the rest of the menu.
+- **HDR HEIC, AVIF and HEVC thumbnails no longer have crushed blacks.** ImageMagick already turns HDR pictures stored
+  in TV range into full range; SageThumbs did it a second time, which made shadows black and highlights blow out. It
+  now does it once.
+- **Settings ▸ Licence is tidier, and says plainly when you have paid.** A paid copy's plan reads in green with a tick
+  and a thank-you underneath, and a licence that comes from your Connections account says so instead of "No licence
+  key entered". A copy that is signed out and not paid has **Already paid? Sign in…** beside **Start a free trial…**,
+  so a licence bought on another PC is one sign-in away. The page's two folds now open one at a time.
+
 ## 5.5.0
 
 **TL;DR**
