@@ -7,7 +7,7 @@
 # test coverage - because every existing test checked pieces and nothing ever ran the real
 # pipeline against a real executable. This script is that missing test. The updater must
 # NEVER ship broken again (owner directive, 2026-08-10); it gates CI on every push
-# (self-update-smoke job) and the release ritual on the exact artifact being published
+# (the self-update smoke in .public-builder/windows.sh) and the release ritual on the exact artifact being published
 # (release.ps1 [4d/6]).
 #
 # What it does:
@@ -202,7 +202,7 @@ function Select-UninstallPhase([int]$Root, $All) {
     return , @(@($All) | Where-Object { [int]$_.ProcessId -ne $Root -and $ids.Contains([int]$_.ProcessId) -and $_.Name -like '_iu*.tmp' })
 }
 
-# The self-hosted CI box keeps what a restart would clear: setup queues the files it cannot
+# History: the persistent self-hosted CI box (retired 2026-12-05) kept what a restart would clear: setup queues the files it cannot
 # replace for the restart, and no restart comes between runs, so the next baseline install fails
 # on "a previous installation was not completed". Put the box back to a restarted state: stop our
 # own SageThumbs2K processes, uninstall silently, move what is still locked out of the install
@@ -263,8 +263,9 @@ function Reset-SelfHostedInstall {
     finally { $key.Close() }
 }
 
-# A CI run on the persistent self-hosted box must not inherit an earlier run's leftovers. The
-# gate is the runner itself: a developer's PC never gets this reset.
+# A CI run on a persistent self-hosted box must not inherit an earlier run's leftovers. The
+# gate is the runner itself: a developer's PC never gets this reset. The public builder's runners
+# are hosted and throwaway, so this does not fire there.
 if ($env:GITHUB_ACTIONS -eq 'true' -and $env:RUNNER_ENVIRONMENT -eq 'self-hosted') { Reset-SelfHostedInstall }
 
 if (-not (Test-Path -LiteralPath $installedExe -PathType Leaf)) {

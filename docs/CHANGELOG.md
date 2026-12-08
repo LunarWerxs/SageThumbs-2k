@@ -7,6 +7,56 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 5.7.0
+
+**TL;DR**
+
+**New**
+
+- **Preview a conversion's result before you convert, and compare it with the original**
+
+**Changed**
+
+- **Faster thumbnails for photos with a colour profile**
+- **Faster QuickTime capture-card video thumbnails**
+- **Faster Apple ProRes thumbnails**
+- **Faster JPEG 2000 thumbnails of large images**
+- **Faster Resolume DXV and Hap video thumbnails**
+- **Faster PDF and Illustrator thumbnails**
+- **Faster thumbnails for HDR photos**
+- **Faster thumbnails for AVIF photos and many video formats**
+- **Smoother zoom and pan in Quick Preview on transparent images**
+- **Faster lossless JPEG rotate and flip**
+- **Faster Resize, Shrink for Email and Convert with a watermark or through ImageMagick**
+- **Faster command-line folder scans, GIMP layer blending and JPEG 2000 decoding**
+
+**Fixed**
+
+- **Dolby Vision profile 5 videos no longer show green thumbnails**
+- **HDR10 videos no longer look washed out in thumbnails**
+- **The taskbar no longer shrinks back to one row, or disappears for a moment, after signing in**
+- **Switching off the right-click menu also removes the two folder entries**
+
+**Everything in 5.7.0**
+
+- **Preview a conversion's result before you convert, and compare it with the original.** The Convert dialog has a **Preview result** button beside the size estimate. It opens Quick Preview on the picture that would be written, at 100% (one image pixel per screen pixel), with a caption that says what is on screen. Hold **C**, or hold the mouse on **Hold to compare**, to see the original; let go to see the result again. Zoom and pan stay where they were, and losing focus lets go. If a resize makes the output a different size, the original is scaled to match and the caption says so. Like the rest of Quick Preview, it is a Supporter feature. The temporary file is deleted when the dialog closes.
+- **Faster thumbnails for photos with a colour profile.** Photos tagged with a profile such as Display P3 or Adobe RGB (iPhone photos, Lightroom exports) made SageThumbs 2K rebuild the same colour conversion for every file. It is now kept and reused for the next photo with the same profile, and a large photo is converted where it sits instead of in a second full-size copy, so it needs less memory at its peak. The thumbnails are the same.
+- **Faster QuickTime capture-card video thumbnails.** Uncompressed 4:2:2 `.mov` frames from capture cards (Blackmagic and AJA, the `v210` and `2vuy` formats) are converted straight into the picture instead of through temporary lists for every few pixels, and the colour tables are worked out once per frame. The colours are the same, byte for byte.
+- **Faster Apple ProRes thumbnails.** A frame is split into bands that are decoded side by side (never more than four helper threads for one thumbnail), and each band is written into place instead of being copied together afterwards. The picture is the same, byte for byte.
+- **Faster JPEG 2000 thumbnails of large images.** The code-blocks of big tiles are decoded on several cores at once, under one limit shared by the whole process, so a folder full of thumbnails does not pile up threads, and the arithmetic decoder does less work per bit. Small tiles are still decoded one after another. The result is the same, bit for bit.
+- **Faster Resolume DXV and Hap video thumbnails.** DXV transparency is worked out once per block instead of once per pixel, Hap's compressed data is copied in bulk, and the blocks of large Hap frames are decoded on up to four cores. The picture is the same.
+- **Faster PDF and Illustrator thumbnails.** Pages come from the PDF engine uncompressed, and the program wakes the moment the engine finishes instead of checking in on a timer. Illustrator files with several artboards, and the Illustrator fallback to page one, now get their pages the same way, drawn and unpacked one artboard at a time, so a folder of multi-artboard `.ai` files no longer pays for compressing and unpacking up to four pictures per file and the memory a sheet needs at its peak is no higher than before.
+- **Faster thumbnails for HDR photos.** HDR PNG, JPEG XL, TIFF and AVIF files convert their brightness through a ready-made table instead of heavy maths on every pixel, with the same result.
+- **Faster thumbnails for AVIF photos and many video formats.** AVIF, AV1, 10-bit H.264, VP9, MPEG-1/2, Flash, ProRes, DXV and QuickTime frames are decoded by a helper that stays ready for the next file instead of starting a new one for each thumbnail, still kept apart from Explorer and still limited in memory and time. Large AVIF photos made of tiles decode their tiles in parallel.
+- **Smoother zoom and pan in Quick Preview on transparent images.** The checkerboard behind transparent areas is drawn in one step and only where it is visible.
+- **Faster lossless JPEG rotate and flip.**
+- **Faster Resize, Shrink for Email, Convert with a watermark and Convert through ImageMagick.** Resizing reduces large photos in a fast first step with the same quality, a watermark is read once per batch and blended only where it sits, and images passed to and from ImageMagick are no longer compressed on the way.
+- **Faster command-line batch folder scans, GIMP layer blending and JPEG 2000 decoding.**
+- **Dolby Vision profile 5 videos no longer show green thumbnails.** Dolby Vision profile 5 video (streaming downloads and some phone and camera recordings) stores its picture in Dolby's own colour space, so a decoder that ignores the Dolby Vision data draws it washed-out green. On a PC where Windows can play the video itself, SageThumbs 2K still handed such files to Windows' own decoder first, in File Explorer's thumbnails as well as in Quick Preview and on the command line, and Matroska (`.mkv`) files were not corrected at all. They now go to SageThumbs 2K's own Dolby Vision reader, MP4, MOV and Matroska alike, so the thumbnail matches what a Dolby Vision player shows. Profile 8 video and ordinary HEVC are unchanged by this.
+- **HDR10 videos no longer look washed out in thumbnails.** An HDR10 HEVC video, and a Dolby Vision profile 8.1 one whose picture is ordinary HDR10, was handed to Windows' own decoder on a PC that can play it, and Windows draws the raw HDR signal as it is, which comes out pale and flat. These videos, in MP4 and Matroska files, including those that keep their decoder settings inside the first frame, now go to SageThumbs 2K's own reader, which maps HDR to normal colours the way HDR photos are, so the thumbnail looks like the video. Ordinary and HLG videos are unchanged.
+- **The taskbar no longer shrinks back to one row, or disappears for a moment, after signing in.** When SageThumbs 2K needed to refresh old thumbnails at the next sign-in, it restarted File Explorer while Windows was still setting up the taskbar. It now waits until the taskbar has been up for a minute, and schedules that refresh at most once per version, so another image program taking file types back can no longer cause a restart at every boot.
+- **Switching off the right-click menu also removes "Build thumbnails here" and "Use folder.ico icons" from folders.** Those two folder entries kept showing because they only followed their own boxes.
+
 ## 5.6.0
 
 **TL;DR**

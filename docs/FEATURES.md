@@ -238,7 +238,8 @@ output claims its own name before it is written, so two jobs never land on one f
   **WebP lossless/lossy + quality** · PNG compression · **AVIF / JPEG XL quality**), an **estimated output
   size** under the format that updates as the format or quality changes (the first picture encoded in the
   background, so you can pick the smallest file that still looks right before converting; shown for the
-  formats SageThumbs writes itself, not the ImageMagick ones or PDF, and skipped for very large files), a **Resize** checkbox with
+  formats SageThumbs writes itself, not the ImageMagick ones or PDF, and skipped for very large files; a **Preview result** button
+  beside it opens that same encoded picture in Quick preview at 100%, with the original one hold away, see section 3), a **Resize** checkbox with
   presets *or* a custom **W × H**, a **Watermark** option (an image of your choice in a
   corner or the centre, with size and opacity), an output-folder picker, and a progress bar. Batch:
   applies to the whole selection. OneDrive files that are still cloud-only (not yet
@@ -528,6 +529,16 @@ plus these viewer-only extras:
   the price, with **US$2 a month** as the button and **US$20 a year** as a quiet link beside it
   (each opens that plan's checkout). Licensed and Business copies see no offer. Choosing Not now on the pay
   screen hands Space back to Windows, so this row is where it is bought later.
+- **Compare a conversion with its original.** The Convert dialog's **Preview result** button (next to the
+  size estimate) opens the picture that would be written, not a re-encode: the very bytes the estimate
+  measured, with the dialog's format, quality, resize and watermark. It opens at **100%** (one image pixel
+  per screen pixel), and the caption always says what is on screen ("Encoded: JPEG q40, 133 KB" or
+  "Original"). **Hold C**, or hold the mouse on **Hold to compare** in the toolbar, to see the original;
+  let go and the encoded picture is back, with zoom and pan unchanged and no reload flash. Losing focus
+  lets go. When a resize makes the output a different size, the original is scaled to match and the
+  caption says so. It is Quick preview, so it follows the same Supporter rule as the Space bar. The
+  temporary file lives under `%TEMP%\st2k-compare` and is deleted when the dialog closes (and swept at the
+  next start if a crash left it).
 - **A per-extension blocklist** (**Settings ▸ Quick preview**): list the extensions you never
   want previewed at all. Empty by default, and deliberately separate from the File types page,
   which governs Explorer thumbnails rather than the preview window.

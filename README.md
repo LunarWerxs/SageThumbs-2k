@@ -25,17 +25,7 @@ A **Windows 11** shell extension that adds Explorer thumbnails, a right-click im
 &nbsp;
 <img src="assets/screenshots/preview2.png" alt="The SageThumbs 2K right-click menu: convert, resize, combine to PDF/CBZ, OCR, set as wallpaper and more" width="200" />
 
-<br/>
-
-<h2>Note from the Developer</h2>
-
-<blockquote>
-  <p>
-    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license , apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
-  </p>
-</blockquote>
-
-<br/>
+<br/><br/>
 
 <img src="assets/screenshots/convert.png" alt="The SageThumbs 2K Convert dialog: batch convert to JPG/PNG/WebP with resize, quality and output-folder options" width="500" />
 
@@ -74,7 +64,7 @@ SageThumbs 2K is for anyone whose folders show blank icons: RAW shooters, Photos
 
 ---
 
-## Notes from the Developer
+## Note from the Developer
 
 > I'm a huge fan of SageThumbs. There are 4 things I always install on a new build, Chrome, XnShell, Everything and SageThumbs. Having noticed multiple system crashes from SageThumbs recently and no update in almost a decade, I decided it was time to right this injustice...
 >

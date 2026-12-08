@@ -1,6 +1,6 @@
 # Run the SHIPPED ARM64 portable zip on real ARM64 silicon.
 #
-# Why this exists, given ci.yml already has an ARM64 job: that job proves portable MODE using
+# Why this exists, given the builder's CI already has an ARM64 leg (windows.sh): that leg proves portable MODE using
 # debug binaries it assembles itself, and deliberately skips the ImageMagick payload. The zip
 # we actually publish is never executed by anything. `build-release.ps1 -Portable` skips its own
 # smoke test when cross-building (an x64 box cannot run ARM64 code at all), and the packaging
@@ -14,7 +14,7 @@
 #
 # The second job does the same for the INSTALLERS, which nothing ran from the release either: it
 # installs the published ARM64 setup on ARM64 silicon, then has the installed app update itself
-# in place through the same `test-self-update.ps1` harness ci.yml runs on x64 (the in-app
+# in place through the same `test-self-update.ps1` harness the builder's CI runs on x64 (the in-app
 # updater picks the `-arm64.exe` asset on these machines, so this is the update they get). Its
 # x64 row does the same with the x64 setup on a clean x64 runner, with files held open.
 name: ARM64 portable verify
@@ -228,7 +228,7 @@ jobs:
       - name: Portable mode is on, and it is the ini that does it
         shell: pwsh
         run: |
-          # The marker ini ships INSIDE the zip, so unlike ci.yml's synthetic check this proves
+          # The marker ini ships INSIDE the zip, so unlike the builder's synthetic check this proves
           # the real payload's portability. Distinctive values make the answer observable, and
           # the negative control is the load-bearing half.
           $st2k = Join-Path $env:drop 'st2k.exe'
@@ -237,7 +237,7 @@ jobs:
             throw "the portable marker $iniName is missing from the zip - it IS the switch"
           }
           Set-Content (Join-Path $env:drop $iniName) -Value @('[Settings]', 'MaxSize=42', 'Width=137', 'Height=137')
-          # Anchored on the doctor's own labels (as arm64-tests.yml does): a bare '137' also
+          # Anchored on the doctor's own labels (as the retired arm64-tests.yml did): a bare '137' also
           # matches inside a hash, a timing or a path.
           $report = & $st2k doctor 2>&1 | Out-String
           if ($LASTEXITCODE -ne 0) { Write-Host $report; throw "st2k doctor failed (exit $LASTEXITCODE)" }
