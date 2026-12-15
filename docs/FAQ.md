@@ -65,11 +65,12 @@ file associations** takes them again later. `st2k doctor` lists both under "Per-
 <details>
 <summary><b>Why does the old right-click menu still appear after an update?</b></summary>
 
-File Explorer can keep the previous menu in memory even after the new version is installed.
-If setup offers **Restart Explorer**, let any file copies or moves finish first. The desktop briefly
-disappears and SageThumbs tries to reopen your folders. Tab groups may change.
-Choose **Later** to keep everything open. Signing out of Windows and back in loads the
-updated menu. Silent updates also leave Explorer running.
+File Explorer can keep the previous menu in memory. If the desktop or taskbar has it loaded,
+the new menu appears the next time you sign in to Windows. You can keep working until then.
+
+For folders running separately, setup may offer **Reopen folders**. Let file copies and moves
+finish first. SageThumbs tries to restore the folders, but tab groups may change.
+Choose **Later** to leave them open. Silent updates leave all Explorer windows alone.
 
 </details>
 
