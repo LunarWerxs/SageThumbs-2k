@@ -28,6 +28,12 @@ For a portable or custom installation, open the folder containing **st2k.exe**, 
 
 Look under **This file** for the decoder and Explorer results. This test can populate a thumbnail in the cache. A local file with zero bytes has no picture to read. A ZIP without readable images can show its ordinary archive icon. A TypeScript source file shares the `.ts` extension with transport stream video.
 
+### If a file check hangs after an update
+
+In 6.0.0, the general check can pass while Windows still has an older thumbnail handler loaded. If a file check hangs even on a small local PNG, **save your work, sign out of Windows and sign back in**. Open the folder in **Large icons** view and check the picture again.
+
+Clearing the cache cannot unload a running handler. Leave the cache and file associations alone for this step. If the problem continues, note whether it affects one file type or several.
+
 ### What to do next
 
 1. **If everything looks right, stop.** The log can show up to 20 earlier errors, including repeated requests. They can predate an update. They don't count unique files.
