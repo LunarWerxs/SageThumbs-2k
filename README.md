@@ -6,7 +6,7 @@
 
 ### See your files before you open them.
 
-See RAW photos, Photoshop files, comics and 3D models in Windows 11 File Explorer. Right-click images to convert or resize them in batches.
+See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Explorer. Right-click a selection to convert, resize or organize the whole batch.
 
 [![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
@@ -17,7 +17,7 @@ See RAW photos, Photoshop files, comics and 3D models in Windows 11 File Explore
 
 <a href="https://sourceforge.net/projects/sagethumbs-2k/"><img src="https://a.fsdn.com/con/app/syndication/badge_img_direct/oss-rising-star/oss-rising-star/?variant_id=sf" alt="SourceForge Rising Star award" width="110" /></a>
 
-[**⬇ Download**](https://github.com/LunarWerxs/SageThumbs-2k/releases) · [Compare](#compare-windows-tools) · [Website](https://sagethumbs.lunarwerx.com/) · [Features](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FEATURES.md) · [Formats](https://sagethumbs.lunarwerx.com/#formats) · [FAQ](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md) · [Changelog](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md)
+[**⬇ Download**](https://github.com/LunarWerxs/SageThumbs-2k/releases/latest) · [Install](#-install) · [Compare](#compare-windows-tools) · [Website](https://sagethumbs.lunarwerx.com/) · [Features](#-features) · [Formats](https://sagethumbs.lunarwerx.com/#formats) · [FAQ](#faq) · [Changelog](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md)
 
 **Free for personal use** · [Plans and licensing](#-license)
 
@@ -25,11 +25,37 @@ See RAW photos, Photoshop files, comics and 3D models in Windows 11 File Explore
 
 </div>
 
+## What's new in 6.0
+
+- **Find a setting.** Resize the window to suit your desktop. Press **Ctrl+F** to search across all 12 categories, including the names of menu actions.
+- **Review a shoot.** Press **Space** on a photo, then **B** to compare it with the next one. Mark your picks and send just those files to Convert.
+- **Save a recipe.** Set the size, format, watermark and destination once. Run it later from **Convert into** and check the output names before writing files.
+- **Tap to edit, hold to save.** Set a screenshot shortcut to capture your full screen, your last selection or a fixed region.
+- **See 29 more file types.** Explorer now recognizes **464 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
+
+[All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#-license)
+
+## Notes from the Developer
+
+> I'm a huge fan of SageThumbs. There are 4 things I always install on a new build, Chrome, XnShell, Everything and SageThumbs. Having noticed multiple system crashes from SageThumbs recently and no update in almost a decade, I decided it was time to right this injustice...
+>
+> After about a week, and an embarrassing amount of tokens, we now have a ground-up, rust native, alternative that now supports hundreds of formats, extensive red teaming, obsessively optimized for speed with carefully audited packaging, dozens of iterations through UI/UX for simplicity, menu editors, a color picker, screenshot tool, etc.
+>
+> Please tell your friends, star the repo and if you find anything broken, please let me know.
+
+<blockquote>
+  <p>
+    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license , apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
+  </p>
+</blockquote>
+
 ## 📦 Install
 
-1. [Download the Windows 11 installer](https://github.com/LunarWerxs/SageThumbs-2k/releases). Choose `SageThumbs2K-Setup-<version>.exe` for x64 or `SageThumbs2K-Setup-<version>-arm64.exe` for Windows on Arm.
-2. Run setup and choose **Personal** or **Business**. Choose Business to start a free 7-day trial.
-3. Open a folder in Explorer and switch to **Large icons** to see thumbnails.
+1. [Download the latest release](https://github.com/LunarWerxs/SageThumbs-2k/releases/latest). Choose `SageThumbs2K-Setup-<version>.exe` for an Intel or AMD PC, or `SageThumbs2K-Setup-<version>-arm64.exe` for Windows on Arm.
+2. Run the installer and choose **Personal** or **Business**. Both installers include the full set of decoders.
+3. In File Explorer, open a folder and select **View → Large icons**. Right-click a file to try **SageThumbs 2K → Convert**.
+
+**Upgrading?** Keep working if Windows still shows the old menu. It updates at your next sign-in. If setup offers to reopen separate folder windows, choose **Later** to keep your tabs as they are.
 
 <details>
 <summary><b>Installer vs. portable zip</b></summary>
@@ -47,71 +73,250 @@ Extract the zip to its permanent folder and register the extension in **Settings
 
 </details>
 
-<a id="-features"></a>
+## ✨ Features
 
-## Try it in Explorer
+**Settings and the right-click menu** · Drag commands and dividers into the order you want, hide tools you never use and choose which commands appear for your files.
 
-- Select several images and **right-click → SageThumbs 2K → Convert** to choose a format and size.
-- Press **Ctrl+F** in Settings to find a control.
-- Enable **Quick preview** with Supporter or Business. Select a file and press **Space**. Use **←** and **→** to browse, **F11** for full screen and **Ctrl+F** to search a PDF.
+<p align="center"><img src="assets/screenshots/settings.gif" alt="Settings tour showing the compact sidebar, search and grouped controls" width="73%" />&nbsp;&nbsp;<img src="assets/screenshots/preview2.png" alt="SageThumbs 2K right-click menu with Convert, Resize, Copy, Combine and other file actions" width="21.8%" /></p>
 
-<img src="assets/screenshots/settings.gif" alt="The compact Settings sidebar and the controls on each page" width="620" />
-&nbsp;
-<img src="assets/screenshots/preview2.png" alt="The complete SageThumbs 2K file menu, from Convert to Settings" width="150" />
+| When you want to… | Try this |
+| --- | --- |
+| **Find the right photo** | See the embedded camera RAW preview, preserve transparency or add a checkerboard. Choose a format badge, the Windows icon or a clean corner for each file type. |
+| **Browse cloud folders** | Show thumbnails for local files in OneDrive, Synology Drive and other synced folders. Online-only files stay online. |
+| **Find a book or comic** | Pick a cover image, sort pages naturally, skip filler pages or show a contact sheet for an archive. |
+| **See inside documents** | Use the Explorer preview pane. Show Office document excerpts when a saved thumbnail is missing, or inspect EXIF and tags in the Details pane. |
+| **Prepare a batch of images** | Convert, resize, rotate, apply a watermark or remove metadata. Check the estimated output size before exporting. |
+| **Fit an attachment limit** | Right-click and choose **Compress to size** to target a file size. Use **Shrink for email** for preset dimensions. |
+| **Organize a folder** | Rename a selection with a pattern, sort files into folders, set a folder icon or combine pages into a PDF or CBZ comic. |
+| **Grab a color** | Choose **Pick color** to sample a pixel anywhere on your screen. |
+| **Check your work** | In Quick preview, browse photos, play audio or video, read email, inspect code and Markdown or search a PDF. |
+| **Reuse text from a picture** | Run OCR on a file or a screen selection. Correct recognized words before copying, or combine scans into a searchable PDF. |
+
+**Free for personal use** includes thumbnails, Explorer’s preview pane, conversion, resizing and file organization. Quick preview, screenshots and OCR each have a separate 14-day trial.
+
+### Convert and Quick preview
+
+<p align="center"><img src="assets/screenshots/convert.png" alt="Convert with resize, watermark and metadata controls" width="39%" />&nbsp;&nbsp;<img src="assets/screenshots/preview-collage.png" alt="Quick preview displaying Markdown, email, a 3D model and source code" width="56.3%" /></p>
 
 <details>
-<summary><b>See Convert and Quick preview</b></summary>
+<summary><b>Review photos, save picks and compare two images</b></summary>
 
-<img src="assets/screenshots/convert.png" alt="Convert with resize, watermark and metadata controls" width="500" />
+Enable **Quick preview** in Settings. Select a file in Explorer, on the desktop, in [Everything](https://www.voidtools.com/) search results or in a standard Open or Save dialog. Press **Space**.
 
-<img src="assets/screenshots/preview-collage.png" alt="Quick preview displaying Markdown, email, a 3D model and source code" width="840" />
+| Shortcut | Action |
+| --- | --- |
+| **←** / **→** · **F11** | Browse files or switch to full screen. |
+| **B** · **Ctrl+B** | Compare with the next photo or choose a second one. |
+| **P** · **X** · **Ctrl+Z** | Pick, reject or undo a mark. Rejecting a photo leaves the file untouched. |
+| **R** · **Shift+R** | Show only picks or only rejects. |
+| **Ctrl+Shift+M** · **Ctrl+Shift+O** | Save marks to a local `.st2k-review` file or reopen a saved review. |
+| **Ctrl+Shift+P** · **Ctrl+Shift+E** | Copy picks to a folder or open them in Convert. |
 
-<img src="assets/screenshots/preview-quicklook.png" alt="Quick preview displaying a sample Rust file with syntax highlighting and line numbers" width="840" />
-
-<img src="assets/screenshots/preview-pdf.png" alt="SageThumbs 2K Quick preview as a PDF viewer with continuous scrolling through a multi-page document, a clickable page-thumbnail strip, and Ctrl+F text search that jumped to the matching page" width="840" />
+Save the review before closing the viewer if you want to keep your marks.
 
 </details>
 
+<details>
+<summary><b>Read code and search a PDF without opening an editor</b></summary>
+
+Quick preview highlights source code and shows line numbers. In a PDF, press **Ctrl+F** to search or select a thumbnail to jump to a page.
+
+<p align="center"><img src="assets/screenshots/preview-quicklook.png" alt="Quick preview with Rust syntax highlighting and line numbers" width="92%" /></p>
+<p align="center"><img src="assets/screenshots/preview-pdf.png" alt="PDF preview showing a search result, continuous scrolling and the page sidebar" width="74%" /></p>
+
+</details>
+
+<details>
+<summary><b>Set up tap or hold screenshots</b></summary>
+
+1. Enable the shortcut in **Settings → Screenshots**. The default is **Ctrl+Print Screen**.
+2. In **Hold shortcut**, select the full screen, last region or fixed region. Set the destination under **Screenshot files**.
+3. Tap to select, crop and annotate. Hold for **0.6 seconds** to save automatically. If the region still needs a selection, the editor opens first.
+
+Save up to 12 presets, recall them from the tray or turn on local capture history. In the editor, **Ctrl+C** copies and **Ctrl+S** saves.
+
+</details>
+
+[All features and shortcuts](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FEATURES.md) · [Report a bug or request a format](https://github.com/LunarWerxs/SageThumbs-2k/issues)
+
 ## Compare Windows tools
 
-SageThumbs 2K 6.0 vs Icaros, MysticThumbs, original SageThumbs, PowerToys and QuickLook.
-
-✅ Listed · ❌ Not listed · — Unconfirmed · ⭐ Highest count
-
-<a id="-supported-formats"></a>
+✅ Listed · ❌ Not listed · ⭐ Highest count
 
 ### Explorer thumbnails
 
-| Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
+| Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Listed extensions | **464** ⭐ | — | 261 | 224 | 6 |
-| Camera RAW extensions | 34 | — | **35** ⭐ | — | 0 |
-| Video frames · MKV | ✅ | ✅ | ❌ | — | ❌ |
-| Album art · FLAC | ✅ | ✅ | ❌ | — | ❌ |
-| EPUB and CBZ covers | ✅ | ✅ | ✅ | — | ❌ |
-| PDF and SVG | ✅ | — | ✅ | — | ✅ |
-| STL and G-code | ✅ | — | ❌ | — | ✅ |
-| Word · DOCX | ✅ | — | ✅ | — | ❌ |
-| Textures · PVR | ✅ | — | ✅ | — | ❌ |
+| Listed extensions | **464** ⭐ | 98 | 261 | 224 | 6 |
+| Camera RAW extensions | 34 | 0 | **35** ⭐ | 29 | 0 |
+| Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
+| EPUB and CBZ covers | ✅ | ✅ | ✅ | ❌ | ❌ |
+| PDF | ✅ | ❌ | ✅ | ✅¹ | ✅ |
+| SVG | ✅ | ❌ | ✅ | ❌ | ✅ |
+| STL and G-code | ✅ | ❌ | ❌ | ❌ | ✅ |
+| Word · DOCX | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Textures · PVR | ✅ | ❌ | ✅ | ❌ | ❌ |
+
+¹ Original SageThumbs lists PDF but disables it by default.
 
 ### Preview and file tools
 
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#quick-preview) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFeatures) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/) | [QuickLook](https://github.com/QL-Win/QuickLook) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Space to preview | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Right-click conversion | ✅ | — | ✅ | — | ❌ |
-| Batch resize | ✅ | — | ❌ | ✅ | ❌ |
+| Right-click conversion | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Batch resize | ✅ | ❌ | ❌ | ✅ | ❌ |
 | Copy text from screen | ✅ | ❌ | ❌ | ✅ | ❌ |
-| Capture a region | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Capture a region | ✅ | ❌ | ❌ | ✅ | ❌ |
+
+Quick preview, screenshots and OCR in SageThumbs 2K require Supporter or Business after the trial.
 
 <details>
 <summary>Sources and counting method</summary>
 
-Product names link to the feature lists checked in December 2026. The totals count distinct extensions before optional plug-ins. MysticThumbs lists numbered Blender backups separately. The original SageThumbs count covers GFL only. PowerToys counts only its Explorer thumbnail add-ons. Icaros supports configurable FFmpeg types.
+December 2026. We counted distinct filename extensions in each product’s own lists, excluding third-party plug-ins. Several extensions can represent the same format. The stars mark the largest listed counts. We checked feature lists and registration data, without timing competing products.
 
-A cross means the feature is absent from the cited list. A dash marks incomplete information. See also [Icaros cover support](https://github.com/Xanashi/Icaros/releases), [Peek](https://learn.microsoft.com/en-us/windows/powertoys/peek) and [Text Extractor](https://learn.microsoft.com/en-us/windows/powertoys/text-extractor).
+- [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) reports registered extensions through `st2k formats`.
+- [Icaros 3.3.6](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) includes 98 distinct extensions across its thumbnail presets, including PSD. You can add other FFmpeg types manually.
+- [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) lists 32 numbered Blender backups separately. Its [Explorer menu](https://mysticcoder.net/mysticthumbshelp/topics/idh-shellcontextmenu.htm) offers conversion. Thumbnail scaling differs from resizing the original images in a batch.
+- [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) uses the GFL library. Its [bundled readers](https://github.com/raspopov/SageThumbs/blob/2a6823ae885fc27ebbf8df8510ec7a5157480027/gfl/libW/libgfl340.dll) account for 27 camera RAW extensions plus CRW and K25. Its [default exclusions](https://github.com/raspopov/SageThumbs/blob/2a6823ae885fc27ebbf8df8510ec7a5157480027/SageThumbs/SageThumbs.cpp#L344) include PDF.
+- [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) adds six Explorer thumbnail types. [Peek](https://learn.microsoft.com/en-us/windows/powertoys/peek), [Text Extractor](https://learn.microsoft.com/en-us/windows/powertoys/text-extractor) and [ZoomIt](https://learn.microsoft.com/en-us/windows/powertoys/zoomit) cover previews, OCR and region capture. [Image Resizer](https://learn.microsoft.com/en-us/windows/powertoys/image-resizer) uses a fallback encoder when it cannot save the original format. The conversion row requires choosing a target format from Explorer.
+- [QuickLook](https://github.com/QL-Win/QuickLook/wiki/Supported-File-Types) covers Space-bar previews. The file tools table counts built-in actions.
 
 </details>
+
+## 🗂 Supported formats
+
+[Search all 464 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
+
+<details>
+<summary><b>Images, design, textures and 3D (293)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
+
+`3dm` `3mf` `aai` `aco` `act` `af` `afdesign` `afphoto` `afpub` `aftemplate` `ai` `ait` `ani` `apk` `apkm` `apks` `apng` `appx` `appxbundle` `ase` `aseprite` `avci` `avif` `avifs` `avs` `bgcode` `blend` `blend1` `blend10` `blend11` `blend12` `blend13` `blend14` `blend15` `blend16` `blend17`
+
+`blend18` `blend19` `blend2` `blend20` `blend21` `blend22` `blend23` `blend24` `blend25` `blend26` `blend27` `blend28` `blend29` `blend3` `blend30` `blend31` `blend32` `blend4` `blend5` `blend6` `blend7` `blend8` `blend9` `bmp` `btf` `bw` `c4d` `cal` `cals` `cdr` `cdt` `cin` `clip` `cmx` `crx` `cur`
+
+`cut` `cxr` `dcm` `dcx` `dds` `dib` `dicom` `dpx` `drawcraft` `dwg` `dxf` `dxt1` `dxt5` `emf` `emg` `emz` `eps` `epsf` `exr` `f3d` `farbfeld` `fcbak` `fcstd` `fcstd1` `ff` `fits` `fl32` `fli` `fts` `gbr` `gco` `gcode` `ggr` `gif` `gih` `gpl`
+
+`ham` `hdp` `hdr` `hdri` `heic` `heics` `heif` `heifs` `hif` `hrz` `icb` `icns` `ico` `icon` `iff` `ilbm` `im1` `im24` `im32` `im8` `int` `inta` `ipa` `j2c` `j2k` `jfi` `jfif` `jif` `jng` `jnx` `jp2` `jpc` `jpe` `jpeg` `jpf` `jpg`
+
+`jpm` `jps` `jpx` `jxl` `jxr` `kla` `koa` `kpl` `kra` `ktx` `ktx2` `layout` `lbm` `livp` `mac` `mat` `max` `mcaddon` `mcpack` `mctemplate` `mcworld` `miff` `mng` `mpo` `msix` `msixbundle` `mtv` `neo` `nupkg` `obj` `ora` `otb` `pal` `pam` `pat` `pbm`
+
+`pc1` `pc2` `pc3` `pcd` `pcraft` `pcx` `pdb` `pdd` `pdn` `pec` `pes` `pfm` `pgm` `pgx` `ph` `phm` `pi1` `pi2` `pi3` `pic` `pix` `pjp` `pjpeg` `ply` `png` `pnm` `ppm` `procreate` `psb` `psd` `psdt` `psp` `pspbrush` `pspframe` `pspimage` `pspmask`
+
+`pspselection` `pspshape` `psptube` `ptif` `pvr` `pwp` `pxo` `qoi` `ras` `rgb` `rgba` `rgbe` `rla` `rle` `rmf` `scr` `sct` `sf3` `sfw` `sgi` `sham` `six` `sixel` `skb` `sketch` `sketchpalette` `skm` `skp` `sldasm` `slddrw` `sldprt` `soc` `spla` `sti` `stl` `sun`
+
+`svg` `svgz` `swatches` `swf` `tf8` `tga` `thm` `tif` `tiff` `tiff64` `tim` `tm2` `tn1` `tn2` `tn3` `tny` `tpic` `tub` `vda` `vectorcraft` `vicar` `viff` `vips` `vsix` `vst` `vtf` `wbmp` `wdp` `webp` `wmf` `wmp` `wmz` `wpg` `xapk` `xbm` `xcf`
+
+`xd` `xpm` `xv` `xwd` `xyze`
+
+</details>
+
+<details>
+<summary><b>Camera RAW (34)</b> · CR3, ARW, NEF, DNG, RAF</summary>
+
+`3fr` `arw` `bay` `cap` `cr2` `cr3` `crw` `dcr` `dcs` `dng` `drf` `erf` `fff` `iiq` `k25` `kdc` `mdc` `mef` `mos` `mrw` `nef` `nrw` `orf` `ori` `pef` `ptx` `pxn` `raf` `rw2` `rwl` `sr2` `srf` `srw` `x3f`
+
+</details>
+
+<details>
+<summary><b>Documents and presentations (73)</b> · PDF, DOCX, XLSX, PPTX, DjVu</summary>
+
+`css` `csv` `diz` `djv` `djvu` `doc` `docm` `docx` `dot` `dotm` `dotx` `ggb` `htm` `html` `indd` `indt` `ini` `json` `jsonc` `jsonl` `key` `log` `md` `nfo` `numbers` `odf` `odg` `odp` `ods` `odt` `otg` `otp` `ots` `ott` `pages` `pdf`
+
+`pot` `potm` `potx` `pps` `ppsm` `ppsx` `ppt` `pptm` `pptx` `pub` `reg` `rst` `rtf` `sql` `srt` `thmx` `toml` `tsv` `txt` `vsd` `vsdm` `vsdx` `vssx` `vstx` `vtt` `xhtml` `xls` `xlsb` `xlsm` `xlsx` `xlt` `xltm` `xltx` `xmind` `xml` `yaml`
+
+`yml`
+
+</details>
+
+<details>
+<summary><b>Video (30)</b> · MKV, WebM, MP4, MOV</summary>
+
+`3g2` `3gp` `asf` `avi` `divx` `f4v` `flv` `lrv` `m1v` `m2p` `m2t` `m2ts` `m2v` `m4v` `mk3d` `mkv` `mov` `mp2v` `mp4` `mpeg` `mpg` `mpv` `mts` `ogv` `qt` `trp` `ts` `vob` `webm` `wmv`
+
+</details>
+
+<details>
+<summary><b>Audio (19)</b> · MP3, FLAC, M4A, OGG</summary>
+
+`aac` `aif` `aifc` `aiff` `ape` `dff` `dsf` `flac` `m4a` `m4b` `mp3` `mpc` `oga` `ogg` `opus` `spx` `wav` `wma` `wv`
+
+</details>
+
+<details>
+<summary><b>Ebooks and comics (12)</b> · EPUB, MOBI, CBZ, CBR</summary>
+
+`azw` `azw3` `cb7` `cbr` `cbt` `cbz` `epub` `fb2` `fbz` `mobi` `phz` `prc`
+
+</details>
+
+<details>
+<summary><b>Archives (3)</b> · 7Z, RAR, ZIP</summary>
+
+`7z` `rar` `zip`
+
+</details>
+
+## 🦀 How it works
+
+SageThumbs 2K is a clean-room Rust successor to the original SageThumbs. It registers with Windows so thumbnails appear in the folders and file dialogs you already use. Explorer asks for a picture at the size it needs.
+
+<details>
+<summary><b>Decoders, color management and large files</b></summary>
+
+- **Photos and artwork.** The provider can read embedded previews in RAW, PSD and PSB files. It uses ICC profiles to map colors to sRGB and preserves transparency.
+- **Windows integration.** Windows hosts the thumbnail provider in an isolated process. The menu integrates with both the modern Windows 11 menu and **Show more options**.
+- **Decoding.** The pipeline uses Rust decoders, Windows Imaging Component codecs and a bundled ImageMagick worker. SVG uses resvg. Some types depend on the codecs installed on your PC.
+- **Large and damaged files.** Read limits and timeouts bound the work for a thumbnail. When a decoder cannot produce a picture, Windows can fall back to an icon.
+
+[Technical details](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FEATURES.md) · [Project background](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
+
+</details>
+
+<details>
+<summary><b>Command line, automation and accessibility</b></summary>
+
+Run `st2k formats` to see the list on your PC, `st2k formats --json` for scripts or `st2k --help` for commands. The command line is free for personal use. The optional MCP server for AI tools starts with `st2k --mcp` and is part of Supporter and Business.
+
+Settings has **36 languages**, keyboard navigation, controls labeled for screen readers, light and dark themes, and Windows high contrast support. Press **Ctrl+F** to find a setting by name.
+
+</details>
+
+## FAQ
+
+<details>
+<summary><b>What do I need to install?</b></summary>
+
+Use Windows 11 on x64 or ARM64. The regular installer registers the shell components. Choose the portable zip if you need per-user setup. To check the installer’s publisher, open **Properties → Digital Signatures** and look for **LUNARWERX LLC**.
+
+</details>
+
+<details>
+<summary><b>Why do I still see an icon for a supported file?</b></summary>
+
+Try **Large icons**, then check that thumbnails are enabled in **General** and the extension is selected in **File types**. Check the maximum file size, too. A cloud-only file may need a local copy. If another app took over a file type, use the repair options in Settings.
+
+[More thumbnail fixes](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#thumbnails)
+
+</details>
+
+<details>
+<summary><b>Is the Explorer preview pane the same as pressing Space?</b></summary>
+
+The Explorer pane sits beside your files. Toggle it with **Alt+P** on an installed copy. It’s free for personal use. **Space** opens Quick preview in a separate window with browsing, playback and photo review. You can try it for 14 days.
+
+</details>
+
+<details>
+<summary><b>Can I switch a personal installation to business use?</b></summary>
+
+Open **Settings → Licence** and choose **Start 7-day business trial** or enter your business key. [Licensing FAQ](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#licensing)
+
+</details>
+
+[Full FAQ](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md) · [Installer warnings](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#antivirus-and-smartscreen) · [Updates and uninstalling](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#settings-updates-uninstalling)
 
 ## 📜 License
 
@@ -135,8 +340,29 @@ Free for noncommercial use. Business use requires a subscription per Windows ins
 
 </details>
 
-<a id="faq"></a>
+## ⭐ Like it? Help it grow
 
-## Support
+If SageThumbs 2K earned a spot on your new PC, [star the repo](https://github.com/LunarWerxs/SageThumbs-2k), [leave a review on SourceForge](https://sourceforge.net/projects/sagethumbs-2k/) or [recommend it on AlternativeTo](https://alternativeto.net/software/sagethumbs-2k/about/).
 
-[FAQ and troubleshooting](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md) · [Report a bug](https://github.com/LunarWerxs/SageThumbs-2k/issues) · [Join Discord](https://discord.gg/PsWpeNUzhk) · [About the project](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
+Found a file that won’t preview? [Open an issue](https://github.com/LunarWerxs/SageThumbs-2k/issues) with the file type, Windows version and what you expected to see. You can also use **About → Send feedback** or [join Discord](https://discord.gg/PsWpeNUzhk).
+
+## 🙏 Credits
+
+Thanks to Nikolay Raspopov for the original [SageThumbs](https://github.com/raspopov/SageThumbs). The new implementation builds on [image-rs](https://github.com/image-rs/image), [resvg](https://github.com/linebender/resvg), [windows-rs](https://github.com/microsoft/windows-rs), [djvu-rs](https://crates.io/crates/djvu-rs) and [ImageMagick](https://imagemagick.org/).
+
+[DarkThumbs](https://github.com/fire-eggs/DarkThumbs) and [Calibre](https://calibre-ebook.com/) inspired the ebook and comic covers, [Flameshot](https://flameshot.org/) inspired the capture editor and [XnShell](https://www.xnview.com/) inspired the right-click tools.
+
+<div align="center">
+
+Made by [LunarWerx Studios](https://lunarwerx.com) · [RepoYeti](https://repoyeti.com) · [QuickDictate](https://quickdictate.lunarwerx.com) · [WatchArr](https://watcharr.lunarwerx.com)
+
+<sub>Made with 🦀 for people who have too many weird files.</sub>
+
+</div>
+
+<details>
+<summary><b>⭐ Star history</b></summary>
+
+<a href="https://www.star-history.com/?repos=lunarwerxs%2Fsagethumbs-2k&type=date&legend=bottom-right"><img src="https://api.star-history.com/svg?repos=lunarwerxs%2Fsagethumbs-2k&type=Date&theme=dark&legend=bottom-right" width="100%" alt="SageThumbs 2K GitHub stars over time"></a>
+
+</details>
