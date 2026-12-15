@@ -103,12 +103,11 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `st2k doctor`
+      label: Doctor report (optional)
       description: |
-        Optional, but it usually answers the whole thing on its own. It's a read-only
-        self-check — it changes nothing. Open a terminal in your SageThumbs folder
-        (`C:\Program Files\SageThumbs2K`, or wherever you unzipped the portable copy) and run
-        `.\st2k.exe doctor`, then paste the result. It's automatically formatted as code.
+        In **SageThumbs 2K → Repair & updates**, choose **Check for problems** (6.0.0) or **Run Doctor**.
+        For a single file, choose **Check a file…** if available or [run Doctor from PowerShell](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#how-to-run-doctor).
+        Copy the report, remove personal names and private paths, then paste it here.
       render: text
 
   - type: textarea

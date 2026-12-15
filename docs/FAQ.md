@@ -1,8 +1,6 @@
 # SageThumbs 2K FAQ
 
-Short answers to the things people actually ask. If your problem is thumbnails not appearing,
-start with **`st2k doctor`** (below): it checks the whole chain and prints a fix for each thing
-it finds, which is faster than guessing.
+Missing thumbnails? [Run Doctor](#how-to-run-doctor) first. You can check one file or the whole installation.
 
 - [Thumbnails](#thumbnails)
 - [Press Space to preview](#press-space-to-preview)
@@ -15,22 +13,35 @@ it finds, which is faster than guessing.
 
 ---
 
+## How to run Doctor
+
+**From Start.** Open **SageThumbs 2K**, select **Repair & updates**, then choose **Check for problems** in 6.0.0. If the button says **Run Doctor**, choose that. Read the **Verdict**. This check leaves Explorer running and makes no changes to your settings.
+
+**For one file.** If you see **Check a file…**, select it and choose the file. Otherwise, open **PowerShell** from Start. The first command checks the installation. The second checks one file. Replace the example path with the path you get from **Copy as path** in Explorer.
+
+~~~powershell
+& "$env:ProgramFiles\SageThumbs2K\st2k.exe" doctor
+& "$env:ProgramFiles\SageThumbs2K\st2k.exe" doctor "C:\Pictures\sample.psd"
+~~~
+
+For a portable or custom installation, open the folder containing **st2k.exe**, right-click an empty area and choose **Open in Terminal**. In PowerShell, run `.\st2k.exe doctor` or `.\st2k.exe doctor "C:\Pictures\sample.psd"`. Run as your usual Windows user.
+
+Look under **This file** for the decoder and Explorer results. This test can populate a thumbnail in the cache. A local file with zero bytes has no picture to read. A ZIP without readable images can show its ordinary archive icon. A TypeScript source file shares the `.ts` extension with transport stream video.
+
+### What to do next
+
+1. **If everything looks right, stop.** The log can show up to 20 earlier errors, including repeated requests. They can predate an update. They don't count unique files.
+2. **If Doctor reports a problem, follow its first fix and check again.** Use **Repair file associations** for missing registrations or a conflicting handler. It asks Windows to refresh thumbnails and keeps Explorer open.
+3. **If images are stale,** choose **Medium icons** or larger in Explorer and press **F5**. If **Refresh thumbnails** is available in **Repair & updates**, use it and revisit the folder. Windows draws thumbnails as you browse.
+4. **If the cause is still unclear,** turn on **Advanced → Verbose logging** on the Repair & updates page, reproduce the issue once, then turn logging off. Choose **Open diagnostics log**. Review names, paths and file details before sharing. The optional command `.\st2k.exe doctor --bundle "$env:TEMP\SageThumbs-doctor.zip"` creates a report, log extract, format list and settings snapshot from the program folder.
+5. **Reserve a full cache reset for persistent stale images.** In 6.0.0, **Rebuild thumbnail cache** closes Explorer, clears cached thumbnails and reopens Explorer. Finish transfers first. The taskbar can disappear and tabs can reopen as separate windows. If your version has **Clear cache and restart Explorer…**, that option is under **Advanced**.
+
 ## Thumbnails
 
 <details>
 <summary><b>Thumbnails are not showing up at all</b></summary>
 
-Run this in a terminal and read what it says:
-
-```
-st2k doctor
-```
-
-It is read-only, it walks the entire chain (Windows' own thumbnail switches, our four
-registrations, whether the DLL actually loads, whether another program has taken over the file
-types, your settings, and a live decode test), and it prints a specific fix under anything that
-is wrong. When asking for help, use its zip export, which bundles its findings with the relevant tail of
-the error log, instead of pasting output by hand. You will get a much faster answer.
+[Run Doctor](#how-to-run-doctor) before repairing anything.
 
 The three most common causes it finds:
 
@@ -38,7 +49,7 @@ The three most common causes it finds:
    View tab, untick it. A group policy can also force this on managed machines.
 2. **Another program took the file types.** Photo tools often claim `.jpg`, `.png` and RAW on
    install. Fix it in Settings, Repair & updates, **Repair file associations**, which re-registers every
-   format you have enabled and then clears the thumbnail cache. If a program keeps winning
+   format you have enabled and asks Explorer to refresh. If a program keeps winning
    anyway, tick **Take control from other apps** just below that button (off by default): it
    puts SageThumbs 2K's thumbnail and preview handler ahead of theirs for every enabled type, for
    your account only, and unticking it hands each one back.
@@ -77,9 +88,7 @@ Choose **Later** to leave them open. Silent updates leave all Explorer windows a
 <details>
 <summary><b>Some thumbnails appear, others stay as blank icons</b></summary>
 
-Windows caches thumbnails aggressively, and a file it failed on once stays failed. Settings,
-Advanced, **Rebuild thumbnail cache** clears Windows' cache and restarts Explorer, then reopens
-the folder windows you had open.
+[Check a file with Doctor](#how-to-run-doctor) and compare the **Decode this file** and **Explorer's own thumbnail** results. If both succeed, try **Large icons** and press **F5**. A stale image at one size can persist after another size has updated.
 
 If it is a whole format rather than scattered files, check that format is ticked in Settings,
 File types.
@@ -131,9 +140,7 @@ Versions before 3.0.5 enlarged it to fill the tile, which is the difference most
 noticed. Colours can shift a little on a file that carries a colour profile, because SageThumbs
 honours the profile.
 
-To hand a format back to Windows: Settings, File types, untick it, then Settings, Repair &
-updates, **Rebuild thumbnail cache**. Windows draws that format again from the next browse, on the
-desktop included.
+To hand a format back to Windows, untick it in **Settings → File types**, choose **Save**, then press **F5** in the folder. If the old picture persists, try the [refresh steps](#what-to-do-next).
 
 </details>
 
@@ -409,10 +416,8 @@ trace behind.
 <details>
 <summary><b>How do I uninstall?</b></summary>
 
-Normal Windows uninstall (Settings, Apps). It removes the registrations too. Windows keeps the
-thumbnails it cached while SageThumbs was installed; the uninstaller asks whether to clear that
-cache at the next restart (unticked keeps everything, and Windows' Disk Cleanup can clear it any
-time later). Unattended uninstalls leave it alone unless the command carries `/RESETTHUMBCACHE`.
+Open **Start**, search for **Uninstall SageThumbs 2K** and choose it. You can also use **Windows Settings → Apps → Installed apps → SageThumbs 2K → Uninstall**. Both remove the installed shell registrations. Windows can keep existing thumbnails. The optional cache reset at the next restart is off by default. Unattended uninstalls leave it off unless you pass `/RESETTHUMBCACHE`.
+
 For the portable copy, unregister first (Settings, General), then delete the folder.
 
 ---

@@ -926,20 +926,12 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
 - **Supported file types:** the full per-extension checklist (Extension / Category
   / Description columns), with bulk select and a **Defaults** button that re-ticks the
   recommended set; this resets *only* the file-type list (the whole-dialog factory reset
-  is the **Reset all settings** button under Diagnostics).
+  is the **Reset all settings** button under Data & Backup).
 - **Language:** system default or any of 36 complete translations. A release check
   keeps every locale at the same key and placeholder set as English.
-- **Diagnostics:** a **Verbose logging** toggle and an **Open diagnostics log** button:
-  the app writes a rotating log (version/OS header + a panic hook that records any crash
-  by `file:line` before `panic = abort` aborts) to `%LOCALAPPDATA%\SageThumbs2K.log`, so a
-  bug report can ship a real repro. A **Run Doctor** button checks every enabled file
-  type and reports whether SageThumbs actually owns its thumbnails, naming which other
-  program's icon handler has taken one over if so; the results can be exported as a
-  single zip file, including the relevant tail of the log, for a bug report. A **Repair
-  file associations** button re-registers
-  SageThumbs for every enabled format when another app has hijacked the thumbnails, then
-  clears the thumbnail cache so the fixed types redraw. Plus a **Reset all settings**
-  button that restores every option to its factory default.
+- **Diagnostics.** Open **Settings → Repair & updates → Check for problems** in 6.0.0 to [run Doctor](FAQ.md#how-to-run-doctor). It checks Windows thumbnail settings, shell registration, file types and the decoder. To test one file, run `.\st2k.exe doctor "C:\Pictures\sample.psd"` from the installation folder. Review the report for private paths before sharing it.
+- **Thumbnail repairs.** If Doctor finds a missing or conflicting registration, **Repair file associations** restores the enabled formats and asks Windows to refresh. Explorer stays open. The separate **Rebuild thumbnail cache** action in 6.0.0 restarts Explorer.
+- **Diagnostic log.** Use **Advanced → Verbose logging** to capture details while reproducing a problem. Switch it off again and choose **Open diagnostics log**. The log rotates at `%LOCALAPPDATA%\SageThumbs2K.log`.
 - **Hotkey service:** a live status line (Running / Stopped / Off) and a **Restart** button
   for the small background helper that powers the screenshot & custom-action hotkeys, plus
   Quick preview, the **Hide tray icon** toggle (the hotkeys still fire when it's hidden), and

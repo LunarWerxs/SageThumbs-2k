@@ -286,6 +286,8 @@ Settings has **36 languages**, keyboard navigation, controls labeled for screen 
 
 ## FAQ
 
+**Missing thumbnails?** Open **SageThumbs 2K → Repair & updates → Check for problems**. This runs Doctor in 6.0.0. Read the **Verdict** before changing anything. [Check a single file or run Doctor from PowerShell](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#how-to-run-doctor).
+
 <details>
 <summary><b>What do I need to install?</b></summary>
 
@@ -296,7 +298,7 @@ Use Windows 11 on x64 or ARM64. The regular installer registers the shell compon
 <details>
 <summary><b>Why do I still see an icon for a supported file?</b></summary>
 
-Try **Large icons**, then check that thumbnails are enabled in **General** and the extension is selected in **File types**. Check the maximum file size, too. A cloud-only file may need a local copy. If another app took over a file type, use the repair options in Settings.
+Try **Large icons**, then check that thumbnails are enabled in **General** and the extension is selected in **File types**. Check the maximum file size, too. A cloud-only file may need a local copy. If Doctor finds a registration problem, use **Repair file associations**.
 
 [More thumbnail fixes](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#thumbnails)
 
