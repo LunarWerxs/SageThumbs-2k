@@ -63,6 +63,17 @@ file associations** takes them again later. `st2k doctor` lists both under "Per-
 </details>
 
 <details>
+<summary><b>Why does the old right-click menu still appear after an update?</b></summary>
+
+File Explorer can keep the previous menu in memory even after the new version is installed.
+If setup offers **Restart Explorer**, let any file copies or moves finish first. The desktop briefly
+disappears and SageThumbs tries to reopen your folders. Tab groups may change.
+Choose **Later** to keep everything open. Signing out of Windows and back in loads the
+updated menu. Silent updates also leave Explorer running.
+
+</details>
+
+<details>
 <summary><b>Some thumbnails appear, others stay as blank icons</b></summary>
 
 Windows caches thumbnails aggressively, and a file it failed on once stays failed. Settings,
