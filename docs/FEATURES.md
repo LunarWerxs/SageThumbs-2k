@@ -6,7 +6,7 @@ listing. (This file is organized by feature area for end-user-facing
 documentation.)
 
 > **What it is:** a modern, crash-isolated Windows 11 shell extension (Rust) that
-> rebuilds the abandoned SageThumbs (Explorer thumbnails for 435 file types plus
+> rebuilds the abandoned SageThumbs (Explorer thumbnails for 464 registered file extensions plus
 > a rich right-click image toolkit) and folds in XnShell/XnView-style conversion.
 > Free for personal use (PolyForm Noncommercial 1.0.0).
 
@@ -49,24 +49,37 @@ documentation.)
 
 ## 1. Thumbnails in Explorer
 
+**Tiny images.** In Advanced Settings, open General and turn on **Enlarge tiny images with crisp pixels**. For a supported raster image up to 64 pixels on its longest edge, Explorer can show the largest whole-number enlargement that fits. A 16 × 8 PNG in a 70-pixel slot becomes 64 × 32. The option is off by default. It leaves the source file, normal-sized photos, file conversions and application icons alone.
+
+**Cloud folders.** Keep the file downloaded locally to get a thumbnail. An online-only or partially recalled placeholder should stay untouched. On a large selection, the classic context menu uses one time allowance for the optional preview. A stalled buffered image decode can time out and a replacement file with a different size or modification time can be tried again immediately.
+
+
 SageThumbs draws Explorer thumbnails for file types Windows can't, via a tiered
 decoder (`image` crate → Windows WIC → a trimmed bundled ImageMagick → resvg for
 SVG), with embedded-cover/first-page extraction for containers.
 
-**435 registered extensions, in seven categories** (also how the Options list is
+**464 registered extensions, in seven categories** (also how the Options list is
 grouped):
 
 | Category | Examples | How |
 |---|---|---|
-| **Image** (278) | png, jpg, gif, bmp, tiff, webp, heic/heif/**heics/heifs/hif** (HEIF sequences, first frame, also with no still image of their own), avif/**avifs** (AVIF sequences, first frame, likewise), psd, **xcf** (GIMP), **psp/pspimage + pspbrush/pspframe/psptube/pspshape/pspselection/pspmask/tub** (the Paint Shop Pro family, incl. LZ77 composites), **iff/ilbm/lbm** (Amiga ILBM), **neo** (Atari ST NEOchrome, low resolution), **pcraft** (PhotoCraft, flattened preview), **vectorcraft/drawcraft** (VectorCraft documents: the embedded preview, else page one of the embedded PDF; gzip-compressed files too), **c4d** (Cinema 4D preview), **cdr/cdt/cmx** (CorelDRAW DISP preview), tga, **dds** (every block format BC1 to BC7, incl. BC6H HDR, natively), **vtf** (Valve Source-engine textures) and **ktx** (Khronos KTX 1 textures: S3TC, RGTC, BPTC and plain RGB/RGBA; the ETC and ASTC mobile formats are not read), exr, ico, **ani** (animated cursors, first frame), **icns** (Apple), **six/sixel** (DEC SIXEL terminal graphics, decoded natively), **jxr/wdp/hdp/wmp** (JPEG XR / HD Photo), jp2/**jpf/jpx**, hdr/**rgbe/xyze**, svg/svgz, **wmf/emf/emz/wmz** (metafiles), **swf** (Adobe Flash movies: drawn from the movie's own shapes and pictures, past an opening preloader), **sketch/procreate/skp/3dm/dwg/max/c4d/xd/cdr/cdt** (design/CAD/3D), **dxf** (the preview AutoCAD and BricsCAD save into the file; most DXF files from other programs carry none and keep the stock icon), **blend/.blend1–32** (Blender + auto-saves), **ai** (Illustrator), **eps** (embedded preview), **f3d** (Autodesk Fusion 360), **stl/obj/ply** (3D-print models, RENDERED: parsed and flat-shaded by SageThumbs' own tiny software rasterizer, since a mesh has no baked-in preview to extract), **apk/apks/xapk/apkm** (Android packages: the launcher icon named by the app manifest, resolved through the compiled resource table; adaptive and vector icons are drawn from their layers, and an icon that cannot be resolved keeps the stock icon rather than an unrelated picture from inside the app), **nupkg/vsix** (NuGet and Visual Studio / VS Code packages: the icon the package manifest names), **appx/msix/appxbundle/msixbundle** (Windows app packages and bundles: the logo the package manifest names), **crx** (Chrome extensions: the icon the extension manifest names), **ipa** (iPhone and iPad app packages: the app's icon as its `Info.plist` names it, XML or binary, with Apple's crushed CgBI PNGs decoded), **pi1–pi3/pc1–pc3** (Atari ST DEGAS and DEGAS Elite), **tny/tn1–tn3** (Atari ST Tiny), **koa/kla/fli** (Commodore 64 Koala Paint and FLI), **gbr/gih/pat** (GIMP brushes, image hoses and patterns), **wbmp/otb/mtv/aai/avs/hrz/xwd** (wireless and Nokia bitmaps, MTV ray-tracer, Dune AAI, AVS X, slow-scan television and X Window dumps), all read by SageThumbs' own decoders, and more names the same formats go by: **jif/jfi/pjpeg/pjp/thm** (JPEG), **btf/tf8** (BigTIFF), **rgb/rgba/int/inta** (SGI), **im1/im8/im24/im32** (Sun raster), **epsf** (EPS), **ait** (Illustrator template), **ham/sham** (Amiga HAM), **pic** (Radiance HDR), … | image crate / WIC / ImageMagick / resvg (SVG) / manifest+resource-table lookup (APK) / manifest lookup (app packages, Chrome extensions) |
+| **Image** (293) | png, jpg, gif, bmp, tiff, webp, heic/heif/**heics/heifs/hif** (HEIF sequences, first frame, also with no still image of their own), avif/**avifs** (AVIF sequences, first frame, likewise), psd, **xcf** (GIMP), **psp/pspimage + pspbrush/pspframe/psptube/pspshape/pspselection/pspmask/tub** (the Paint Shop Pro family, incl. LZ77 composites), **iff/ilbm/lbm** (Amiga ILBM), **neo** (Atari ST NEOchrome, low resolution), **pcraft** (PhotoCraft, flattened preview), **vectorcraft/drawcraft** (VectorCraft documents: the embedded preview, else page one of the embedded PDF; gzip-compressed files too), **c4d** (Cinema 4D preview), **cdr/cdt/cmx** (CorelDRAW DISP preview), tga, **dds** (every block format BC1 to BC7, incl. BC6H HDR, natively), **vtf** (Valve Source-engine textures) and **ktx** (Khronos KTX 1 textures: S3TC, RGTC, BPTC and plain RGB/RGBA; the ETC and ASTC mobile formats are not read), exr, ico, **ani** (animated cursors, first frame), **icns** (Apple), **pcx** (version 5 indexed 8-bit or planar RGB/RGBA decoded natively), **ktx2** (KTX 2 uncompressed 8-bit channels or BC1–BC7, first layer and face of the largest mip, no supercompression or mobile blocks), **six/sixel** (DEC SIXEL terminal graphics, decoded natively), **jxr/wdp/hdp/wmp** (JPEG XR / HD Photo), jp2/**jpf/jpx**, hdr/**rgbe/xyze**, svg/svgz, **wmf/emf/emz/wmz** (metafiles), **swf** (Adobe Flash movies: drawn from the movie's own shapes and pictures, past an opening preloader), **sketch/procreate/skp/skm/layout/3dm/dwg/max/c4d/xd/cdr/cdt** (design/CAD/3D), **dxf** (the preview AutoCAD and BricsCAD save into the file; most DXF files from other programs carry none and keep the stock icon), **blend/.blend1–32** (Blender + auto-saves), **ai** (Illustrator), **eps** (embedded preview), **f3d** (Autodesk Fusion 360), **stl/obj/ply** (3D-print models, RENDERED: parsed and flat-shaded by SageThumbs' own tiny software rasterizer, since a mesh has no baked-in preview to extract), **apk/apks/xapk/apkm** (Android packages: the launcher icon named by the app manifest, resolved through the compiled resource table; adaptive and vector icons are drawn from their layers, and an icon that cannot be resolved keeps the stock icon rather than an unrelated picture from inside the app), **nupkg/vsix** (NuGet and Visual Studio / VS Code packages: the icon the package manifest names), **appx/msix/appxbundle/msixbundle** (Windows app packages and bundles: the logo the package manifest names), **crx** (Chrome extensions: the icon the extension manifest names), **ipa** (iPhone and iPad app packages: the app's icon as its `Info.plist` names it, XML or binary, with Apple's crushed CgBI PNGs decoded), **pi1–pi3/pc1–pc3** (Atari ST DEGAS and DEGAS Elite), **tny/tn1–tn3** (Atari ST Tiny), **koa/kla/fli** (Commodore 64 Koala Paint and FLI), **gbr/gih/pat** (GIMP brushes, image hoses and patterns), **wbmp/otb/mtv/aai/avs/hrz/xwd** (wireless and Nokia bitmaps, MTV ray-tracer, Dune AAI, AVS X, slow-scan television and X Window dumps), all read by SageThumbs' own decoders, and more names the same formats go by: **jif/jfi/pjpeg/pjp/thm** (JPEG), **btf/tf8** (BigTIFF), **rgb/rgba/int/inta** (SGI), **im1/im8/im24/im32** (Sun raster), **epsf** (EPS), **ait** (Illustrator template), **ham/sham** (Amiga HAM), **pic** (Radiance HDR), … | image crate / WIC / ImageMagick / resvg (SVG) / manifest+resource-table lookup (APK) / manifest lookup (app packages, Chrome extensions) |
 | **Camera RAW** (34) | cr2/cr3, nef, arw, dng, raf, orf, rw2, pef, x3f, **bay/cap/dcs/drf/ori/ptx/pxn**, … | WIC (Raw Image Extension) / ImageMagick / embedded-JPEG preview |
 | **Ebook & comics** (12) | epub, mobi/azw/azw3, **prc** (Mobipocket), fb2/fbz, cbz, cb7, **cbr**, **cbt**, **phz** (zip comic) | native-Rust cover extraction (zip/7z/tar/**rar** via the pure-Rust `rars` crate + hand-parsed MOBI); an oversized CB7 received through a name-less shell stream keeps its stock icon rather than risking an expensive 7z directory scan |
-| **Document** (59) | **pdf** (page 1), **djv/djvu** (pure-Rust `djvu-rs` codec), **doc/docx/docm + dot/dotx** (Word), **xls/xlsx/xlsm/xlsb + xlt/xltx** (Excel), **ppt/pptx/pptm + pps/ppsx + pot/potx** (PowerPoint), **odt/ods/odp/odg/…** (OpenDocument), **key/pages/numbers** (Apple iWork), **indd** (InDesign), **vsd/vsdx/vsdm + vstx/vssx** (Visio drawings, templates and stencils: a stencil shows a preview only when Visio saved one with it, which most do not), **pub** (Publisher), **ggb** (GeoGebra), **xmind** (XMind mind maps: the map picture XMind saves), **thmx** (Office themes), **otg** (OpenDocument Graphics templates), and the **text types, off by default** (Settings turns text thumbnails on): **txt, md, json, xml, log, csv, ini, reg, rtf** (the opening lines drawn as a page) and **nfo/diz** (drawn in the DOS code page, so their block art lines up) | OS `Windows.Data.Pdf` (PDF); pure-Rust `djvu-rs` (DjVu); embedded preview extraction (Office OOXML `docProps/thumbnail` + legacy OLE `\x05SummaryInformation` / iWork / InDesign / Visio / Publisher); the text page drawn by SageThumbs itself (text types) |
+| **Document** (73) | **pdf** (page 1), **djv/djvu** (pure-Rust `djvu-rs` codec), **doc/docx/docm + dot/dotx** (Word), **xls/xlsx/xlsm/xlsb + xlt/xltx** (Excel), **ppt/pptx/pptm + pps/ppsx + pot/potx** (PowerPoint), **odt/ods/odp/odg/…** (OpenDocument), **key/pages/numbers** (Apple iWork), **indd** (InDesign), **vsd/vsdx/vsdm + vstx/vssx** (Visio drawings, templates and stencils: a stencil shows a preview only when Visio saved one with it, which most do not), **pub** (Publisher), **ggb** (GeoGebra), **xmind** (XMind mind maps: the map picture XMind saves), **thmx** (Office themes), **otg** (OpenDocument Graphics templates), and the **text types, off by default** (Settings turns text thumbnails on): **txt, md, json, xml, log, csv, ini, reg, rtf, html, htm, xhtml, css, yaml, yml, toml, jsonl, jsonc, sql, srt, vtt, tsv, rst** (the opening lines drawn as a page) and **nfo/diz** (drawn in the DOS code page, so their block art lines up) | OS `Windows.Data.Pdf` (PDF); pure-Rust `djvu-rs` (DjVu); embedded preview extraction (Office OOXML `docProps/thumbnail` + legacy OLE `\x05SummaryInformation` / iWork / InDesign / Visio / Publisher); the text page drawn by SageThumbs itself (text types) |
 | **Audio** (19) | mp3, flac, ogg, opus, m4a, wma, ape, wavpack, musepack, **wav, aiff, aiff-c, dsf** (DSD), **dff** (DSDIFF) | embedded album art via `lofty`; **plus a drawn waveform for raw-PCM WAV/AIFF/AIFF-C with no cover art**, and a hand-rolled ASF parser for WMA (cover art + tags) which `lofty` can't read |
 | **Video** (30) | **mkv** (Matroska) and **mk3d** (Matroska 3D), **webm**, mp4/m4v and **lrv** (the low-resolution preview MP4 some action cameras record beside the full one), mov, avi, wmv, **m2t/trp** (transport streams), …  | a representative frame (30 % in by default, not the intro; adjustable in Settings ▸ Appearance) via the OS **Media Foundation** codecs. MP4/MOV (`moov`) and Matroska/WebM (Cues) parse the container's own index to read just the one keyframe nearest the chosen point (single-digit MB); AVI/WMV let MF's demuxer seek over a block-caching stream, never streaming the whole movie. **Codecs Windows does not ship are decoded by SageThumbs itself**, in pure Rust and in a separate short-lived process: **FLV** (H.264 handed to Windows; VP6 and Sorenson Spark decoded here), **VP9 Profile 2/3** (10- and 12-bit HDR, which Windows declines even with its own VP9 extension installed), **10-bit H.264** (High 10, the usual choice for anime encodes, in Matroska, MP4 and transport streams; Windows' H.264 decoder stops at 8-bit) and **MPEG-1/2** in program, elementary and transport streams (VideoCD-era `.mpg`, bare `.m1v`/`.m2v`, DVD-style `.vob`, and MPEG-2 inside `.ts`/`.m2ts`/`.mts` recordings: Windows opens none of the first two on any edition and the rest only with a Store add-on; decoded here whenever Windows declines. Interlaced field-coded recordings are the one shape still left to the OS). **Resolume DXV3** `.mov` (the DXD3 codec of Resolume Alley, Wire and Arena) has the frame at the chosen point decoded here, at any frame size: DXT1, DXT5 and the YCoCg high-quality modes. **Apple ProRes** `.mov` (422 Proxy, LT, 422, HQ, 4444 and 4444 XQ, progressive or interlaced) is decoded here too, a 4444 file's transparency kept, reading only as much of the frame as the tile needs (1/2 of a 1080p frame's detail, 1/4 of a 4K one's). So are **Hap** `.mov` (Hap, Hap Alpha, Hap Q, Hap Q Alpha and Hap R, the VJ codec of Resolume, TouchDesigner and VDMX; not Hap HDR), **QuickTime Animation** (16-, 24- and 32-bit, with alpha; not the paletted depths), uncompressed **2vuy** and **v210** capture files (Blackmagic, AJA), and `.mov` files made of **PNG** or **TIFF** frames, the usual After Effects exports with transparency. Classic QuickTime movies with no `ftyp` header are read the same way. |
 | **Archive** (3) | **zip**, **rar**, **7z** | the images INSIDE the archive, including SVG: a single cover, or by default a contact-sheet collage of up to four (Settings ▸ Ebook/comic). Identified generic archives honor **Max file size** before their directory is parsed; an oversized 7z is also rejected safely when its shell stream has no filename. ZIP/RAR and non-solid 7z read only the picked images; 7z extraction is single-threaded with an 8 MiB aggregate image budget. Solid 7z scans only a small bounded prefix and falls back to the stock icon when its images are buried too deeply. No readable image (or encrypted) keeps the stock icon |
 
-*Counts sum to **435** (canonical source: `formats::FORMATS.len()`; `st2k formats` prints
+**Design samples.** The thumbnail shows swatches for ACO, ACT, GPL, PAL (JASC or RIFF), SOC, KPL, SKETCHPALETTE and SWATCHES files, and a gradient for GGR files. These samples are preview-only. PES and PEC embroidery files show only a readable embedded preview icon. They cannot be converted or resized. PVR support covers selected RGB and BC PowerVR v3 2D textures. PVRTC, ETC and ASTC are unsupported.
+
+**Source thumbnails.** Text thumbnails require an explicit opt-in. HTML, HTM and XHTML show source text without executing scripts or fetching resources.
+
+SketchUp materials (`.skm`) and LayOut documents (`.layout`) show their saved PNG preview.
+A missing or unreadable preview leaves the document without a thumbnail. Image conversion
+and resizing are unavailable for these two project formats.
+
+*Counts sum to **464** (canonical source: `formats::FORMATS.len()`; `st2k formats` prints
 it). DjVu (`.djv/.djvu`) thumbnails are decoded by the **maintained pure-Rust `djvu-rs`
 crate** (MIT, no C, no GPL): the page's pre-rendered thumbnail when present, else the
 rendered first page (IW44 background + anti-aliased JB2 text + foreground palette),
@@ -213,6 +226,10 @@ searchable PDF · CBZ · Save frame as image | Rename · Files to folder · Sort
 Image info · Pick color | Set as wallpaper · lock screen · folder icon | Settings. Save frame
 as image shows only when the selection holds a video. The Windows 11 flyout keeps the order
 but has no dividers.
+
+**Export recipes.** In **Convert**, set the output format, resize and compression options, watermark, metadata policy and destination. Type a name in **Recipe** and click **Save**. Pick that name on the next batch. **Output files** previews the planned names. Collisions get numbered copies. If other jobs create more files, final numbers may change. A recipe cannot override the global instruction to remove metadata. Recipe names and local paths stay on this PC. Deleting a recipe leaves its outputs alone.
+
+**From Explorer.** Choose **Convert into** and a recipe name in the classic menu or Windows 11 flyout where available. The group follows the Quick actions and menu visibility settings. It lists up to 12 recipes from a collection of up to 256 KiB. **Convert…** always offers the full collection. If the saved recipe changed, disappeared or needs an unavailable format, the shortcut stops. Check the planned paths and numbered copies. **Convert** stays disabled until every output has a candidate name. Cancel returns to the dialog without starting a batch.
 
 **Multi-file jobs run in parallel.** When the selection has several files, Convert /
 Resize / Rotate / Strip and Combine-to-PDF fan out across every CPU core via a tiny
@@ -400,6 +417,32 @@ allow custom bitmap items.*
 
 ## 3. Quick preview (press Space, see the file)
 
+**Review local still images.** Open **File actions** for the shortcuts. Marks last until the viewer closes unless you explicitly save a review. Rejecting a picture leaves the original untouched.
+
+| Shortcut | Action |
+| --- | --- |
+| P or X | Pick or reject the active photo. Press the same key again to clear its mark. |
+| Ctrl+Z | Undo the last mark, including after navigating to another photo. |
+| R or Shift+R | Review picks or rejects. Repeat the shortcut to leave that filter. |
+| Ctrl+Shift+P | Copy picks to a folder. Existing files are skipped. |
+| Ctrl+Shift+E | Open supported picks from this session in the regular Convert dialog. |
+| Ctrl+Shift+M | Save the active folder’s marks to a new local `.st2k-review` file. |
+| Ctrl+Shift+O | Choose a review for the active photo’s folder and add its marks to this session. |
+| B or Ctrl+B | Compare with the next photo or choose one. Press B again to leave comparison. |
+| Left or Right | During comparison, change the second photo while keeping the first one in view. |
+| V or F | Switch active image or toggle a single-image view. |
+| L | Toggle linked zoom and pan. |
+
+**Resume a review.** Open a local photo in the same folder, then choose **Restore marks for this folder**. A review records the folder, photo names, marks, file sizes and modification times. It stores up to 20,000 marks in a file up to 4 MiB. Restoration skips missing files, size or timestamp mismatches, blocked extensions and photos already marked in the current session. Save a new file for each revision. The viewer never saves or restores a review automatically.
+
+Side-by-side comparison supports up to 40 megapixels per image. Click a pane to activate it. The viewer shows its file name and marks.
+
+**Video contact sheets.** Use **Ctrl+Shift+T** or **Video contact sheet** in the actions menu. The first sheet shows four frames. Select a picture or its time to jump there when playback is supported. **Copy** puts the sheet on the clipboard. **Save sheet as PNG** writes a new file and preserves existing files.
+
+- Choose 1–4 rows and 1–4 columns. Set the longest side of each frame to a maximum of 320, 480, 640 or 800 pixels. Smaller images keep their original size. Timestamps can show seconds, include milliseconds or be hidden.
+- Leave positions blank to use **Frame spacing**. At **1×**, each frame comes from the midpoint of an equal time interval across the video. Choose **¾×**, **½×** or **¼×** to bring those moments closer together around the middle of the clip. A four-frame sheet at **½×** samples 31.25%, 43.75%, 56.25% and 68.75%. To select particular moments, enter one percentage per cell, increasing from 0 to under 100. For a 2 × 2 grid, try `10 30 60 90`. Timestamps reflect actual decoded frames, which can differ from requested positions on keyframe-only formats.
+- Choose **Apply**. The last successful grid, frame size, spacing and timestamp style are remembered locally. Manual positions override spacing for the current dialog. Clear the positions to use spacing again. **2 × 2** restores four evenly spaced frames, a 640 px limit and millisecond labels in one click. Close the window to cancel. For short clips or videos with few distinct decodable positions, try fewer rows or columns.
+
 A QuickLook-style instant previewer, on by default unless another Space-bar previewer (QuickLook,
 Seer) is already installed (switch it in **Settings ▸ Quick preview**).
 Tap **Space** in Explorer (or on the Desktop) and a borderless, dark/DPI-aware popup shows the
@@ -555,6 +598,10 @@ plus these viewer-only extras:
 - **Jupyter notebooks** (`.ipynb`): markdown cells render, code cells show syntax-highlighted with
   line numbers in the notebook's language, and text outputs (stream, results, cleaned error
   tracebacks) display beneath their cells.
+- **Text wraps to fit** when you resize the window or zoom. Use **Ctrl+mouse wheel**,
+  **Ctrl+plus** or **Ctrl+minus** to change the text size and **Ctrl+0** to reset it.
+  A long URL can span several rows. The line number appears once and copying adds no
+  extra line endings. Find and selection still work across a visual break.
 - **Syntax-highlighted** text/code with **line numbers**, editor-style, for the common languages
   (Rust, Python, JS/TS, JSON, Java, Go, C/C++, C#, Ruby, PHP, Lua, Kotlin, Swift, shell, HTML/CSS,
   SQL, YAML/TOML/ini and more: comments, strings, numbers, keywords, and JSON/object keys in their
@@ -619,34 +666,34 @@ plus these viewer-only extras:
   screen: a tall picture slides up rather than disappearing under the taskbar.
 - **It remembers the volume.** Turn a clip down (or mute it) and the next video or track starts
   there, rather than every file blasting at full volume again.
-- A slim caption **toolbar**: light/dark, keep-on-top, copy path, **copy text (OCR)**, **save**, file
-  info, upload & copy link, open with…, open, settings, close. The icons come from a font
-  bundled with the app rather than from Windows, so they look the same on every machine, and
-  they are drawn at one consistent size with clean edges rather than the faintly coloured ones
-  you get when icons are rendered the way text is.
+- The **caption toolbar** keeps viewing controls, theme, pin, Open, file actions,
+  settings and Close within reach. The **…** menu groups Open with, Show in folder,
+  Copy path and file information. When available it also offers Save, OCR, Print and
+  Upload. Keyboard shortcuts still work with the menu closed.
 - **A light/dark button for the window you are looking at.** The Theme setting decides what
   every preview opens as; this switches just this one, and only until you close it. Useful for
   the case a single setting can't cover: a dark photograph reads better on a dark background
   even if you keep the rest of the app light, and a scanned page is the other way round. The
   button shows the background you'll get, a sun while you're dark and a moon while you're
   light.
-- **A settings button** that opens Settings straight on its **Quick preview** page, instead of
-  making you find the window and then the page inside it.
+- The **gear** changes five preferences directly. Choose hold Space to peek, close on
+  focus loss, open in front, preview text and code, or preview Markdown. Changes persist
+  immediately. **More…** opens the full Quick preview page in Settings.
 - **Upload & copy link is opt-in and always asks.** One click would otherwise put the file on a
   public website, so the button stays off until you turn on **Allow uploading from the preview**
   (a click while it is off says so and offers that page), and once on it names the file and asks
   before every upload.
-- **Copy text (OCR)** right from the toolbar: click it and the words in the picture you're
+- **Copy text (OCR)** from the **…** menu: click it and the words in the picture you're
   looking at land on your clipboard, and open in a small editable window so you can fix anything
   the scan misread. It works on **every format SageThumbs can decode**, not just the few Windows
   can open on its own, because the file is decoded through the normal pipeline before it reaches
   the recognizer: a PSD, a camera RAW, a HEIC, a scanned DjVu all work. On a multi-page PDF it
   reads **the page you are on**, not page 1. The button only appears for picture-ish content:
   a text or Markdown preview already has selectable words.
-- **Save the page or frame you're looking at.** Click the toolbar's save button, or press
+- **Save the page or frame you're looking at.** Choose **Save** from **…**, or press
   **Ctrl+S**, to save what's currently on screen as a PNG: the page you're on in a multi-page
   PDF, or the frame you're paused on in an animated GIF/APNG/WebP or video.
-- **Print what you're looking at.** The toolbar's print button, or **Ctrl+P**, opens the
+- **Print what you're looking at.** The **Print** command under **…**, or **Ctrl+P**, opens the
   standard Windows print dialog and prints the image, PDF page or animation frame fitted to
   the page.
 - A calm **info card** (icon, name, size, date) for unsupported files or folders, never an error.
@@ -669,29 +716,36 @@ right away.
 
 ## 4. Options dialog
 
-Reached from the Start-menu shortcut (`SageThumbs 2K`); the window is titled
-**Settings**. Native Win32, dark-mode aware, 36 languages. **Redesigned in 0.7.0**: a
-Windows 11-style **category rail** (General · Appearance · File types · Ebook/comic ·
-Right-click menu · Screenshots · Screenshot files · Quick action · Repair & updates · Quick preview ·
-Data & Backup · Licence) on
-the left with a content page on the right: **toggle switches**, category icons, and a titled
-header per page. Everyday knobs up front; Diagnostics / Updates / the hotkey service sit under
-**Repair & updates**. (No single long scroll: each page fits the window.) The window can be
-**resized** from any edge or corner: its default size is also its smallest, a bigger window gives
-the pages the room (the File types list grows to fill it), and it reopens at the size it was left
-at, kept on that PC and not synced.
+**Repeat a screenshot.** Enable screenshots. In Advanced Settings, choose **Screenshots → Last region shortcut**, or use **Capture last region** from the tray. After a successful selection is copied, saved, pinned or handed to another tool, the helper remembers its rectangle for this session. Repeat takes a fresh snapshot and opens the editor with that area selected. Cancel leaves the previous area alone. After a display change or helper restart, select a new area. The shortcut is unassigned by default.
 
-**Advanced switch**: a small switch beside the search box on every page. Off, the window shows a
+**Hold and save.** In **Screenshots → Hold shortcut**, choose the full screen, last region or fixed region. Tap the shortcut to edit, or hold it for 0.6 seconds to save. If a region needs a new selection, the editor opens first.
+
+**Screenshot presets.** Open **Screenshot files → Screenshot presets** in Settings or **Screenshot presets** in the tray. **Save current settings** starts with your last applied settings. Choose a name, action, save folder, image format, filename pattern and optional shortcut. A blank folder uses the Desktop. Try `Docs/{app} {yyyy}-{MM}-{dd} {HH}.{mm}.{ss}` to organize captures by application and time. Existing names get a numeric suffix when saving automatically. Edit, duplicate or delete up to 12 setups on this PC. Duplicating a preset leaves the new shortcut unassigned. Older presets inherit the current format and name pattern until edited.
+
+Select a preset name in the tray to restore it. Tap **Ctrl+Print Screen** to edit or hold to run the configured save action. A dedicated preset shortcut runs the action immediately without changing the main shortcut. With the action off, it opens the editor. For a new or reset fixed area, select the rectangle on first use and copy or save it to remember the region. A display layout or DPI change may require a fresh selection. Missing destination folders trigger a prompt when restoring, or return you to the editor during capture. Deleting a preset leaves existing screenshots alone.
+
+**Find the controls.** Press **Ctrl+F** in Settings and search by a localized action name such as **Review picks**, **Recipe**, **Capture last region** or **Screenshot presets**. Choose the result to go to its setting. The actions remain in Quick preview, Explorer or the tray.
+
+
+Reached from the Start-menu shortcut (`SageThumbs 2K`); the window is titled
+**Settings**. The native window groups related controls in panels, with navigation on
+the left and the current page on the right. Drag any edge or corner to resize. Narrow
+windows show icons in the navigation rail. Point at an icon for its name, or use the
+arrow keys to move between pages. Search moves into the heading when space is tight.
+The file list grows with the window. Other pages gain space between controls, with
+a limit on line length so labels stay close to their values. Window size is local to
+each PC. **Save** applies edits without closing the window.
+
+**Advanced** appears in the heading on every page. Off, the window shows a
 **Basic** view of the common options on nine pages (Ebook/comic, Screenshot files and Quick action
 are Advanced only) with a line at the foot saying so; on, every option. It applies at once and is
 remembered. A fresh install starts on Basic, a copy that already existed keeps the full view.
 Opening a hidden page or picking a search result Basic hides turns it on; options Basic hides keep
 their values, and Save and Reset Settings treat them as before.
 
-**Search all settings** (1.9.0): the box at the top right of the window matches every switch
-on every page, by its label *and* by its description text, and lists the hits as
-"Page ▸ Setting". Picking one opens that page and highlights the control. Ten pages and forty-odd
-switches is past the point where hunting by tab is reasonable.
+Press **Ctrl+F** to search labels and descriptions across all pages. Type a few
+letters and use the arrow keys and Enter to jump to a result. Escape dismisses the
+results. Searching for an advanced option can reveal it even in Basic view.
 
 **A dot on the rail** marks any page holding a setting you have changed from its default, so
 "what did I turn on" is answerable without opening all ten. Opening that page clears its dot
@@ -801,7 +855,11 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   brightness**, so desktop windows come out exactly as on an SDR screen and only what is
   brighter than them (HDR video, games) is rolled off toward the monitor's peak, keeping its
   colour; each monitor of a mixed setup is handled on its own. As you drag out the region, a live **`width × height`
-  pixel readout** follows the selection so you can size a capture precisely. In the editor,
+  pixel readout** follows the selection so you can size a capture precisely.
+  Click the dimmed area outside your region to clear it, or start dragging there to
+  replace it in one gesture. **Ctrl+Z** brings back the previous rectangle and its
+  annotations. **Ctrl+Y** reapplies the change. The toolbar still takes clicks and
+  the eyedropper can still sample the whole screen. In the editor,
   hold **Shift** while drawing a line or arrow to snap it to the nearest **45° angle**;
   Esc first cancels the active editor action before closing the capture, and
   **Ctrl+C copies to the clipboard, Ctrl+S saves, and Ctrl+U uploads it and copies the
@@ -1107,7 +1165,7 @@ genuinely-outstanding work.)*
 > PDF is searchable and its text can be selected and copied.
 
 **Idea:** because SageThumbs already bundles real image
-capabilities (435-format decode incl. RAW/HEIC/ebook covers, ImageMagick, WIC, the
+capabilities (464 registered extensions including RAW/HEIC/ebook covers, ImageMagick, WIC, the
 WinRT PDF + OCR engines, convert/resize/rotate/strip/PDF), expose those to AI
 agents and scripts so users don't need to install a separate toolkit. **Do not
 bundle anything new**; only surface existing functions.
@@ -1115,8 +1173,8 @@ bundle anything new**; only surface existing functions.
 **Status:**
 1. ✅ **CLI shipped** as **`st2k.exe`** (console subsystem, a small launcher over the one engine in `SageThumbs2K.exe --st2k`): verbs
    `convert`, `rotate`, `strip`, `info` (JSON to stdout), `ocr` (text to stdout), `pdf`
-   (combine), **`cbz`** (combine into a comic-book archive), `thumbnail` (render any of
-   the 435 types to PNG), **`batch`** (bulk thumbnail/convert over many files/folders in
+   (combine), **`cbz`** (combine into a comic-book archive), `thumbnail` (render a supported
+   thumbnail to PNG), **`batch`** (bulk thumbnail/convert over many files/folders in
    ONE process, fanned out across all CPU cores, with `--recurse` to walk subfolders and
    a richer `info` mode that includes audio tag data), `formats`. All logic lives in the
    `lib` (`verbs`, `strip`, `ocr`, `topdf`, `decode`, `parallel`); the CLI is a thin
@@ -1126,8 +1184,8 @@ bundle anything new**; only surface existing functions.
    14-day trial the user starts in Settings ▸ Licence; until then a tool call answers with
    where to start it, and start-up and `tools/list` never ask): exposes **15** MCP
    tools (`tools/list` + `tools/call`) so an agent auto-discovers and calls them: the
-   core verbs (now including **`cbz`**) plus **`view`** (which decodes any of the 435
-   formats to a PNG **image block**) so an AI agent can actually *see* the file,
+   core verbs (now including **`cbz`**) plus **`view`** (which returns a supported
+   thumbnail as a PNG **image block**) so an AI agent can actually *see* the file,
    **`compress`**, and the diagnostic/maintenance tools **`doctor`**, **`prebuild`**, and
    **`register_status`**. Newline-delimited stdio, spawned on demand by the client (not
    a daemon); one small dep

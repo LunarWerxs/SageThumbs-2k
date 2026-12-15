@@ -38,7 +38,10 @@ The three most common causes it finds:
    View tab, untick it. A group policy can also force this on managed machines.
 2. **Another program took the file types.** Photo tools often claim `.jpg`, `.png` and RAW on
    install. Fix it in Settings, Repair & updates, **Repair file associations**, which re-registers every
-   format you have enabled and then clears the thumbnail cache.
+   format you have enabled and then clears the thumbnail cache. If a program keeps winning
+   anyway, tick **Take control from other apps** just below that button (off by default): it
+   puts SageThumbs 2K's thumbnail and preview handler ahead of theirs for every enabled type, for
+   your account only, and unticking it hands each one back.
 3. **Your antivirus quarantined the DLL during setup.** See
    [Antivirus and SmartScreen](#antivirus-and-smartscreen).
 
