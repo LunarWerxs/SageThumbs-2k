@@ -7,6 +7,23 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 6.0.2
+
+**TL;DR**
+
+**Changed**
+
+- **Reset Quick preview zoom with Ctrl+Numpad 0**
+
+**Fixed**
+
+- **Show video duration labels on fragmented MP4, FLV and AVI files**
+
+**Everything in 6.0.2**
+
+- **Read more video durations.** Video thumbnail duration labels now read fragmented MP4 headers (`mvex`/`mehd`), FLV `onMetaData` tags regardless of key order, and AVI files with leading padding chunks.
+- **Reset Quick preview zoom from the numeric keypad.** Press **Ctrl+Numpad 0** alongside **Ctrl+Numpad +** and **Ctrl+Numpad -** to reset text zoom or toggle fit/100% on images.
+
 ## 6.0.1
 
 **TL;DR**
