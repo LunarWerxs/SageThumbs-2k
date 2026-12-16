@@ -77,7 +77,6 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 
 **Fixed**
 
-- **Update checks leave your GitHub account alone**
 - **Keep File Explorer and your tabs open during upgrades**
 - **Read right-click commands in dark mode when using StartAllBack or another menu skin**
 - **Fewer black thumbnails for videos that start or end in darkness**
@@ -90,7 +89,6 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 
 **Everything in 6.0.0**
 
-- **GitHub account privacy.** The updater no longer looks for a saved GitHub login or tries to star repositories on your behalf.
 - **Make Settings fit your desktop.** Smaller switches and closer spacing in the sidebar and settings cards show more options at once. Convert uses the same compact switches. You can click anywhere on a switch row. On narrower windows, the 12 category labels give way to icons and search moves to the header. Widen the window to bring the labels back. Settings remembers the window size. Each card groups up to six settings, and related options slide into view only when you need them. Dismissing **What's new** gives space back to the page without shrinking the window. These transitions follow the Windows animation preference.
 - **Compare photos side by side.** Select a local photo in Explorer and press **Space**. Press **B** to compare it with the next photo or **Ctrl+B** to choose a second image. Use **←** and **→** to change the second photo, **V** to switch panes and **L** to link zoom and pan. Press **P** to pick the active photo, **X** to reject it or **Ctrl+Z** to undo. Rejecting a photo leaves the file untouched.
 - **Resume a review or export your picks.** Press **R** to review picks or **Shift+R** for rejects. **Ctrl+Shift+P** copies picks to a folder, skipping existing files. **Ctrl+Shift+E** opens supported picks in **Convert**. Marks disappear when you close Quick preview unless you save them. **Ctrl+Shift+M** saves the current folder’s marks in a new local `.st2k-review` file. Reopen a photo in that folder and press **Ctrl+Shift+O** to restore marks. Missing, changed and already marked photos are skipped.
