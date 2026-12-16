@@ -7,6 +7,47 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 6.0.1
+
+**TL;DR**
+
+**New**
+
+- **Check a single file with Doctor**
+- **Uninstall SageThumbs 2K from the Start menu**
+- **Tap to edit or hold to export with the MX Keys camera button**
+
+**Changed**
+
+- **Refresh thumbnails without closing Explorer**
+
+**Fixed**
+
+- **Settings can give Print Screen to SageThumbs instead of Snipping Tool**
+- **Upgrades can clear an old thumbnail handler still loaded by Windows**
+- **SageThumbs reports failed Windows registrations**
+
+**Everything in 6.0.1**
+
+- **Use the MX Keys camera button.** With a Unifying USB receiver, assign the button to **Do nothing**
+  in Logi Options+. Turn on **Advanced → Screenshots → MX Keys camera button** and choose a hold action.
+  Tap to edit or hold for 0.6 seconds and release to export. Other programmable buttons can launch the
+  new **Capture with SageThumbs 2K** Start menu shortcut for one-tap editing.
+- **Choose what opens with Print Screen.** In **Screenshots**, enable capture, select **PrtScn** and click **Save**.
+  Confirm to turn off the Windows shortcut for your account. **Win+Shift+S** still opens Snipping Tool.
+- **Start with Doctor.** Open **Repair & updates** and choose **Run Doctor** to check your installation or
+  **Check a file** to see whether SageThumbs can decode it and Windows can show its thumbnail. Doctor waits up to
+  eight seconds for Windows to answer the thumbnail request.
+- **Try the smallest fix first.** Choose **Repair file associations** if Doctor finds a registration problem.
+  For stale images, try **Refresh thumbnails** and revisit the folder. Both actions keep Explorer open.
+  If stale images persist, **Advanced → Clear cache and restart Explorer…** lets you reset the full cache.
+- **Windows can pick up the new handler after an upgrade.** After a successful upgrade, the installer can close
+  an idle Windows thumbnail cache process once it verifies that the process still has the old handler loaded.
+  Doctor also flags older handlers that remain loaded.
+- **Registration errors are visible.** SageThumbs checks that Windows registered the handlers before reporting success.
+- **Uninstall from Start.** Search for **Uninstall SageThumbs 2K**. Clearing the thumbnail cache at the next
+  restart is optional and off by default.
+
 ## 6.0.0
 
 **TL;DR**

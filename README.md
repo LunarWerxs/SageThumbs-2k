@@ -286,7 +286,7 @@ Settings has **36 languages**, keyboard navigation, controls labeled for screen 
 
 ## FAQ
 
-**Missing thumbnails?** Open **SageThumbs 2K → Repair & updates → Check for problems**. This runs Doctor in 6.0.0. Read the **Verdict** before changing anything. [Check a single file or run Doctor from PowerShell](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#how-to-run-doctor).
+**Missing thumbnails?** Open **SageThumbs 2K → Repair & updates → Run Doctor**. For one missing thumbnail, choose **Check a file…**. Read the **Verdict** before changing anything. [Check a single file or run Doctor from PowerShell](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#how-to-run-doctor).
 
 <details>
 <summary><b>What do I need to install?</b></summary>

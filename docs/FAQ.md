@@ -15,9 +15,9 @@ Missing thumbnails? [Run Doctor](#how-to-run-doctor) first. You can check one fi
 
 ## How to run Doctor
 
-**From Start.** Open **SageThumbs 2K**, select **Repair & updates**, then choose **Check for problems** in 6.0.0. If the button says **Run Doctor**, choose that. Read the **Verdict**. This check leaves Explorer running and makes no changes to your settings.
+**From Start.** Open **SageThumbs 2K**, select **Repair & updates**, then choose **Run Doctor** (**Check for problems** in 6.0.0). Read the **Verdict**. This check leaves Explorer running and makes no changes to your settings.
 
-**For one file.** If you see **Check a file…**, select it and choose the file. Otherwise, open **PowerShell** from Start. The first command checks the installation. The second checks one file. Replace the example path with the path you get from **Copy as path** in Explorer.
+**For one file.** Choose **Check a file…** and select a local file. You can also open **PowerShell** from Start. The first command checks the installation. The second checks one file. Replace the example path with the path you get from **Copy as path** in Explorer.
 
 ~~~powershell
 & "$env:ProgramFiles\SageThumbs2K\st2k.exe" doctor
@@ -30,6 +30,8 @@ Look under **This file** for the decoder and Explorer results. This test can pop
 
 ### If a file check hangs after an update
 
+Starting in 6.0.1, setup can close a verified idle Windows thumbnail cache process that still has the previous handler loaded. Windows starts a replacement when needed. Explorer stays open. Doctor limits its Windows thumbnail request to eight seconds and tells you if it times out.
+
 In 6.0.0, the general check can pass while Windows still has an older thumbnail handler loaded. If a file check hangs even on a small local PNG, **save your work, sign out of Windows and sign back in**. Open the folder in **Large icons** view and check the picture again.
 
 Clearing the cache cannot unload a running handler. Leave the cache and file associations alone for this step. If the problem continues, note whether it affects one file type or several.
@@ -40,7 +42,7 @@ Clearing the cache cannot unload a running handler. Leave the cache and file ass
 2. **If Doctor reports a problem, follow its first fix and check again.** Use **Repair file associations** for missing registrations or a conflicting handler. It asks Windows to refresh thumbnails and keeps Explorer open.
 3. **If images are stale,** choose **Medium icons** or larger in Explorer and press **F5**. If **Refresh thumbnails** is available in **Repair & updates**, use it and revisit the folder. Windows draws thumbnails as you browse.
 4. **If the cause is still unclear,** turn on **Advanced → Verbose logging** on the Repair & updates page, reproduce the issue once, then turn logging off. Choose **Open diagnostics log**. Review names, paths and file details before sharing. The optional command `.\st2k.exe doctor --bundle "$env:TEMP\SageThumbs-doctor.zip"` creates a report, log extract, format list and settings snapshot from the program folder.
-5. **Reserve a full cache reset for persistent stale images.** In 6.0.0, **Rebuild thumbnail cache** closes Explorer, clears cached thumbnails and reopens Explorer. Finish transfers first. The taskbar can disappear and tabs can reopen as separate windows. If your version has **Clear cache and restart Explorer…**, that option is under **Advanced**.
+5. **Reserve a full cache reset for persistent stale images.** In 6.0.0, **Rebuild thumbnail cache** closes Explorer, clears cached thumbnails and reopens Explorer. Finish transfers first. The taskbar can disappear and tabs can reopen as separate windows. In 6.0.1, find **Clear cache and restart Explorer…** under **Advanced**.
 
 ## Thumbnails
 
@@ -224,6 +226,47 @@ pane, which run in their own isolated process where a slow or hostile file canno
 ---
 
 </details>
+
+## How do I use Print Screen for screenshots?
+
+Open **Settings → Screenshots**, enable capture, select **PrtScn** under **Capture hotkey** and click **Save**.
+If prompted, confirm to turn off Windows screen snipping for that key. **Cancel** leaves your changes unsaved.
+You can still open Snipping Tool with **Win+Shift+S**. **Ctrl+PrtScn** leaves the Windows shortcut alone.
+
+Already using **PrtScn** on an older version? Select it again and save. You can also change the
+[Windows Print Screen shortcut](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows)
+in **Windows Settings → Accessibility → Keyboard**. Turn it off for SageThumbs, or turn it back on
+after choosing another capture key to restore Windows screen snipping.
+
+### My keyboard has a camera button
+
+**MX Keys with a Logitech Unifying USB receiver** supports both tap and hold. Use one capture
+action per button to avoid opening two editors.
+
+1. In **Logi Options+**, select **MX Keys → Keys → camera button**. Assign **Do nothing**.
+   This keeps the button available to SageThumbs without launching a second capture tool.
+2. In **SageThumbs Settings → Screenshots**, turn on **Advanced**, **Enable screenshot hotkey**
+   and **MX Keys camera button**. Choose a **Hold shortcut** action and save.
+3. Check for **Running · MX Keys**. Tap to edit. Hold for at least 0.6 seconds and release
+   to export to your screenshot folder. Choose full screen, last region or fixed region.
+   If the selected region is missing, the editor opens so you can choose it.
+
+This switch applies to this PC only. It leaves the regular capture hotkey and **Win+Shift+S**
+available. If the keyboard isn't detected, wake it and restart the hotkey service on that page.
+The receiver reader supports the original MX Keys on Unifying (C52B). Bluetooth and Bolt
+connections can use a regular shortcut or the one-tap option below.
+
+**One-tap option for programmable buttons.** Leave the MX Keys camera switch off.
+Assign the button's **Open file** action to the **Capture with SageThumbs 2K**
+shortcut in the SageThumbs 2K Start menu folder. If the shortcut is missing, create one with
+the following target, adjusting the installation path if needed.
+
+```text
+"C:\Program Files\SageThumbs2K\SageThumbs2K.exe" --screenshot
+```
+
+The shortcut opens the editor immediately. For hold-to-export, use a capture key that stays down
+until you release it. **Win+Shift+S** remains available for Windows snipping.
 
 ## Press Space to preview
 

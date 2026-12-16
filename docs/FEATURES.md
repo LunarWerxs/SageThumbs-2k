@@ -929,8 +929,8 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   is the **Reset all settings** button under Data & Backup).
 - **Language:** system default or any of 36 complete translations. A release check
   keeps every locale at the same key and placeholder set as English.
-- **Diagnostics.** Open **Settings → Repair & updates → Check for problems** in 6.0.0 to [run Doctor](FAQ.md#how-to-run-doctor). It checks Windows thumbnail settings, shell registration, file types and the decoder. To test one file, run `.\st2k.exe doctor "C:\Pictures\sample.psd"` from the installation folder. Review the report for private paths before sharing it.
-- **Thumbnail repairs.** If Doctor finds a missing or conflicting registration, **Repair file associations** restores the enabled formats and asks Windows to refresh. Explorer stays open. The separate **Rebuild thumbnail cache** action in 6.0.0 restarts Explorer.
+- **Diagnostics.** Open **Settings → Repair & updates → Run Doctor** to [run Doctor](FAQ.md#how-to-run-doctor). It checks Windows thumbnail settings, shell registration, file types and the decoder. To test one file, choose **Check a file…** or run `.\st2k.exe doctor "C:\Pictures\sample.psd"` from the installation folder. Review the report for private paths before sharing it.
+- **Thumbnail repairs.** If Doctor finds a missing or conflicting registration, **Repair file associations** restores the enabled formats and asks Windows to refresh. Explorer stays open. Use **Refresh thumbnails** for stale images. Only **Advanced → Clear cache and restart Explorer…** closes Explorer for a full cache reset.
 - **Diagnostic log.** Use **Advanced → Verbose logging** to capture details while reproducing a problem. Switch it off again and choose **Open diagnostics log**. The log rotates at `%LOCALAPPDATA%\SageThumbs2K.log`.
 - **Hotkey service:** a live status line (Running / Stopped / Off) and a **Restart** button
   for the small background helper that powers the screenshot & custom-action hotkeys, plus
