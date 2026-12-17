@@ -33,19 +33,19 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 - **Tap to edit, hold to save.** Set a screenshot shortcut to capture your full screen, your last selection or a fixed region.
 - **See 29 more file types.** Explorer now recognizes **464 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
 
-[All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#-license)
+[All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
 
 ## Notes from the Developer
 
 > I'm a huge fan of SageThumbs. There are 4 things I always install on a new build, Chrome, XnShell, Everything and SageThumbs. Having noticed multiple system crashes from SageThumbs recently and no update in almost a decade, I decided it was time to right this injustice...
 >
-> After about a week, and an embarrassing amount of tokens, we now have a ground-up, rust native, alternative that now supports hundreds of formats, extensive red teaming, obsessively optimized for speed with carefully audited packaging, dozens of iterations through UI/UX for simplicity, menu editors, a color picker, screenshot tool, etc.
+> After an embarrassing amount of tokens and a lot of ongoing work, we now have a ground-up, Rust-native alternative that supports hundreds of formats, extensive red teaming, obsessively optimized for speed with carefully audited packaging, dozens of iterations through UI/UX for simplicity, menu editors, a color picker, screenshot tool, etc.
 >
 > Please tell your friends, star the repo and if you find anything broken, please let me know.
 
 <blockquote>
   <p>
-    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license , apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
+    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license, apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
   </p>
 </blockquote>
 
@@ -148,7 +148,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Listed extensions | **464** ⭐ | 98 | 261 | 224 | 6 |
-| Camera RAW extensions | 34 | 0 | **35** ⭐ | 29 | 0 |
+| Camera RAW extensions | **36** ⭐ | 0 | 35 | 29 | 0 |
 | Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
 | EPUB and CBZ covers | ✅ | ✅ | ✅ | ❌ | ❌ |
@@ -191,7 +191,7 @@ December 2026. We counted distinct filename extensions in each product’s own l
 [Search all 464 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
 <details>
-<summary><b>Images, design, textures and 3D (293)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
+<summary><b>Images, design, textures and 3D (291)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
 
 `3dm` `3mf` `aai` `aco` `act` `af` `afdesign` `afphoto` `afpub` `aftemplate` `ai` `ait` `ani` `apk` `apkm` `apks` `apng` `appx` `appxbundle` `ase` `aseprite` `avci` `avif` `avifs` `avs` `bgcode` `blend` `blend1` `blend10` `blend11` `blend12` `blend13` `blend14` `blend15` `blend16` `blend17`
 
@@ -205,7 +205,7 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 `pc1` `pc2` `pc3` `pcd` `pcraft` `pcx` `pdb` `pdd` `pdn` `pec` `pes` `pfm` `pgm` `pgx` `ph` `phm` `pi1` `pi2` `pi3` `pic` `pix` `pjp` `pjpeg` `ply` `png` `pnm` `ppm` `procreate` `psb` `psd` `psdt` `psp` `pspbrush` `pspframe` `pspimage` `pspmask`
 
-`pspselection` `pspshape` `psptube` `ptif` `pvr` `pwp` `pxo` `qoi` `ras` `rgb` `rgba` `rgbe` `rla` `rle` `rmf` `scr` `sct` `sf3` `sfw` `sgi` `sham` `six` `sixel` `skb` `sketch` `sketchpalette` `skm` `skp` `sldasm` `slddrw` `sldprt` `soc` `spla` `sti` `stl` `sun`
+`pspselection` `pspshape` `psptube` `ptif` `pvr` `pwp` `pxo` `qoi` `ras` `rgb` `rgba` `rgbe` `rla` `rle` `scr` `sct` `sf3` `sfw` `sgi` `sham` `six` `sixel` `skb` `sketch` `sketchpalette` `skm` `skp` `sldasm` `slddrw` `sldprt` `soc` `spla` `stl` `sun`
 
 `svg` `svgz` `swatches` `swf` `tf8` `tga` `thm` `tif` `tiff` `tiff64` `tim` `tm2` `tn1` `tn2` `tn3` `tny` `tpic` `tub` `vda` `vectorcraft` `vicar` `viff` `vips` `vsix` `vst` `vtf` `wbmp` `wdp` `webp` `wmf` `wmp` `wmz` `wpg` `xapk` `xbm` `xcf`
 
@@ -214,9 +214,9 @@ December 2026. We counted distinct filename extensions in each product’s own l
 </details>
 
 <details>
-<summary><b>Camera RAW (34)</b> · CR3, ARW, NEF, DNG, RAF</summary>
+<summary><b>Camera RAW (36)</b> · CR3, ARW, NEF, DNG, RAF</summary>
 
-`3fr` `arw` `bay` `cap` `cr2` `cr3` `crw` `dcr` `dcs` `dng` `drf` `erf` `fff` `iiq` `k25` `kdc` `mdc` `mef` `mos` `mrw` `nef` `nrw` `orf` `ori` `pef` `ptx` `pxn` `raf` `rw2` `rwl` `sr2` `srf` `srw` `x3f`
+`3fr` `arw` `bay` `cap` `cr2` `cr3` `crw` `dcr` `dcs` `dng` `drf` `erf` `fff` `iiq` `k25` `kdc` `mdc` `mef` `mos` `mrw` `nef` `nrw` `orf` `ori` `pef` `ptx` `pxn` `raf` `rmf` `rw2` `rwl` `sr2` `srf` `srw` `sti` `x3f`
 
 </details>
 
@@ -324,8 +324,9 @@ Open **Settings → Licence** and choose **Start 7-day business trial** or enter
 
 Free for noncommercial use. Business use requires a subscription per Windows installation.
 
-<details>
-<summary>Personal, Supporter and Business terms</summary>
+<a id="plans-and-free-trials"></a>
+<details open>
+<summary><b>Personal, Supporter and Business terms</b></summary>
 
 - **Personal** includes free thumbnails, the Explorer preview pane and right-click tools such as Convert and Resize under the PolyForm Noncommercial License.
 - **Supporter** costs **US$2 a month or US$20 a year** for home use. Quick preview, screenshots, OCR, settings sync and AI assistant tools each have a 14-day trial.
@@ -362,9 +363,6 @@ Made by [LunarWerx Studios](https://lunarwerx.com) · [RepoYeti](https://repoyet
 
 </div>
 
-<details>
-<summary><b>⭐ Star history</b></summary>
+## ⭐ Star history
 
 <a href="https://www.star-history.com/?repos=lunarwerxs%2Fsagethumbs-2k&type=date&legend=bottom-right"><img src="https://api.star-history.com/svg?repos=lunarwerxs%2Fsagethumbs-2k&type=Date&theme=dark&legend=bottom-right" width="100%" alt="SageThumbs 2K GitHub stars over time"></a>
-
-</details>
