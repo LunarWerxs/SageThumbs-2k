@@ -7,6 +7,66 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 6.1.0
+
+**TL;DR**
+
+**New**
+
+- **Render 3D thumbnails for GLB, glTF, VRM, and MMD (`.pmx`/`.pmd`) models**
+- **Support 31 new regional CAD, BIM, document, paint, and embroidery formats** (Revit `.rvt`/`.rfa`, Inventor `.ipt`/`.iam`/`.idw`, KOMPAS-3D `.cdw`/`.m3d`/`.a3d`/`.frw`/`.spw`, CATIA V5 `.catpart`/`.catproduct`, Siemens NX/Creo `.prt`/`.asm`, MicroStation `.dgn`, T-FLEX `.grb`, Renga `.rnp`, Hangul `.hwp`/`.hwpx`, `.xps`, MediBang `.mdp`, and `.emb`/`.dst`/`.jef`/`.vp3`/`.exp`/`.sew`/`.xxx`)
+- **Read QR codes from Quick preview and the context menu**
+- **Inspect exact pixels with a Quick preview loupe**
+- **Compare two images with wipe and onion-skin views**
+- **Run batch OCR across multiple images**
+
+**Changed**
+
+- **Override thumbnail look settings per file extension**
+- **Reorganize Settings into Basic and Advanced views**
+- **Add a Copy button to Quick preview**
+- **Expand Camera RAW classification to 36 extensions**
+
+**Fixed**
+
+- **Show thumbnails reliably in OneDrive and cloud-backed folders**
+- **Persist archive collage toggles and administrator elevation changes**
+- **Eliminate titlebar tint lag when toggling light and dark themes**
+- **Harden GLTF, QR, QuickTime, and ImageMagick codecs against malformed inputs**
+- **Fix Quick preview compare geometry, transparent loupe blending, and UI-thread QR responsiveness**
+- **Fix 32-bit unsigned TIFFs rendering black and broaden streamed TIFF decoding**
+- **Extract 3ds Max thumbnails across more OLE and clipboard formats without buffering whole scenes**
+- **Handle grayscale float and fixed-point images in WIC and support planar, CMYKA, and YCbCr TIFFs**
+- **Fix Rhino v4 `.3dm` previews and stream large `.3dm`, `.skp`, `.c4d`, `.dwg`, Affinity, DOS-EPS, and DXF previews by offset**
+- **Stream large `.bgcode` thumbnails by offset, keep float TIFF alpha linear, and accept CRLF headers in PAM and Radiance HDR**
+- **Prevent HDR JPEG XR screenshot truncation, tighten GDI handle cleanup, and guard bitmap dimensions against overflow**
+- **Update Terms of Service, Discord invite, and share-link URLs to current `lunarwerx.com` endpoints**
+
+**Everything in 6.1.0**
+
+- **Render 3D thumbnails for GLB, glTF, VRM, and MMD (`.pmx`/`.pmd`) models.** Explorer thumbnails and Quick preview now render `.glb`, `.gltf`, `.vrm`, `.pmx`, and `.pmd` 3D meshes natively.
+- **Support 31 new regional CAD, BIM, document, paint, and embroidery formats.** Added native preview/stitch/mesh thumbnailers for Revit (`.rvt`/`.rfa`), Inventor (`.ipt`/`.iam`/`.idw`), KOMPAS-3D (`.cdw`/`.m3d`/`.a3d`/`.frw`/`.spw`), CATIA V5 (`.catpart`/`.catproduct`), Siemens NX & PTC Creo (`.prt`/`.asm`), MicroStation (`.dgn`), T-FLEX (`.grb`), Renga BIM (`.rnp`), Hangul (`.hwp`/`.hwpx`), `.xps`, MediBang/FireAlpaca (`.mdp`), `.vrm`/`.pmx`/`.pmd`, and embroidery (`.emb`/`.dst`/`.jef`/`.vp3`/`.exp`/`.sew`/`.xxx`), bringing registered formats to 497.
+- **Read QR codes from Quick preview and the context menu.** Decode QR codes directly from Quick preview (run on a background thread so the viewer stays responsive) or via the shell context menu.
+- **Inspect exact pixels with a Quick preview loupe.** Magnify image pixels with a live inspector and color readout inside Quick preview.
+- **Compare two images with wipe and onion-skin views.** Open two images side by side and switch between wipe and onion-skin comparison modes.
+- **Run batch OCR across multiple images.** Extract text across multiple selected images in a single pass.
+- **Override thumbnail look settings per file extension.** Customize embedded-thumbnail and checker behavior independently for individual extensions, reflected in Doctor and Settings indicators.
+- **Reorganize Settings into Basic and Advanced views.** Streamlined default Settings panels and removed the cramped footer hint; toggle **Advanced** for the full set of options.
+- **Add a Copy button to Quick preview.** Copy the current preview's contents straight to the clipboard from the top bar when applicable.
+- **Expand Camera RAW classification to 36 extensions.** Reclassified `.rmf` and `.sti` under Camera RAW and updated the documentation and README anchors.
+- **Show thumbnails reliably in OneDrive and cloud-backed folders.** Improved cloud-file residency handling so thumbnails appear in OneDrive-synced folders.
+- **Persist archive collage toggles and administrator elevation changes.** Re-enabling ZIP/RAR/7Z collage thumbnails and changing enabled file types as administrator now persist cleanly.
+- **Eliminate titlebar tint lag when toggling light and dark themes.** The requested theme mode is now applied immediately to the titlebar caption color during light/dark switches.
+- **Harden GLTF, QR, QuickTime, and ImageMagick codecs against malformed inputs.** Bounded GLTF node traversal, clamped mesh/QR dimensions, composited transparent QR codes over white, enforced frame pixel caps, and reaped child processes on pipe errors.
+- **Fix Quick preview compare geometry, transparent loupe blending, and UI-thread QR responsiveness.** Fixed wipe/onion pan/zoom geometry, alpha-blended loupe previews over checkerboard, localized 26 new strings across all 36 locale files, and tightened cleanup across screenshot, actions, and appkit.
+- **Fix 32-bit unsigned TIFFs rendering black and broaden streamed TIFF decoding.** Fall back to the native TIFF reader before Windows WIC when classic TIFFs use 32-bit unsigned integer samples, and added 32-bit integer, 32-bit float, 16-bit signed, and CMYK support to the streamed TIFF decoder.
+- **Extract 3ds Max thumbnails across more OLE and clipboard formats without buffering whole scenes.** Hardened OLE2 DIFAT/mini-FAT header handling and case-insensitive stream lookup, added direct DIB extraction from WMF records plus multi-section and `CF_DIB`/`CF_DIBV5`/named-format support, and enabled offset-based reading for `.max` files 1 MiB and larger.
+- **Handle grayscale float and fixed-point images in WIC and support planar, CMYKA, and YCbCr TIFFs.** Added 16-bit half and 32-bit float grayscale handling plus fixed-point fallback in the Windows Imaging Component tier, and expanded the streamed TIFF/BigTIFF reader to cover planar configuration 2, CMYKA, YCbCr, and 16/64-bit float and integer sample formats.
+- **Fix Rhino v4 `.3dm` previews and stream large `.3dm`, `.skp`, `.c4d`, `.dwg`, Affinity, DOS-EPS, and DXF previews by offset.** Support 8-byte openNURBS v1–v4 chunk headers alongside v5+ 12-byte headers in Rhino `.3dm` files, and wired `.3dm`, `.skp`, `.c4d`, `.dwg`, Affinity, DOS-EPS, and DXF into the offset/head-preview rescue paths so multi-megabyte files do not buffer whole scenes into memory.
+- **Stream large `.bgcode` thumbnails by offset, keep float TIFF alpha linear, and accept CRLF headers in PAM and Radiance HDR.** Wired `.bgcode` offset extraction into the streamed container path so oversized files do not buffer whole scenes, kept alpha linear in chunky and planar floating-point TIFFs instead of gamma-brightening semi-transparent pixels, and accepted `\r\n` line endings in PAM (`P7`) and Radiance HDR (`.hdr`/`.pic`) headers.
+- **Prevent HDR JPEG XR screenshot truncation, tighten GDI handle cleanup, and guard bitmap dimensions against overflow.** Looped `IStream` reads so HDR JPEG XR captures preserve complete payloads across chunked reads, restored previous GDI `SelectObject` handles before teardown in screen pins and capture actions, and added checked arithmetic on bitmap and clipboard image dimensions.
+- **Update Terms of Service, Discord invite, and share-link URLs to current `lunarwerx.com` endpoints.** Replaced retired Terms of Service, share-link, and Discord invite defaults with the active `go.lunarwerx.com/sagethumbs/terms` and `lunarwerx.com/discord` endpoints.
+
 ## 6.0.2
 
 **TL;DR**

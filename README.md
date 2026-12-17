@@ -10,10 +10,10 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 
 [![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
-![Formats](https://img.shields.io/badge/formats-466-2ea44f)
+![Formats](https://img.shields.io/badge/formats-497-2ea44f)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](#-license)
-[![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
+[![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://lunarwerx.com/discord)
 
 <a href="https://sourceforge.net/projects/sagethumbs-2k/"><img src="https://a.fsdn.com/con/app/syndication/badge_img_direct/oss-rising-star/oss-rising-star/?variant_id=sf" alt="SourceForge Rising Star award" width="110" /></a>
 
@@ -31,7 +31,7 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 - **Review a shoot.** Press **Space** on a photo, then **B** to compare it with the next one. Mark your picks and send just those files to Convert.
 - **Save a recipe.** Set the size, format, watermark and destination once. Run it later from **Convert into** and check the output names before writing files.
 - **Tap to edit, hold to save.** Set a screenshot shortcut to capture your full screen, your last selection or a fixed region.
-- **See 29 more file types.** Explorer now recognizes **466 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
+- **See 29 more file types.** Explorer now recognizes **497 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
 
 [All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
 
@@ -147,7 +147,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Listed extensions | **466** ⭐ | 98 | 261 | 224 | 6 |
+| Listed extensions | **497** ⭐ | 98 | 261 | 224 | 6 |
 | Camera RAW extensions | **36** ⭐ | 0 | 35 | 29 | 0 |
 | Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -188,7 +188,7 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 ## 🗂 Supported formats
 
-[Search all 466 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
+[Search all 497 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
 <details>
 <summary><b>Images, design, textures and 3D (293)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
@@ -332,7 +332,7 @@ Free for noncommercial use. Business use requires a subscription per Windows ins
 - **Supporter** costs **US$2 a month or US$20 a year** for home use. Quick preview, screenshots, OCR, settings sync and AI assistant tools each have a 14-day trial.
 - **Business** requires an active subscription for commercial use per Windows installation. It includes all Supporter features and priority support. Subscribe for [US$5 a month](https://go.lunarwerx.com/sagethumbs/buy/monthly) or [US$50 a year](https://go.lunarwerx.com/sagethumbs/buy). Enter your key in **Settings → Licence**.
 
-[Manage subscription](https://go.lunarwerx.com/sagethumbs/manage) · [Request a quote](https://github.com/LunarWerxs/SageThumbs-2k/issues/new?template=licence_quote.yml) · [Terms of Service](https://terms.connections.icu/public/terms/sagethumbs-2k)
+[Manage subscription](https://go.lunarwerx.com/sagethumbs/manage) · [Request a quote](https://github.com/LunarWerxs/SageThumbs-2k/issues/new?template=licence_quote.yml) · [Terms of Service](https://go.lunarwerx.com/sagethumbs/terms)
 
 </details>
 
@@ -347,7 +347,7 @@ Free for noncommercial use. Business use requires a subscription per Windows ins
 
 If SageThumbs 2K earned a spot on your new PC, [star the repo](https://github.com/LunarWerxs/SageThumbs-2k), [leave a review on SourceForge](https://sourceforge.net/projects/sagethumbs-2k/) or [recommend it on AlternativeTo](https://alternativeto.net/software/sagethumbs-2k/about/).
 
-Found a file that won’t preview? [Open an issue](https://github.com/LunarWerxs/SageThumbs-2k/issues) with the file type, Windows version and what you expected to see. You can also use **About → Send feedback** or [join Discord](https://discord.gg/PsWpeNUzhk).
+Found a file that won’t preview? [Open an issue](https://github.com/LunarWerxs/SageThumbs-2k/issues) with the file type, Windows version and what you expected to see. You can also use **About → Send feedback** or [join Discord](https://lunarwerx.com/discord).
 
 ## 🙏 Credits
 

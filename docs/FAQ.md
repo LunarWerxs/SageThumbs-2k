@@ -105,11 +105,11 @@ If it is one particular video, run `st2k doctor <that file>` and read the **Vide
 Video frames decode through the codecs Windows ships, and two things stop that: a codec Windows
 does not have, or an H.264 file in a profile the Windows decoder does not implement at all.
 HEVC (H.265: iPhone `.mov`, most phone `.mp4`, and `.ts` / `.m2ts` / `.mts` recordings) is an
-exception to the first: when Windows lacks the paid "HEVC Video Extensions", the Full install
+exception to the first: when Windows lacks the paid "HEVC Video Extensions", SageThumbs 2K
 decodes a keyframe through the HEVC decoder inside its bundled ImageMagick instead, slower but
 with no add-on, 4:2:2, 4:4:4, monochrome and interlaced recordings included, and HEIC photos
-and HEIF image sequences (`.heics`) take the same route. Only the Compact install, which has no
-ImageMagick, still needs the Store extension for them. AV1 (`.mp4`, `.mkv`, `.webm`) is the
+and HEIF image sequences (`.heics`) take the same route (only an unpackaged build without
+ImageMagick still needs the Store extension for them). AV1 (`.mp4`, `.mkv`, `.webm`) is the
 other exception: without the free "AV1 Video Extension", SageThumbs decodes a keyframe with its
 own AV1 decoder, the one it uses for `.avif` pictures. The preview still needs the Store
 extension to play either kind of video. Dolby Vision HEVC takes the same route: profile 8
@@ -507,9 +507,9 @@ related to this, so changing it would not have helped.
 <details>
 <summary><b>Why is the download this size?</b></summary>
 
-Most of it is a trimmed copy of ImageMagick, which covers the long tail of unusual formats. The
-Compact installer leaves it out and is much smaller; everything with a native decoder still
-works.
+Most of it is a trimmed, security-hardened copy of ImageMagick, which covers the long tail of
+unusual formats so every installer and portable zip (x64 and ARM64) ships with the complete set
+of decoders out of the box.
 
 ---
 
@@ -539,7 +539,7 @@ is confirmed, so a paid copy that is offline is never offered a trial it does no
 <summary><b>Can I use this at work?</b></summary>
 
 The licence is PolyForm Noncommercial 1.0.0. It is free for personal use, and commercial use
-needs a commercial licence per Windows installation ([Terms of Service](https://terms.connections.icu/public/terms/sagethumbs-2k)). It is a subscription: US$5 a month or US$50 a year, per installation. It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again. To start the free 7-day business trial, choose Business when the installer asks, or, on a copy installed as Personal, press **Start 7-day business trial** under **Settings ▸ Licence** at any time (Windows asks for an administrator to confirm). Going back to Personal needs a reinstall. A business licence includes commercial (work) use, every Supporter feature, priority support, and every paid feature added later. Subscribe monthly at
+needs a commercial licence per Windows installation ([Terms of Service](https://go.lunarwerx.com/sagethumbs/terms)). It is a subscription: US$5 a month or US$50 a year, per installation. It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again. To start the free 7-day business trial, choose Business when the installer asks, or, on a copy installed as Personal, press **Start 7-day business trial** under **Settings ▸ Licence** at any time (Windows asks for an administrator to confirm). Going back to Personal needs a reinstall. A business licence includes commercial (work) use, every Supporter feature, priority support, and every paid feature added later. Subscribe monthly at
 <https://go.lunarwerx.com/sagethumbs/buy/monthly> or yearly at
 <https://go.lunarwerx.com/sagethumbs/buy> (card via Stripe); manage or cancel at
 <https://go.lunarwerx.com/sagethumbs/manage>, signing in with the email you paid with. One seat key per

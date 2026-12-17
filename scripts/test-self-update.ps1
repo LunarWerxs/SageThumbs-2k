@@ -362,8 +362,10 @@ $t0 = (Get-Date).ToUniversalTime()
 # (mirroring the production caller, which exits so the installer can replace it), so a zero
 # exit here means verify + lock + launch all succeeded - the half that was broken for
 # twenty releases. Wait-Setup waits for that setup too, and the polling below proves it landed.
+$attemptFile = Join-Path $env:LOCALAPPDATA 'SageThumbs2K-update-attempt.txt'
 $orphan = $null
 try {
+    Set-Content -LiteralPath $attemptFile -Value "0`n$expected`n0`n" -Encoding Ascii
     if ($Hold) {
         $orphan = 0..20 | ForEach-Object { "$installedDll.old$_" } |
             Where-Object { -not (Test-Path -LiteralPath $_) } | Select-Object -First 1
@@ -415,6 +417,19 @@ try {
         throw "Installed exe updated but $installedDll is still $(Get-Ver3 $installedDll) (expected $expected) - a process is holding the old DLL mapped. tasklist /m says:`n$holders"
     }
 
+    if ((Get-Item -LiteralPath $uninsDat).LastWriteTimeUtc -gt $t0 -and $attemptFile) {
+        $cleared = $false
+        $clearDeadline = (Get-Date).AddSeconds(15)
+        while ((Get-Date) -lt $clearDeadline) {
+            if (-not (Test-Path -LiteralPath $attemptFile)) { $cleared = $true; break }
+            Start-Sleep -Milliseconds 500
+        }
+        if (-not $cleared) {
+            throw "Self-update landed, but --updated did not clear $attemptFile within 15s. Setup's log ends:`n$(Get-SetupLogTail)"
+        }
+        Write-Host "  [self-update] --updated relaunch cleared $(Split-Path -Leaf $attemptFile)" -ForegroundColor Green
+    }
+
     if ($Hold) {
         if (-not (Get-Holders)) {
             throw "The upgrade landed by KILLING the SYSTEM holder: setup must park held files, never close their holders. Setup's log ends:`n$(Get-SetupLogTail)"
@@ -456,6 +471,9 @@ try {
         Write-Host "  [self-update] -Hold: a second update before the restart asks for the restart and launches nothing" -ForegroundColor Green
     }
 } finally {
+    if ($attemptFile -and (Test-Path -LiteralPath $attemptFile)) {
+        Remove-Item -LiteralPath $attemptFile -Force -ErrorAction SilentlyContinue
+    }
     if ($Hold) { Stop-Holders }
     # Whatever happened above, never leave this machine without its shell extension.
     if ($orphan -and -not (Test-Path -LiteralPath $installedDll) -and (Test-Path -LiteralPath $orphan)) {
