@@ -10,7 +10,7 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 
 [![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
-![Formats](https://img.shields.io/badge/formats-464-2ea44f)
+![Formats](https://img.shields.io/badge/formats-466-2ea44f)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](#-license)
 [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
@@ -31,7 +31,7 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 - **Review a shoot.** Press **Space** on a photo, then **B** to compare it with the next one. Mark your picks and send just those files to Convert.
 - **Save a recipe.** Set the size, format, watermark and destination once. Run it later from **Convert into** and check the output names before writing files.
 - **Tap to edit, hold to save.** Set a screenshot shortcut to capture your full screen, your last selection or a fixed region.
-- **See 29 more file types.** Explorer now recognizes **464 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
+- **See 29 more file types.** Explorer now recognizes **466 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
 
 [All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
 
@@ -147,7 +147,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Listed extensions | **464** ⭐ | 98 | 261 | 224 | 6 |
+| Listed extensions | **466** ⭐ | 98 | 261 | 224 | 6 |
 | Camera RAW extensions | **36** ⭐ | 0 | 35 | 29 | 0 |
 | Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -188,16 +188,16 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 ## 🗂 Supported formats
 
-[Search all 464 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
+[Search all 466 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
 <details>
-<summary><b>Images, design, textures and 3D (291)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
+<summary><b>Images, design, textures and 3D (293)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
 
 `3dm` `3mf` `aai` `aco` `act` `af` `afdesign` `afphoto` `afpub` `aftemplate` `ai` `ait` `ani` `apk` `apkm` `apks` `apng` `appx` `appxbundle` `ase` `aseprite` `avci` `avif` `avifs` `avs` `bgcode` `blend` `blend1` `blend10` `blend11` `blend12` `blend13` `blend14` `blend15` `blend16` `blend17`
 
 `blend18` `blend19` `blend2` `blend20` `blend21` `blend22` `blend23` `blend24` `blend25` `blend26` `blend27` `blend28` `blend29` `blend3` `blend30` `blend31` `blend32` `blend4` `blend5` `blend6` `blend7` `blend8` `blend9` `bmp` `btf` `bw` `c4d` `cal` `cals` `cdr` `cdt` `cin` `clip` `cmx` `crx` `cur`
 
-`cut` `cxr` `dcm` `dcx` `dds` `dib` `dicom` `dpx` `drawcraft` `dwg` `dxf` `dxt1` `dxt5` `emf` `emg` `emz` `eps` `epsf` `exr` `f3d` `farbfeld` `fcbak` `fcstd` `fcstd1` `ff` `fits` `fl32` `fli` `fts` `gbr` `gco` `gcode` `ggr` `gif` `gih` `gpl`
+`cut` `cxr` `dcm` `dcx` `dds` `dib` `dicom` `dpx` `drawcraft` `dwg` `dxf` `dxt1` `dxt5` `emf` `emg` `emz` `eps` `epsf` `exr` `f3d` `farbfeld` `fcbak` `fcstd` `fcstd1` `ff` `fits` `fl32` `fli` `fts` `gbr` `gco` `gcode` `ggr` `gif` `gih` `glb` `gltf` `gpl`
 
 `ham` `hdp` `hdr` `hdri` `heic` `heics` `heif` `heifs` `hif` `hrz` `icb` `icns` `ico` `icon` `iff` `ilbm` `im1` `im24` `im32` `im8` `int` `inta` `ipa` `j2c` `j2k` `jfi` `jfif` `jif` `jng` `jnx` `jp2` `jpc` `jpe` `jpeg` `jpf` `jpg`
 
