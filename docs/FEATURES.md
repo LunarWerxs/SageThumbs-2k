@@ -493,8 +493,7 @@ plus these viewer-only extras:
   layer; profile 5, whose base layer is Dolby's own IPTPQc2 colour space and comes out green
   as plain HEVC, has the keyframe's RPU (reshaping curves and colour matrices) applied by
   SageThumbs' own Rust code before the usual HDR tone map, and matches a libplacebo render of
-  the same frame. That covers MP4/MOV and transport streams; a profile 5 `.mkv` is not yet corrected, since Matroska
-  does not say which Dolby Vision profile a track is, so it still decodes as plain HEVC and shows green. Dolby Vision is
+  the same frame. That covers MP4/MOV, Matroska (`.mkv`), and transport streams. Dolby Vision is
   Dolby's patented format; shipping that part is the owner's
   call. AV1 video (MP4 and Matroska/WebM) works the same way
   without the Store's AV1 Video Extension: SageThumbs decodes a keyframe with its own AV1
