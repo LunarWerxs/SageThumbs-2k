@@ -10,7 +10,7 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 
 [![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
-![Formats](https://img.shields.io/badge/formats-497-2ea44f)
+![Formats](https://img.shields.io/badge/formats-521-2ea44f)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
 [![License](https://img.shields.io/badge/license-Proprietary-blue)](#-license)
 [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://lunarwerx.com/discord)
@@ -25,15 +25,16 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 
 </div>
 
-## What's new in 6.0
+## What's new in 7.0
 
-- **Find a setting.** Resize the window to suit your desktop. Press **Ctrl+F** to search across all 12 categories, including the names of menu actions.
-- **Review a shoot.** Press **Space** on a photo, then **B** to compare it with the next one. Mark your picks and send just those files to Convert.
-- **Save a recipe.** Set the size, format, watermark and destination once. Run it later from **Convert into** and check the output names before writing files.
-- **Tap to edit, hold to save.** Set a screenshot shortcut to capture your full screen, your last selection or a fixed region.
-- **See 29 more file types.** Explorer now recognizes **497 extensions**, including PowerVR textures. Add a video’s duration or resolution to its thumbnail, or build a contact sheet with up to 16 frames.
+- **521 supported extensions — zero new dependencies.** Added pure-Rust decoders and previewers for **Bink 1 (`.bik`)** and **Smacker (`.smk`)** game video plus 22 creative, game-dev, and homebrew formats: Blizzard `.blp`, Unreal Engine `.uasset`, Adobe Substance 3D `.sbsar`, MagicaVoxel `.vox`, PaintTool SAI v2 `.sai2`, Figma `.fig`, PureRef `.pur`, Pyxel Edit `.pyxel`, Photoshop brushes `.abr`, Silhouette Studio `.studio3`, OpenImageIO `.tx`, Autodesk FLIC `.flc`, IES light profiles `.ies`, `.cube` LUTs, MuseScore `.mscz`, Standard MIDI `.mid`/`.midi`, Quake/GoldSrc/Doom `.wad`, Nintendo DS `.nds`, Switch `.nro`, 3DS `.3dsx`, and Sony PSP `.pbp`.
+- **Tabbed Convert Studio and Resize Studio.** Redesigned dialogs with presets, single-dimension and custom resize, and a keep-aspect toggle.
+- **SFX & large-archive Quick preview.** Browse file listings inside PE self-extracting archives and multi-hundred-megabyte RAR/7z archives using seekable header reads.
+- **Sharper Clip Studio (`.clip`) previews.** Renders the full-resolution canvas when a file’s embedded `CanvasPreview` is downscaled, with stronger guards across ORA, XD, PDN, and preview-only formats.
+- **Faster screenshot capture.** New tap-copy mode, hold-to-draw shortcut, optional window-under-cursor highlight, and auto-copy after 1–3 strokes.
+- **Faster end to end.** SIMD alpha/compositing/checkerboard routines, multi-threaded COM thumbnail pool, zero-staleness registry caches, sequential capped reads, and tighter LZX installer compression.
 
-[All changes in 6.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
+[All changes in 7.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
 
 ## Notes from the Developer
 
@@ -147,7 +148,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Listed extensions | **497** ⭐ | 98 | 261 | 224 | 6 |
+| Listed extensions | **521** ⭐ | 98 | 261 | 224 | 6 |
 | Camera RAW extensions | **36** ⭐ | 0 | 35 | 29 | 0 |
 | Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -188,28 +189,30 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 ## 🗂 Supported formats
 
-[Search all 497 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
+[Search all 521 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
 <details>
-<summary><b>Images, design, textures and 3D (293)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
+<summary><b>Images, design, textures and 3D (340)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
 
-`3dm` `3mf` `aai` `aco` `act` `af` `afdesign` `afphoto` `afpub` `aftemplate` `ai` `ait` `ani` `apk` `apkm` `apks` `apng` `appx` `appxbundle` `ase` `aseprite` `avci` `avif` `avifs` `avs` `bgcode` `blend` `blend1` `blend10` `blend11` `blend12` `blend13` `blend14` `blend15` `blend16` `blend17`
+`3dm` `3dsx` `3mf` `a3d` `aai` `abr` `aco` `act` `af` `afdesign` `afphoto` `afpub` `aftemplate` `ai` `ait` `ani` `apk` `apkm` `apks` `apng` `appx` `appxbundle` `ase` `aseprite` `asm` `avci` `avif` `avifs` `avs` `bgcode` `blend` `blend1` `blend10` `blend11` `blend12` `blend13`
 
-`blend18` `blend19` `blend2` `blend20` `blend21` `blend22` `blend23` `blend24` `blend25` `blend26` `blend27` `blend28` `blend29` `blend3` `blend30` `blend31` `blend32` `blend4` `blend5` `blend6` `blend7` `blend8` `blend9` `bmp` `btf` `bw` `c4d` `cal` `cals` `cdr` `cdt` `cin` `clip` `cmx` `crx` `cur`
+`blend14` `blend15` `blend16` `blend17` `blend18` `blend19` `blend2` `blend20` `blend21` `blend22` `blend23` `blend24` `blend25` `blend26` `blend27` `blend28` `blend29` `blend3` `blend30` `blend31` `blend32` `blend4` `blend5` `blend6` `blend7` `blend8` `blend9` `blp` `bmp` `btf` `bw` `c4d` `cal` `cals` `catpart` `catproduct`
 
-`cut` `cxr` `dcm` `dcx` `dds` `dib` `dicom` `dpx` `drawcraft` `dwg` `dxf` `dxt1` `dxt5` `emf` `emg` `emz` `eps` `epsf` `exr` `f3d` `farbfeld` `fcbak` `fcstd` `fcstd1` `ff` `fits` `fl32` `fli` `fts` `gbr` `gco` `gcode` `ggr` `gif` `gih` `glb` `gltf` `gpl`
+`cdr` `cdt` `cdw` `cin` `clip` `cmx` `crx` `cube` `cur` `cut` `cxr` `dcm` `dcx` `dds` `dgn` `dib` `dicom` `dpx` `drawcraft` `dst` `dwg` `dxf` `dxt1` `dxt5` `emb` `emf` `emg` `emz` `eps` `epsf` `exp` `exr` `f3d` `farbfeld` `fcbak` `fcstd`
 
-`ham` `hdp` `hdr` `hdri` `heic` `heics` `heif` `heifs` `hif` `hrz` `icb` `icns` `ico` `icon` `iff` `ilbm` `im1` `im24` `im32` `im8` `int` `inta` `ipa` `j2c` `j2k` `jfi` `jfif` `jif` `jng` `jnx` `jp2` `jpc` `jpe` `jpeg` `jpf` `jpg`
+`fcstd1` `ff` `fig` `fits` `fl32` `flc` `fli` `frw` `fts` `gbr` `gco` `gcode` `ggr` `gif` `gih` `glb` `gltf` `gpl` `grb` `ham` `hdp` `hdr` `hdri` `heic` `heics` `heif` `heifs` `hif` `hrz` `iam` `icb` `icns` `ico` `icon` `idw` `ies`
 
-`jpm` `jps` `jpx` `jxl` `jxr` `kla` `koa` `kpl` `kra` `ktx` `ktx2` `layout` `lbm` `livp` `mac` `mat` `max` `mcaddon` `mcpack` `mctemplate` `mcworld` `miff` `mng` `mpo` `msix` `msixbundle` `mtv` `neo` `nupkg` `obj` `ora` `otb` `pal` `pam` `pat` `pbm`
+`iff` `ilbm` `im1` `im24` `im32` `im8` `int` `inta` `ipa` `ipt` `j2c` `j2k` `jef` `jfi` `jfif` `jif` `jng` `jnx` `jp2` `jpc` `jpe` `jpeg` `jpf` `jpg` `jpm` `jps` `jpx` `jxl` `jxr` `kla` `koa` `kpl` `kra` `ktx` `ktx2` `layout`
 
-`pc1` `pc2` `pc3` `pcd` `pcraft` `pcx` `pdb` `pdd` `pdn` `pec` `pes` `pfm` `pgm` `pgx` `ph` `phm` `pi1` `pi2` `pi3` `pic` `pix` `pjp` `pjpeg` `ply` `png` `pnm` `ppm` `procreate` `psb` `psd` `psdt` `psp` `pspbrush` `pspframe` `pspimage` `pspmask`
+`lbm` `livp` `m3d` `mac` `mat` `max` `mcaddon` `mcpack` `mctemplate` `mcworld` `mdp` `miff` `mng` `mpo` `msix` `msixbundle` `mtv` `nds` `neo` `nro` `nupkg` `obj` `ora` `otb` `pal` `pam` `pat` `pbm` `pbp` `pc1` `pc2` `pc3` `pcd` `pcraft` `pcx` `pdb`
 
-`pspselection` `pspshape` `psptube` `ptif` `pvr` `pwp` `pxo` `qoi` `ras` `rgb` `rgba` `rgbe` `rla` `rle` `scr` `sct` `sf3` `sfw` `sgi` `sham` `six` `sixel` `skb` `sketch` `sketchpalette` `skm` `skp` `sldasm` `slddrw` `sldprt` `soc` `spla` `stl` `sun`
+`pdd` `pdn` `pec` `pes` `pfm` `pgm` `pgx` `ph` `phm` `pi1` `pi2` `pi3` `pic` `pix` `pjp` `pjpeg` `ply` `pmd` `pmx` `png` `pnm` `ppm` `procreate` `prt` `psb` `psd` `psdt` `psp` `pspbrush` `pspframe` `pspimage` `pspmask` `pspselection` `pspshape` `psptube` `ptif`
 
-`svg` `svgz` `swatches` `swf` `tf8` `tga` `thm` `tif` `tiff` `tiff64` `tim` `tm2` `tn1` `tn2` `tn3` `tny` `tpic` `tub` `vda` `vectorcraft` `vicar` `viff` `vips` `vsix` `vst` `vtf` `wbmp` `wdp` `webp` `wmf` `wmp` `wmz` `wpg` `xapk` `xbm` `xcf`
+`pur` `pvr` `pwp` `pxo` `pyxel` `qoi` `ras` `rfa` `rgb` `rgba` `rgbe` `rla` `rle` `rnp` `rvt` `sai2` `sbsar` `scr` `sct` `sew` `sf3` `sfw` `sgi` `sham` `six` `sixel` `skb` `sketch` `sketchpalette` `skm` `skp` `sldasm` `slddrw` `sldprt` `soc` `spla`
 
-`xd` `xpm` `xv` `xwd` `xyze`
+`spw` `stl` `studio3` `sun` `svg` `svgz` `swatches` `swf` `tf8` `tga` `thm` `tif` `tiff` `tiff64` `tim` `tm2` `tn1` `tn2` `tn3` `tny` `tpic` `tub` `tx` `uasset` `vda` `vectorcraft` `vicar` `viff` `vips` `vox` `vp3` `vrm` `vsix` `vst` `vtf` `wad`
+
+`wbmp` `wdp` `webp` `wmf` `wmp` `wmz` `wpg` `xapk` `xbm` `xcf` `xd` `xpm` `xv` `xwd` `xxx` `xyze`
 
 </details>
 
@@ -221,27 +224,27 @@ December 2026. We counted distinct filename extensions in each product’s own l
 </details>
 
 <details>
-<summary><b>Documents and presentations (73)</b> · PDF, DOCX, XLSX, PPTX, DjVu</summary>
+<summary><b>Documents and presentations (77)</b> · PDF, DOCX, XLSX, PPTX, DjVu</summary>
 
-`css` `csv` `diz` `djv` `djvu` `doc` `docm` `docx` `dot` `dotm` `dotx` `ggb` `htm` `html` `indd` `indt` `ini` `json` `jsonc` `jsonl` `key` `log` `md` `nfo` `numbers` `odf` `odg` `odp` `ods` `odt` `otg` `otp` `ots` `ott` `pages` `pdf`
+`css` `csv` `diz` `djv` `djvu` `doc` `docm` `docx` `dot` `dotm` `dotx` `ggb` `htm` `html` `hwp` `hwpx` `indd` `indt` `ini` `json` `jsonc` `jsonl` `key` `log` `md` `mscz` `nfo` `numbers` `odf` `odg` `odp` `ods` `odt` `otg` `otp` `ots`
 
-`pot` `potm` `potx` `pps` `ppsm` `ppsx` `ppt` `pptm` `pptx` `pub` `reg` `rst` `rtf` `sql` `srt` `thmx` `toml` `tsv` `txt` `vsd` `vsdm` `vsdx` `vssx` `vstx` `vtt` `xhtml` `xls` `xlsb` `xlsm` `xlsx` `xlt` `xltm` `xltx` `xmind` `xml` `yaml`
+`ott` `pages` `pdf` `pot` `potm` `potx` `pps` `ppsm` `ppsx` `ppt` `pptm` `pptx` `pub` `reg` `rst` `rtf` `sql` `srt` `thmx` `toml` `tsv` `txt` `vsd` `vsdm` `vsdx` `vssx` `vstx` `vtt` `xhtml` `xls` `xlsb` `xlsm` `xlsx` `xlt` `xltm` `xltx`
 
-`yml`
-
-</details>
-
-<details>
-<summary><b>Video (30)</b> · MKV, WebM, MP4, MOV</summary>
-
-`3g2` `3gp` `asf` `avi` `divx` `f4v` `flv` `lrv` `m1v` `m2p` `m2t` `m2ts` `m2v` `m4v` `mk3d` `mkv` `mov` `mp2v` `mp4` `mpeg` `mpg` `mpv` `mts` `ogv` `qt` `trp` `ts` `vob` `webm` `wmv`
+`xmind` `xml` `xps` `yaml` `yml`
 
 </details>
 
 <details>
-<summary><b>Audio (19)</b> · MP3, FLAC, M4A, OGG</summary>
+<summary><b>Video (32)</b> · MKV, WebM, MP4, MOV, BIK, SMK</summary>
 
-`aac` `aif` `aifc` `aiff` `ape` `dff` `dsf` `flac` `m4a` `m4b` `mp3` `mpc` `oga` `ogg` `opus` `spx` `wav` `wma` `wv`
+`3g2` `3gp` `asf` `avi` `bik` `divx` `f4v` `flv` `lrv` `m1v` `m2p` `m2t` `m2ts` `m2v` `m4v` `mk3d` `mkv` `mov` `mp2v` `mp4` `mpeg` `mpg` `mpv` `mts` `ogv` `qt` `smk` `trp` `ts` `vob` `webm` `wmv`
+
+</details>
+
+<details>
+<summary><b>Audio (21)</b> · MP3, FLAC, M4A, OGG, MIDI</summary>
+
+`aac` `aif` `aifc` `aiff` `ape` `dff` `dsf` `flac` `m4a` `m4b` `mid` `midi` `mp3` `mpc` `oga` `ogg` `opus` `spx` `wav` `wma` `wv`
 
 </details>
 

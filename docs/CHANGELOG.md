@@ -7,6 +7,43 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 7.0.0
+
+**TL;DR**
+
+**New**
+
+- **Bink 1 (`.bik`) and Smacker (`.smk`) game video thumbnails, duration, contact sheets, and `st2k doctor` support**
+- **22 new creative, game-dev, and homebrew formats (plus Bink 1 & Smacker: 497 to 521 total)**
+- **Tabbed Convert Studio and Resize Studio with presets, custom resize, and keep-aspect toggle**
+- **Quick preview file listings for PE self-extracting (SFX) and large RAR/7z archives**
+- **Software-drop announcements strip in Settings**
+- **Tap-copy, hold-to-draw, and auto-copy-after-strokes screenshot modes**
+
+**Changed**
+
+- **Major thumbnail, decode, and installer performance upgrades**
+
+**Fixed**
+
+- **Render full-resolution Clip Studio (`.clip`) canvases when `CanvasPreview` is downscaled**
+- **Guard ORA, XD, PDN, and preview-only formats against downscaled or misleading previews**
+- **Harden all new parsers against malformed inputs and close archive, Markdown, and metadata read races**
+
+**Everything in 7.0.0**
+
+- **Bink 1 (`.bik`) and Smacker (`.smk`) game video thumbnails, duration, contact sheets, and `st2k doctor` support.** Clean-room pure-Rust decoders running out of process (`st2k bink-frame` and `st2k smk-frame`) with zero new dependencies, covering Bink 1 revisions `b`, `d`, `f`, `g`, `h`, `i`, and `k` (with seek offsets and alpha planes) and Smacker `SMK2`/`SMK4`.
+- **22 new creative, game-dev, and homebrew formats (plus Bink 1 & Smacker: 497 to 521 total).** Added pure-Rust decoders, preview extractors, and renderers with zero new dependencies for Blizzard textures (`.blp`, BLP1/BLP2), Unreal Engine asset thumbnails (`.uasset`), Adobe Substance 3D materials (`.sbsar`), MagicaVoxel 3D models (`.vox`, isometric shaded z-buffer render), PaintTool SAI v2 canvases (`.sai2`), Figma local exports (`.fig`), PureRef 1.x/2.x boards (`.pur`), Pyxel Edit pixel-art projects (`.pyxel`, composited layers), Adobe Photoshop brushes (`.abr`, tip preview grid), Silhouette Studio designs (`.studio3`), OpenImageIO tiled textures (`.tx`), Autodesk Animator FLIC (`.flc`), IESNA LM-63 photometric light profiles (`.ies`, polar candela chart), Adobe/Iridas color LUTs (`.cube`, 1D and 3D swatch preview), MuseScore compressed scores (`.mscz`), Standard MIDI (`.mid`/`.midi`, dark-studio piano roll), Quake/GoldSrc/Doom `.wad` archives (2×2 texture/graphic grid), Nintendo DS/DSi ROM banners (`.nds`, CRC-16 verified), Nintendo Switch homebrew (`.nro`, `ASET` icon), Nintendo 3DS homebrew (`.3dsx`, `SMDH` icon), and Sony PSP EBOOT packages (`.pbp`).
+- **Tabbed Convert Studio and Resize Studio with presets, custom resize, and keep-aspect toggle (#103).** Redesigned the Convert and Resize dialogs with tabbed layouts, a presets dropdown, single-dimension and custom resize support, and a keep-aspect switch.
+- **Quick preview file listings for PE self-extracting (SFX) and large RAR/7z archives.** Inspect contents inside PE SFX archives and multi-hundred-megabyte RAR/7z archives via seekable header reads without buffering whole files into memory.
+- **Software-drop announcements strip in Settings.** Surfaces upcoming software-drop announcements directly inside Settings.
+- **Tap-copy, hold-to-draw, and auto-copy-after-strokes screenshot modes.** Choose whether a quick tap opens the editor or copies the dragged region immediately, hold to open draw mode, toggle the window-under-cursor highlight, and optionally auto-copy and close after 1–3 drawn strokes.
+- **Major thumbnail, decode, and installer performance upgrades.** Added SIMD alpha/compositing/checkerboard routines (AVX2/SSE2/NEON), a multi-threaded COM thumbnail pool, zero-staleness registry watches, ICC scratch-buffer reuse, out-of-lock image/watermark/ICC cache drops, sequential capped reads, and tighter LZX installer compression.
+- **Render full-resolution Clip Studio (`.clip`) canvases when `CanvasPreview` is downscaled (#104).** Composites the full layer tree directly when the embedded `CanvasPreview` is smaller than the canvas dimensions.
+- **Guard ORA, XD, PDN, and preview-only formats against downscaled or misleading previews.** Tightened preview extraction and resize checks so embedded-only formats stay sharp and accurate across thumbnails and Quick preview.
+- **Harden all new parsers against malformed inputs and close archive, Markdown, and metadata read races.** Added bounded allocations, pre-allocation frame and token caps, and fuzz coverage across all 22 new parsers alongside TOCTOU fixes for archive, Markdown, and metadata reads and in-place log truncation.
+- **Update licence files and WinGet licence metadata.** Refreshed repository licence copy and WinGet locale licence fields.
+
 ## 6.1.0
 
 **TL;DR**

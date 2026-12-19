@@ -133,6 +133,9 @@ optional (with it installed, Windows draws those frames a little faster). Two ca
 want it: MPEG-2 video inside a Matroska file, and an interlaced recording that stores each
 frame as two half-pictures, where the frame comes from Windows' own decoder.
 
+Bink 1 (`.bik`) and Smacker (`.smk`) game videos are also decoded natively by SageThumbs 2K in
+pure Rust inside a short-lived child process, with no external codecs required.
+
 </details>
 
 <details>
