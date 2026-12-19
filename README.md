@@ -6,7 +6,7 @@
 
 ### See your files before you open them.
 
-See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Explorer. Right-click a selection to convert, resize or organize the whole batch.
+See photos, Photoshop files, comics, videos and 3D models in Windows 11 and 10 File Explorer with a crash-isolated Rust shell extension covering 521 file types. Right-click a selection to convert, resize or organize the whole batch. Free for personal use.
 
 [![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
