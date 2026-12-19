@@ -538,7 +538,7 @@ is confirmed, so a paid copy that is offline is never offered a trial it does no
 <details>
 <summary><b>Can I use this at work?</b></summary>
 
-The licence is PolyForm Noncommercial 1.0.0. It is free for personal use, and commercial use
+SageThumbs 2K is free for personal and non-commercial use (including charities, schools and non-profit research). Commercial, business and government use
 needs a commercial licence per Windows installation ([Terms of Service](https://go.lunarwerx.com/sagethumbs/terms)). It is a subscription: US$5 a month or US$50 a year, per installation. It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again. To start the free 7-day business trial, choose Business when the installer asks, or, on a copy installed as Personal, press **Start 7-day business trial** under **Settings ▸ Licence** at any time (Windows asks for an administrator to confirm). Going back to Personal needs a reinstall. A business licence includes commercial (work) use, every Supporter feature, priority support, and every paid feature added later. Subscribe monthly at
 <https://go.lunarwerx.com/sagethumbs/buy/monthly> or yearly at
 <https://go.lunarwerx.com/sagethumbs/buy> (card via Stripe); manage or cancel at

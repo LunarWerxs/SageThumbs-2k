@@ -8,7 +8,7 @@ documentation.)
 > **What it is:** a modern, crash-isolated Windows 11 shell extension (Rust) that
 > rebuilds the abandoned SageThumbs (Explorer thumbnails for 497 registered file extensions plus
 > a rich right-click image toolkit) and folds in XnShell/XnView-style conversion.
-> Free for personal use (PolyForm Noncommercial 1.0.0).
+> Free for personal and non-commercial use.
 
 > **Free, Supporter and Business:** thumbnails, Explorer's preview pane and the whole
 > right-click toolkit are free for home use; a Business copy needs a paid subscription after

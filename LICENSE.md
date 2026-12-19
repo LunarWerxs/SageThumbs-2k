@@ -1,22 +1,44 @@
-# License
+# SageThumbs 2K License
 
-SageThumbs 2K is licensed under the **PolyForm Noncommercial License 1.0.0** - the
-full text is reproduced below.
+Copyright © 2026 LunarWerx Studios. All rights reserved.
 
-**In plain terms:** you may use, copy, modify, and share SageThumbs 2K for any
-**noncommercial** purpose, free of charge. **Commercial use requires a separate
-license** under the SageThumbs 2K Terms of Service, which state the price:
-<https://go.lunarwerx.com/sagethumbs/terms>. To arrange one, buy it at <https://go.lunarwerx.com/sagethumbs/buy>
-(a subscription at US$5 a month or US$50 a year per Windows installation; one seat key per installation, redeemed under Settings ▸ Licence; monthly at <https://go.lunarwerx.com/sagethumbs/buy/monthly>). It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use. To start the free 7-day business trial, choose Business when the installer asks: every feature works for 7 days with no key, account or card; after that it asks for a key for 3 more days, then thumbnails, previews, the Details pane and the right-click menu stop on that computer until a key is entered. Security fixes reach every licensed installation. For volume or site terms, open
-an issue on the project's GitHub.
+This software is proprietary and licensed, not sold. By installing or using SageThumbs 2K, you agree to these terms.
 
-Copyright © 2026 Lunarwerx.
+## Plans and Permitted Use
 
-**Contributions:** by opening a pull request you agree to the contribution terms in
-[CONTRIBUTING.md](.github/CONTRIBUTING.md) - you grant the maintainer a perpetual, irrevocable
-right to use and **relicense** your contribution (including assignment of copyright
-where the law allows). This lets the project be relicensed in the future without
-chasing down every contributor.
+- **Personal and non-commercial use (free):** You may use SageThumbs 2K free of charge for personal or home use (private use, hobby projects, personal study) and within qualified non-profit organizations (registered charities, schools and educational institutions, and non-profit public research organizations). This does not cover businesses, freelancers doing paid work, for-profit organizations, or government offices.
+- **Supporter (optional home extras):** Optional personal-use subscription (US$2 a month or US$20 a year) for Quick preview, screenshots, OCR, settings sync and MCP tools, each with a 14-day trial.
+- **Commercial, business and government use (paid):** Requires an active Business subscription under the SageThumbs 2K Terms of Service: <https://go.lunarwerx.com/sagethumbs/terms>. Subscribe at <https://go.lunarwerx.com/sagethumbs/buy> (US$5 a month or US$50 a year per Windows installation; one seat key per installation, redeemed under Settings ▸ Licence; monthly at <https://go.lunarwerx.com/sagethumbs/buy/monthly>). It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use. To start the free 7-day business trial, choose Business when the installer asks: every feature works for 7 days with no key, account or card; after that it asks for a key for 3 more days, then thumbnails, previews, the Details pane and the right-click menu stop on that computer until a key is entered. Security fixes reach every licensed installation. For volume or site terms, open an issue on the project's GitHub.
+
+## Ownership & Grant
+
+LunarWerx Studios retains all right, title, and interest in and to SageThumbs 2K, including all intellectual property rights. Subject to these terms and your applicable plan, LunarWerx Studios grants you a limited, non-exclusive, non-transferable, revocable license to install and run unmodified official binaries of SageThumbs 2K on Windows systems you own or control.
+
+## Restrictions
+
+You may not:
+
+1. Copy, modify, adapt, translate, or create derivative works of the software.
+2. Reverse engineer, decompile, disassemble, or attempt to extract source code, except to the extent mandatory applicable law expressly permits.
+3. Redistribute, sell, rent, lease, lend, sublicense, or host the software for third parties without prior written permission from LunarWerx Studios.
+4. Bypass, disable, or tamper with licence checks, trials, or technical restrictions.
+5. Remove or obscure any copyright, trademark, or proprietary notice.
+
+## Third-Party Components
+
+Third-party open-source libraries, fonts, and runtimes bundled with SageThumbs 2K remain subject to their own respective licenses (see the bundled `LICENSE-*.txt` and notice files).
+
+## Termination
+
+Your license terminates automatically if you breach these terms. Upon termination, you must stop using the software and delete all copies.
+
+## Disclaimer of Warranties & Limitation of Liability
+
+As far as the law allows, SageThumbs 2K is provided "as is", without any warranty or condition of any kind. To the maximum extent permitted by law, LunarWerx Studios is not liable for any damages arising from the use or inability to use the software.
+
+## Contributions
+
+By opening a pull request you agree to the contribution terms in [CONTRIBUTING.md](.github/CONTRIBUTING.md) - you grant the maintainer a perpetual, irrevocable right to use and **relicense** your contribution (including assignment of copyright where the law allows).
 
 ## Origins & credit
 
@@ -27,79 +49,3 @@ SageThumbs 2K is a clean-room rewrite in Rust and contains **none of the origina
 source code** - the decode/thumbnail pipeline, the shell-extension implementation,
 and the tooling are all original work. Our thanks to Raspopov for the project that
 inspired this successor.
-
----
-
-# PolyForm Noncommercial License 1.0.0
-
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
-
-## Acceptance
-
-In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
-
-## Copyright License
-
-The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
-
-## Distribution License
-
-The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
-
-## Notices
-
-You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
-
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
-
-## Changes and New Works License
-
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
-
-## Patent License
-
-The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
-
-## Noncommercial Purposes
-
-Any noncommercial purpose is a permitted purpose.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
-
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
-
-**You** refers to the individual or entity agreeing to these terms.
-
-**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
-
-**Your licenses** are all the licenses granted to you for the software under these terms.
-
-**Use** means anything you do with the software requiring one of your licenses.

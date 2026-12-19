@@ -12,7 +12,7 @@ See photos, Photoshop files, comics, videos and 3D models in Windows 11 File Exp
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
 ![Formats](https://img.shields.io/badge/formats-497-2ea44f)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](#-license)
+[![License](https://img.shields.io/badge/license-Proprietary-blue)](#-license)
 [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://lunarwerx.com/discord)
 
 <a href="https://sourceforge.net/projects/sagethumbs-2k/"><img src="https://a.fsdn.com/con/app/syndication/badge_img_direct/oss-rising-star/oss-rising-star/?variant_id=sf" alt="SourceForge Rising Star award" width="110" /></a>
@@ -328,7 +328,7 @@ Free for noncommercial use. Business use requires a subscription per Windows ins
 <details open>
 <summary><b>Personal, Supporter and Business terms</b></summary>
 
-- **Personal** includes free thumbnails, the Explorer preview pane and right-click tools such as Convert and Resize under the PolyForm Noncommercial License.
+- **Personal** includes free thumbnails, the Explorer preview pane and right-click tools such as Convert and Resize for personal and non-commercial use.
 - **Supporter** costs **US$2 a month or US$20 a year** for home use. Quick preview, screenshots, OCR, settings sync and AI assistant tools each have a 14-day trial.
 - **Business** requires an active subscription for commercial use per Windows installation. It includes all Supporter features and priority support. Subscribe for [US$5 a month](https://go.lunarwerx.com/sagethumbs/buy/monthly) or [US$50 a year](https://go.lunarwerx.com/sagethumbs/buy). Enter your key in **Settings → Licence**.
 
@@ -337,7 +337,7 @@ Free for noncommercial use. Business use requires a subscription per Windows ins
 </details>
 
 <details>
-<summary>PolyForm Noncommercial License 1.0.0</summary>
+<summary>SageThumbs 2K License</summary>
 
 [Full text and required notices](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/.github/LICENSE.md)
 
