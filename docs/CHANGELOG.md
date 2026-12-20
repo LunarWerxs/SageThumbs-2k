@@ -7,6 +7,20 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 7.0.1
+
+**TL;DR**
+
+**Fixed**
+
+- **Settings dropdown flyouts now fit and right-align cleanly inside the Settings dialog** instead of overflowing off the right edge of the card and window.
+- **Win32/COM safety invariants documented and credential-probe shutdown hardened** across the app and shell extension.
+
+**Everything in 7.0.1**
+
+- **Settings dropdown positioning.** Removed fixed dropdown widths that forced Win32 combobox popups past the right edge of right-aligned controls. Dropdown lists now match the combobox width when items fit, expand leftward when an option is wider, and clamp neatly inside the dialog margins.
+- **Win32/COM safety documentation and stability checks.** Documented safety invariants across Win32, COM, and FFI unsafe blocks and refined credential-probe shutdown handling.
+
 ## 7.0.0
 
 **TL;DR**
