@@ -1004,8 +1004,8 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   one month covers one month; it does not buy a permanent licence. When it ends, that
   installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again.
   Cancel at any time at go.lunarwerx.com/sagethumbs/manage. It includes commercial (work) use,
-  every Supporter feature and priority support. Security fixes
-  reach every licensed installation. Home use is free. The binding terms:
+  every Supporter feature and priority support. Home use is free today; plans, prices and what
+  is free can change. The binding terms:
   <https://go.lunarwerx.com/sagethumbs/terms>.
 - **Subscriber Licence page:** a copy with a live key shows the date its subscription is paid
   through ("Paid through \<date\>. Renews automatically.") under the licence status, and a
