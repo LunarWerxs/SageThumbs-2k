@@ -7,6 +7,41 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 7.1.0
+
+**TL;DR**
+
+**New**
+
+- **Screen recording: record an area, a window or the whole screen, with your microphone, the PC's sound, your camera and the mouse pointer**
+- **Pause, mute, start over, and draw on the screen while recording**
+- **Trim a recording and save it as a video or an animated GIF**
+- **A shorter screenshot toolbar that remembers your tools**
+- **Pick your own format mark colours, per file type** (#105)
+- **A button that opens SageThumbs 2K in ChatGPT**, for people signed in with Connections
+
+**Fixed**
+
+- **Settings dropdown lists open at their own box again**, not at the top of the screen
+- **The screenshot toolbar's Crop button shows its icon**, not a crossed box
+- **Copying twice in quick succession keeps the second copy**
+- **Online-only cloud files follow the thumbnail corner chosen for their type**
+- **The Quick preview page's plan line and an Arabic message read correctly**
+
+**Everything in 7.1.0**
+
+- **Screen recording.** Press the capture key, select an area and choose **Record** (or press V), or press V before selecting to record the whole screen. The tray menu has **Record screen**, and a global hotkey can start and stop a recording. A small bar shows the time and the microphone level and has the Stop button; it and the red frame around the area are not in the video. The new **Screen recording** page in Settings chooses the microphone, the PC's own sound, the pointer (normal, a large arrow, or hidden), click highlights, the folder, the frame rate and the countdown. When a recording ends, the MP4 is saved and on the clipboard. Part of the same plan as the screenshot tool.
+- **While you record.** **Start now** on the bar skips the rest of the countdown. The bar can pause, mute the microphone, start over, or discard the recording. Its pen opens a second row with a pen, highlighter, arrow, line, rectangle and ellipse, five colours and three thicknesses, and remembers what you picked. Undo (or Ctrl+Z, or a right-click) takes the last mark back and Clear all removes them all. Marks fade once you put the pen away, or by themselves if you switch that on; right-click that button to pick 3, 5, 7 or 10 seconds. Settings can add your **camera** as a round picture you can drag around, and show the **shortcut keys** you press, such as Ctrl+C or F5; ordinary typing is never shown. Click a window on the capture screen before pressing Record, and the recording follows that window when it moves. If the window is minimised, closed or moved to another screen, the recording pauses and carries on when the window is back; press Resume to go on without it.
+- **Trim and GIF.** A finished recording opens in a small window where you can play it, cut the ends off, and save the rest as a new video or an animated GIF. The full recording is always kept. Tick **Open folder** there to have the folder open each time you save or close; it starts off, and your choice is remembered. The window can be turned off in Settings.
+- **Your own format mark colours (#105).** PNG and AI are both images, so their format marks were the same blue. On the File types page, select one or more types and press **Mark colour…** (or right-click them), then choose a colour, or **Category colour** to go back. Types given the same colour read as a group, and the picker offers the colours you already use. The Corner column shows each type's colour, and the letters turn dark on a pale colour so they stay readable. The format tile for files with no picture uses the colour too.
+- **Online-only cloud files follow each type's own corner.** Their thumbnails used only the corner chosen on the Appearance page, even for a type with a corner of its own.
+- **Settings dropdown lists.** In 7.0.1 a list could open at the top of the screen, away from its box. It now opens right under the box (or over it, near the foot of the screen).
+- **Copies that got lost.** A copy made right after another one could be dropped, or keep only part of what was copied, because a program watching the clipboard (Windows' own clipboard history does) could take it while it was still being written. This covers everything the app copies: screenshots, pictures, recognized text, colours and links.
+- **The screenshot toolbar.** It is shorter, and its buttons have a clearer order. Arrow and line share a button, and so do rectangle and ellipse, and pixelate, blur and invert. Right-click the button, or hold it, to pick another; it stays on the one you picked, in the next screenshot too. The keyboard letters work as before. A new button beside the colour sets the line thickness, from 1 to 20 pixels, and is remembered too; `[` and `]` still make lines thinner or thicker. The screen colour picker is now in the colour menu. Pixelate has a new icon, Record is red and Upload is blue.
+- **Use in ChatGPT.** If you sign in with Connections, the Data & Backup page has a button that opens SageThumbs 2K in ChatGPT.
+- **The Crop button's icon.** The screenshot toolbar showed a crossed box where it belongs.
+- **Two lines of text.** The Quick preview page ran the plan and the price together ("Free Supporter is US$2 a month"). In Arabic, the message that a free trial has ended had a piece of English in it.
+
 ## 7.0.1
 
 **TL;DR**

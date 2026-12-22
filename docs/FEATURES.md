@@ -156,7 +156,7 @@ its stock icon.
 any on/off (multi-select with Shift/Ctrl, then Space or right-click → Check/
 Uncheck/Toggle selected). Right-clicking a row also offers a **category** submenu,
 Check all / Uncheck all / Toggle all, which sets every format in that row's category
-at once (every video format, say), and a **Thumbnail corner** submenu for the selected types.
+at once (every video format, say), and **Thumbnail corner** and **Mark colour** submenus for the selected types.
 
 **Details for the formats Windows can't read:** a companion **property handler**
 (`IPropertyStore`) surfaces each file's facts in Explorer the same way the built-in
@@ -312,6 +312,7 @@ output claims its own name before it is written, so two jobs never land on one f
     the dialog stays responsive while it works.
 - **Copy text (OCR)**: extract text from the image to the clipboard.
 - **Stay on top (pin)**: the screenshot toolbar's pin button leaves the capture on screen as a borderless always-on-top window at its captured size, without saving it first. Drag, wheel-zoom, Ctrl+C, Ctrl+S, Esc or double-click to close.
+- **Record the screen**: the screenshot toolbar's **Record** button (or V) records the selected area (or the window you clicked, following it as it moves); V with nothing selected records the whole screen. **Start now** skips the rest of the countdown. Pause, mute, start over or discard from the bar. **Draw** opens a second row on it: pen, highlighter, arrow, line, rectangle, ellipse, five colours, three thicknesses, undo (Ctrl+Z or a right-click), clear all, and a switch that lets marks fade by themselves (right-click it to pick 3, 5, 7 or 10 seconds); Shift keeps a line straight or a shape even. When it ends, trim it or save a GIF. See **Screen recording** under Settings.
 - **Image info**: a verbose, **copyable** metadata window: file size & type, image
   format, colour depth/channels, dimensions, and **every EXIF tag** the file carries
   (camera, lens, exposure, software, date, GPS with a map link, …), scrollable, far
@@ -328,7 +329,8 @@ output claims its own name before it is written, so two jobs never land on one f
   is sampled from the tone-mapped SDR picture, since a true HDR value can't be read
   this way.
   The **screenshot region editor** carries the same eyedropper as a tool (the
-  **pipette button** on the toolbar, or the **`E`** key): the magnifier loupe lets
+  **pipette** under the swatches of the toolbar's colour palette, or the **`E`** key):
+  the magnifier loupe lets
   you sample any pixel of the frozen capture; a click copies its `#RRGGBB`, flashes
   "Copied ✓", and sets it as the annotation colour, so you can grab a colour and Esc
   out, or keep drawing in it.
@@ -735,8 +737,7 @@ a limit on line length so labels stay close to their values. Window size is loca
 each PC. **Save** applies edits without closing the window.
 
 **Advanced** appears in the heading on every page. Off, the window shows a
-**Basic** view of the common options on nine pages (Ebook/comic, Screenshot files and Quick action
-are Advanced only) with a line at the foot saying so; on, every option. It applies at once and is
+**Basic** view of the common options on eleven pages (Ebook/comic and Quick action are Advanced only) with a line at the foot saying so; on, every option. It applies at once and is
 remembered. A fresh install starts on Basic, a copy that already existed keeps the full view.
 Opening a hidden page or picking a search result Basic hides turns it on; options Basic hides keep
 their values, and Save and Reset Settings treat them as before.
@@ -769,7 +770,11 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   corner** → Same as Appearance, Windows icon, Format mark, or Nothing (so PSD and AI can keep
   Photoshop's and Illustrator's icons while everything else shows the mark). The Corner column shows each type
   that has its own choice, and every extension of one format (`.jpg` and `.jpeg`, `.tif` and
-  `.tiff`) changes together. When the corner
+  `.tiff`) changes together. **A type's mark can have its own colour**: select one or more types
+  there and press **Mark colour…** (or right-click them, **Mark colour**), then choose a colour, or
+  Category colour to go back to the one its kind of file has. Types given the same colour read as a
+  group, and the picker offers the colours already in use. The Corner column shows each type's
+  colour while its thumbnails carry the coloured mark. When the corner
   holds a SageThumbs format mark, **Format mark size** picks how big it is drawn (Small, the
   original, or Medium or Large for reading the format at a glance); it is a bigger share of a
   small icon, so it stays readable there, and the same share of every thumbnail from 256 px up. A
@@ -861,8 +866,18 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   hold **Shift** while drawing a line or arrow to snap it to the nearest **45° angle**;
   Esc first cancels the active editor action before closing the capture, and
   **Ctrl+C copies to the clipboard, Ctrl+S saves, and Ctrl+U uploads it and copies the
-  link** (Enter copies too). Next to **Pixelate** (`B`, the safe way to hide text) sits
-  **Blur** (`G`), a soft Gaussian blur whose strength is a setting (**Blur strength**,
+  link** (Enter copies too). Tools that do nearly the same thing share a toolbar button with a
+  small corner mark: **Arrow** and **Line**, **Rectangle** and **Ellipse**, and **Pixelate**,
+  **Blur** and **Invert**. A click uses the tool the button shows; a right-click, a click on the
+  corner mark or holding the button down opens a menu with the others. The button keeps showing
+  the tool you picked last, in later captures too, and every tool keeps its own letter key. From
+  the keyboard, **Tab** reaches the button and **Down**, **Shift+F10** or the menu key opens it.
+  A right-click on **Text** opens its settings, and on **Colour** the palette. The **Line thickness** button beside
+  the colour offers 1, 3, 5, 8, 12 and 20 pixels (`[` and `]` go one pixel at a time, up to 40) for
+  the pen, lines, arrows, rectangles and ellipses, and later captures keep it. When the starting tool chosen in
+  Settings shares a button, a capture starts with the tool you picked last on that button.
+  **Blur** (`G`), in the menu with **Pixelate** (`B`, the safe way to hide text), is
+  a soft Gaussian blur whose strength is a setting (**Blur strength**,
   2 to 40 px, 12 by default); its tooltip says Pixelate is safer for text, since a light blur
   can leave words readable. **Crop** (`X`) keeps the part you drag: the rest is shaded until
   Enter crops (the editor stays open) or Esc cancels, and Ctrl+Z / Ctrl+Y undo and redo a crop
@@ -878,6 +893,33 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   opening; it adds a sign-in task pointing at the portable folder, and unticking it deletes that
   task again (never one that starts an installed copy). An installed copy's helper already starts
   at sign-in whenever something uses it.
+- **Screen recording** (its own page, after Screenshot files): what a recording hears and shows.
+  **Microphone** is the Windows default, any connected microphone, or none; if a chosen one is not
+  connected the default is used, and if Windows blocks the microphone the recorder asks before
+  recording without it. **Record the sound the PC plays** adds it to the same track, as loud as the
+  programs play it whatever the speaker volume (before Windows 10 2004, as loud as the speakers
+  are set). **Pointer** is
+  the normal pointer, a **large arrow**, or hidden, and **Highlight clicks** draws a ring at each
+  press. Videos go to a set folder (your Videos folder by default). In Advanced: 15, 30 or 60
+  frames per second, a countdown (off, 3 or 5 seconds), and whether the finished file is copied
+  to the clipboard (on) and shown in its folder (off; the trim window has it as **Open
+  folder**). **Camera** shows you in a round picture inside the
+  recorded area (drag it, turn the mouse wheel over it to resize it); if the chosen camera is not
+  connected, the recorder asks before recording without it and never uses another one. **Show
+  shortcut keys** shows combinations such as Ctrl+C, and the function, arrow and editing keys and
+  Esc on their own, never ordinary typing. **Follow the window you pick** keeps the recording on a
+  window clicked on the capture screen as it moves on that screen, at the size it was picked. While
+  the window is minimised, hidden, closed or on another screen the recording is held, and it
+  carries on when the window is back; **Resume** goes on without the window, recording the area
+  where it is. A recording ends and is saved by itself when the disk is almost full. The control bar has the
+  microphone (with its level), **Pause**, a pen for drawing on the screen, start over, discard and
+  **Stop**. **Open the trim window when done** shows the finished video, where the ends can be cut
+  off and the rest saved as a new MP4 or an animated GIF (at most 15 frames a second and 960
+  pixels wide); the full recording is never changed. Start from the capture screen, the tray's **Record
+  screen**, a custom action hotkey, or `SageThumbs2K.exe --record [x,y,w,h]`; the same again stops
+  it. The file is H.264 video with AAC sound, made with Windows' own encoder. The control bar and
+  the red frame are left out of the video on Windows 10 2004 and later. Needs the plan that
+  includes the screenshot tool.
 - **Screenshot files** (its own page, next to Screenshots): what a saved capture looks like.
   **Save screenshots as** PNG (the default), JPEG (with its own **quality** setting; a
   transparent capture is laid on white), WebP (lossless), or one of two **HDR formats** that
