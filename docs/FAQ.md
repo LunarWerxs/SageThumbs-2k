@@ -524,7 +524,7 @@ of decoders out of the box.
 <summary><b>Does anything become paid after 14 days?</b></summary>
 
 Thumbnails, Explorer's preview pane, the right-click menu and the `st2k` command line are free
-for home use and stay free. **Supporter** (US$2 a month or US$20 a year) adds Quick preview,
+for home use. **Supporter** (US$2 a month or US$20 a year) adds Quick preview,
 the screenshot tool, OCR, settings sync and the tools for AI assistants. Each of those has its
 own free 14-day trial, and a trial starts only when you choose **Start free trial**: the first
 time you reach for one, SageThumbs 2K asks. **No thanks** starts nothing; for Quick preview
@@ -542,7 +542,7 @@ is confirmed, so a paid copy that is offline is never offered a trial it does no
 <summary><b>Can I use this at work?</b></summary>
 
 SageThumbs 2K is free for personal and non-commercial use (including charities, schools and non-profit research). Commercial, business and government use
-needs a commercial licence per Windows installation ([Terms of Service](https://go.lunarwerx.com/sagethumbs/terms)). It is a subscription: US$5 a month or US$50 a year, per installation. It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again. To start the free 7-day business trial, choose Business when the installer asks, or, on a copy installed as Personal, press **Start 7-day business trial** under **Settings ▸ Licence** at any time (Windows asks for an administrator to confirm). Going back to Personal needs a reinstall. A business licence includes commercial (work) use, every Supporter feature, priority support, and every paid feature added later. Subscribe monthly at
+needs a commercial licence per Windows installation ([Terms of Service](https://go.lunarwerx.com/sagethumbs/terms)). It is a subscription: US$5 a month or US$50 a year, per installation. It covers that installation for as long as the subscription is paid. Paying for one month covers one month; it does not buy a permanent licence. When it ends, that installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again. To start the free 7-day business trial, choose Business when the installer asks, or, on a copy installed as Personal, press **Start 7-day business trial** under **Settings ▸ Licence** at any time (Windows asks for an administrator to confirm). Going back to Personal needs a reinstall. A business licence includes commercial (work) use, every Supporter feature and priority support. Subscribe monthly at
 <https://go.lunarwerx.com/sagethumbs/buy/monthly> or yearly at
 <https://go.lunarwerx.com/sagethumbs/buy> (card via Stripe); manage or cancel at
 <https://go.lunarwerx.com/sagethumbs/manage>, signing in with the email you paid with. One seat key per

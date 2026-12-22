@@ -16,9 +16,9 @@ documentation.)
 > year), adds the tools the original never had: Quick preview (the Space-bar viewer, every
 > kind of file in it), the screenshot tool (overlay, instant capture, hotkeys), OCR (the
 > right-click text verbs, searchable PDFs, the preview and capture buttons, `st2k ocr`),
-> settings sync across PCs (signing in and out stay free: the sign-in also carries a licence)
+> settings sync across PCs (signing in and out are free: the sign-in also carries a licence)
 > and the MCP server's tools for AI assistants (`st2k --mcp`; the plain `st2k` command line
-> stays free). Each
+> is free). Each
 > has its own 14-day trial (no card, no sign-up, nothing to cancel), so a trial used up on one
 > never costs another, and a trial starts only when the user says yes: the first use asks
 > "Try it free for 14 days?" with **Start free trial** and **No thanks**. No thanks starts no
@@ -1004,8 +1004,8 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   one month covers one month; it does not buy a permanent licence. When it ends, that
   installation is no longer licensed for commercial use, and SageThumbs 2K asks for a key again.
   Cancel at any time at go.lunarwerx.com/sagethumbs/manage. It includes commercial (work) use,
-  every Supporter feature, priority support, and every paid feature added later. Security fixes
-  reach every licensed installation. Home use stays free and keeps updating. The binding terms:
+  every Supporter feature and priority support. Security fixes
+  reach every licensed installation. Home use is free. The binding terms:
   <https://go.lunarwerx.com/sagethumbs/terms>.
 - **Subscriber Licence page:** a copy with a live key shows the date its subscription is paid
   through ("Paid through \<date\>. Renews automatically.") under the licence status, and a
@@ -1016,7 +1016,7 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   used ones and their count, with **See Business** (opens the business shop) and **Not now**.
   It shows only when the copy has been installed at least 7 days, the count reaches 25 since the
   last time it was shown, the copy is not on a Business plan, and at least 30 days have passed
-  since the last showing. Thumbnails stay free; the banner never blocks anything.
+  since the last showing. Thumbnails are free; the banner never blocks anything.
   `st2k usage` prints the per-format counts behind it.
 
 ---

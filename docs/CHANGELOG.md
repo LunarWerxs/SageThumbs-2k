@@ -336,7 +336,7 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
   was used, and Quick preview is on from the start, so the first press of Space in Explorer started a clock nobody had
   chosen. Now the first use asks: *Start free trial* starts the 14 days and opens the feature; *No thanks* starts
   nothing, and for Quick preview or the screenshot tool gives Space or the capture key back to Windows (switch it back
-  on in Settings to be asked again). Thumbnails and the right-click menu stay free, as always. Neither Space nor Enter
+  on in Settings to be asked again). Thumbnails and the right-click menu are free. Neither Space nor Enter
   answers the question by accident: pick a button with the mouse or Tab. A trial already running keeps its days.
 - **A notice three days before a trial ends.** Once per feature, with three days or fewer left, a notification says
   so and what happens after. Clicking it opens Settings ▸ Licence.
@@ -1035,7 +1035,7 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
   example, said both "Screenshot-Werkzeug" and "Screenshot-Tool"). Each of the six now uses the
   name its feature list shows.
 
-- **Licence:** a subscription's Licence page shows its paid-through date and a Manage billing button, and every licensed copy is offered every update. A copy installed for home use can start the 7-day business trial there, with no reinstall.
+- **Licence:** a subscription's Licence page shows its paid-through date and a Manage billing button, and a licensed copy is offered updates. A copy installed for home use can start the 7-day business trial there, with no reinstall.
 
 ## 4.1.0
 
@@ -1227,7 +1227,7 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 - **Old Excel and Publisher files keep their thumbnail's shape.** A legacy `.xls` or `.pub` whose thumbnail is a drawing came out stretched to your screen's shape (16:9 on a wide display, 4:3 on an older one); it now keeps the shape the file records.
 - **The About window's text and logo fit at every scaling.** Its licence line sat in a one-line box, so "No licence key on this computer." lost its end in 14 languages, and a longer state (the business evaluation's days left, a Supporter key's thank-you) lost it in English too. It now runs the card's full width, and the card grows to fit it. The logo and the LunarWerx wordmark are drawn at your display's scaling too: at 150% and 200% they sat small in a corner of their space.
 - **A Settings line fits in Greek at 150% and 200%.** The Licence page's "using it at work?" line was cut off at those scalings.
-- The home licence, Supporter (US$2 a month or US$20 a year), now covers Quick preview, the screenshot tool, OCR (the right-click OCR items and Combine into searchable PDF included), settings sync across PCs and the MCP server's tools for AI assistants, each free for 14 days from the first time you use it; thumbnails, Explorer's preview pane and the rest of the right-click menu stay free. The business licence is now US$5 a month or US$50 a year per computer, and Settings mentions it on a PC that keeps thumbnailing business formats such as Visio, InDesign and SolidWorks files.
+- The home licence, Supporter (US$2 a month or US$20 a year), now covers Quick preview, the screenshot tool, OCR (the right-click OCR items and Combine into searchable PDF included), settings sync across PCs and the MCP server's tools for AI assistants, each free for 14 days from the first time you use it; thumbnails, Explorer's preview pane and the rest of the right-click menu are free. The business licence is now US$5 a month or US$50 a year per computer, and Settings mentions it on a PC that keeps thumbnailing business formats such as Visio, InDesign and SolidWorks files.
 
 ## 3.10.0
 
@@ -1495,7 +1495,7 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
   online-only file.
 
 - **Licence page in the installer.** It now says who needs a work licence (charities, schools and
-  government offices stay free) and names one buy link. The app's Buy, Renew and
+  government offices are free) and names one buy link. The app's Buy, Renew and
   move-licence links open the same public go.lunarwerx.com address the site uses.
 
 ## 3.7.3
@@ -2315,7 +2315,7 @@ formats that were listed but never worked on a real file now do.
   them. The claim is gone; nothing that used to draw stopped drawing.
 - For the few installations that need a business licence: the Licence page has been tidied
   up, and there is now a monthly plan, US$2.99 per computer, alongside the one-time US$49.
-  Personal use is unaffected and stays free.
+  Personal use is unaffected and is free.
 
 ## 3.0.5
 
@@ -2760,7 +2760,7 @@ For anyone updating from 2.x, the headlines of 3.0.0 (the full list is in that s
   a click on the notification now refreshes them immediately.
 
 - **The installer now asks how you will use SageThumbs 2K: personal (free) or business.**
-  Personal, non-commercial use stays free with every feature, exactly as before. Business and
+  Personal, non-commercial use is free with every feature in this release, as before. Business and
   other commercial use requires a commercial licence under the PolyForm Noncommercial license
   the app has always shipped with; the installer now says so plainly instead of leaving it in
   the licence text nobody reads. Your answer is remembered across updates, and changing it
