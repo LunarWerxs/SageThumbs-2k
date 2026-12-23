@@ -1,54 +1,22 @@
-<div align="center">
-
-<img src="assets/logo.png" alt="SageThumbs 2K" width="112" />
+<a href="https://sagethumbs.lunarwerx.com/"><img src="assets/readme.webp" alt="SageThumbs 2K: no more blank icons. File Explorer showing thumbnails" width="100%"></a>
 
 # SageThumbs 2K
 
-### See your files before you open them.
+A Windows 11 and 10 shell extension that shows thumbnails for photos, camera RAW, Photoshop files, comics, ebooks, videos and 3D models in File Explorer. It covers 521 file types.
 
-See photos, Photoshop files, comics, videos and 3D models in Windows 11 and 10 File Explorer with a crash-isolated Rust shell extension covering 521 file types. Right-click a selection to convert, resize or organize the whole batch. Free for personal use.
+**[Download](https://github.com/LunarWerxs/SageThumbs-2k/releases/latest)** · [Website](https://sagethumbs.lunarwerx.com/) · [All formats](https://sagethumbs.lunarwerx.com/#formats) · [FAQ](#faq) · [Changelog](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md)
 
-[![Windows 11](https://img.shields.io/badge/Windows%2011-0078D6?logo=windows11&logoColor=white)](#-install)
-[![Built with Rust](https://img.shields.io/badge/Rust-DEA584?logo=rust&logoColor=222)](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/ABOUT.md)
-![Formats](https://img.shields.io/badge/formats-521-2ea44f)
-[![Latest release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver)](https://github.com/LunarWerxs/SageThumbs-2k/releases)
-[![License](https://img.shields.io/badge/license-Proprietary-blue)](#-license)
-[![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://lunarwerx.com/discord)
+[![Release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver&color=2e7df6)](https://github.com/LunarWerxs/SageThumbs-2k/releases) [![Formats](https://img.shields.io/badge/formats-521-2e7df6)](https://sagethumbs.lunarwerx.com/#formats) [![Stars](https://img.shields.io/github/stars/LunarWerxs/SageThumbs-2k?color=f6b02e)](https://github.com/LunarWerxs/SageThumbs-2k/stargazers) [![SourceForge Rising Star](https://img.shields.io/badge/SourceForge-Rising_Star-ff6600)](https://sourceforge.net/projects/sagethumbs-2k/) [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
 
-<a href="https://sourceforge.net/projects/sagethumbs-2k/"><img src="https://a.fsdn.com/con/app/syndication/badge_img_direct/oss-rising-star/oss-rising-star/?variant_id=sf" alt="SourceForge Rising Star award" width="110" /></a>
+## TL;DR
 
-[**⬇ Download**](https://github.com/LunarWerxs/SageThumbs-2k/releases/latest) · [Install](#-install) · [Compare](#compare-windows-tools) · [Website](https://sagethumbs.lunarwerx.com/) · [Features](#-features) · [Formats](https://sagethumbs.lunarwerx.com/#formats) · [FAQ](#faq) · [Changelog](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md)
-
-**Free for personal use** · [Plans and licensing](#-license)
-
-<img src="assets/screenshots/preview1.png" alt="File Explorer showing 28 photo, design, document and media thumbnails" width="840" />
-
-</div>
-
-## What's new in 7.0
-
-- **521 supported extensions — zero new dependencies.** Added pure-Rust decoders and previewers for **Bink 1 (`.bik`)** and **Smacker (`.smk`)** game video plus 22 creative, game-dev, and homebrew formats: Blizzard `.blp`, Unreal Engine `.uasset`, Adobe Substance 3D `.sbsar`, MagicaVoxel `.vox`, PaintTool SAI v2 `.sai2`, Figma `.fig`, PureRef `.pur`, Pyxel Edit `.pyxel`, Photoshop brushes `.abr`, Silhouette Studio `.studio3`, OpenImageIO `.tx`, Autodesk FLIC `.flc`, IES light profiles `.ies`, `.cube` LUTs, MuseScore `.mscz`, Standard MIDI `.mid`/`.midi`, Quake/GoldSrc/Doom `.wad`, Nintendo DS `.nds`, Switch `.nro`, 3DS `.3dsx`, and Sony PSP `.pbp`.
-- **Tabbed Convert Studio and Resize Studio.** Redesigned dialogs with presets, single-dimension and custom resize, and a keep-aspect toggle.
-- **SFX & large-archive Quick preview.** Browse file listings inside PE self-extracting archives and multi-hundred-megabyte RAR/7z archives using seekable header reads.
-- **Sharper Clip Studio (`.clip`) previews.** Renders the full-resolution canvas when a file’s embedded `CanvasPreview` is downscaled, with stronger guards across ORA, XD, PDN, and preview-only formats.
-- **Faster screenshot capture.** New tap-copy mode, hold-to-draw shortcut, optional window-under-cursor highlight, and auto-copy after 1–3 strokes.
-- **Faster end to end.** SIMD alpha/compositing/checkerboard routines, multi-threaded COM thumbnail pool, zero-staleness registry caches, sequential capped reads, and tighter LZX installer compression.
-
-[All changes in 7.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
-
-## Notes from the Developer
-
-> I'm a huge fan of SageThumbs. There are 4 things I always install on a new build, Chrome, XnShell, Everything and SageThumbs. Having noticed multiple system crashes from SageThumbs recently and no update in almost a decade, I decided it was time to right this injustice...
->
-> After an embarrassing amount of tokens and a lot of ongoing work, we now have a ground-up, Rust-native alternative that supports hundreds of formats, extensive red teaming, obsessively optimized for speed with carefully audited packaging, dozens of iterations through UI/UX for simplicity, menu editors, a color picker, screenshot tool, etc.
->
-> Please tell your friends, star the repo and if you find anything broken, please let me know.
-
-<blockquote>
-  <p>
-    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license, apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
-  </p>
-</blockquote>
+- **Thumbnails for 521 file types**, right in File Explorer.
+- **Convert, resize and organize** a whole selection from the right-click menu.
+- **Press Space** to look inside a photo, a PDF, an email, a video or source code without opening an app.
+- **Take screenshots, copy text out of pictures and pick a color** anywhere on the screen.
+- **Your menu, your order.** Drag the commands around and hide the ones you never use.
+- **Written in Rust** and kept apart from Explorer, so a broken file does not take Explorer down with it.
+- **Free for personal use.** Quick preview, screenshots and OCR each have a 14-day trial. [Plans](#plans-and-free-trials)
 
 ## 📦 Install
 
@@ -140,7 +108,40 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 
 [All features and shortcuts](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FEATURES.md) · [Report a bug or request a format](https://github.com/LunarWerxs/SageThumbs-2k/issues)
 
+## Notes from the Developer
+
+> I'm a huge fan of SageThumbs. There are 4 things I always install on a new build, Chrome, XnShell, Everything and SageThumbs. Having noticed multiple system crashes from SageThumbs recently and no update in almost a decade, I decided it was time to right this injustice...
+>
+> After an embarrassing amount of tokens and a lot of ongoing work, we now have a ground-up, Rust-native alternative that supports hundreds of formats, extensive red teaming, obsessively optimized for speed with carefully audited packaging, dozens of iterations through UI/UX for simplicity, menu editors, a color picker, screenshot tool, etc.
+>
+> Please tell your friends, star the repo and if you find anything broken, please let me know.
+
+<blockquote>
+  <p>
+    <strong>Edit:</strong> Due to unexpectedly high time/tokens to keep pushing updates, we added an honor system requiring corporate users to obtain a license, apparently zero of you use this for business... <strong>Jennifer lawrence "oh, ok, sure" meme</strong>. Fine, "keep your secrets", as a compromise, a few of the off-topic features now exist behind a paywall to fund development. Show your support, it's what keeps the base free.
+  </p>
+</blockquote>
+
+## What's new in 7.0
+
+<details>
+<summary>What changed in 7.0</summary>
+
+- **521 supported extensions — zero new dependencies.** Added pure-Rust decoders and previewers for **Bink 1 (`.bik`)** and **Smacker (`.smk`)** game video plus 22 creative, game-dev, and homebrew formats: Blizzard `.blp`, Unreal Engine `.uasset`, Adobe Substance 3D `.sbsar`, MagicaVoxel `.vox`, PaintTool SAI v2 `.sai2`, Figma `.fig`, PureRef `.pur`, Pyxel Edit `.pyxel`, Photoshop brushes `.abr`, Silhouette Studio `.studio3`, OpenImageIO `.tx`, Autodesk FLIC `.flc`, IES light profiles `.ies`, `.cube` LUTs, MuseScore `.mscz`, Standard MIDI `.mid`/`.midi`, Quake/GoldSrc/Doom `.wad`, Nintendo DS `.nds`, Switch `.nro`, 3DS `.3dsx`, and Sony PSP `.pbp`.
+- **Tabbed Convert Studio and Resize Studio.** Redesigned dialogs with presets, single-dimension and custom resize, and a keep-aspect toggle.
+- **SFX & large-archive Quick preview.** Browse file listings inside PE self-extracting archives and multi-hundred-megabyte RAR/7z archives using seekable header reads.
+- **Sharper Clip Studio (`.clip`) previews.** Renders the full-resolution canvas when a file’s embedded `CanvasPreview` is downscaled, with stronger guards across ORA, XD, PDN, and preview-only formats.
+- **Faster screenshot capture.** New tap-copy mode, hold-to-draw shortcut, optional window-under-cursor highlight, and auto-copy after 1–3 strokes.
+- **Faster end to end.** SIMD alpha/compositing/checkerboard routines, multi-threaded COM thumbnail pool, zero-staleness registry caches, sequential capped reads, and tighter LZX installer compression.
+
+[All changes in 7.0](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md) · [Plans and free trials](#plans-and-free-trials)
+
+</details>
+
 ## Compare Windows tools
+
+<details>
+<summary>SageThumbs 2K beside the other Windows tools</summary>
 
 ✅ Listed · ❌ Not listed · ⭐ Highest count
 
@@ -187,7 +188,12 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 </details>
 
+</details>
+
 ## 🗂 Supported formats
+
+<details>
+<summary>Every file type, by kind</summary>
 
 [Search all 521 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
@@ -262,7 +268,12 @@ December 2026. We counted distinct filename extensions in each product’s own l
 
 </details>
 
+</details>
+
 ## 🦀 How it works
+
+<details>
+<summary>The parts, and what happens when a file is broken</summary>
 
 SageThumbs 2K is a clean-room Rust successor to the original SageThumbs. It registers with Windows so thumbnails appear in the folders and file dialogs you already use. Explorer asks for a picture at the size it needs.
 
@@ -287,7 +298,12 @@ Settings has **36 languages**, keyboard navigation, controls labeled for screen 
 
 </details>
 
+</details>
+
 ## FAQ
+
+<details>
+<summary>Questions and answers</summary>
 
 **Missing thumbnails?** Open **SageThumbs 2K → Repair & updates → Run Doctor**. For one missing thumbnail, choose **Check a file…**. Read the **Verdict** before changing anything. [Check a single file or run Doctor from PowerShell](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#how-to-run-doctor).
 
@@ -323,6 +339,8 @@ Open **Settings → Licence** and choose **Start 7-day business trial** or enter
 
 [Full FAQ](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md) · [Installer warnings](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#antivirus-and-smartscreen) · [Updates and uninstalling](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/FAQ.md#settings-updates-uninstalling)
 
+</details>
+
 ## 📜 License
 
 Free for noncommercial use. Business use requires a subscription per Windows installation.
@@ -354,6 +372,9 @@ Found a file that won’t preview? [Open an issue](https://github.com/LunarWerxs
 
 ## 🙏 Credits
 
+<details>
+<summary>Who and what it builds on</summary>
+
 Thanks to Nikolay Raspopov for the original [SageThumbs](https://github.com/raspopov/SageThumbs). The new implementation builds on [image-rs](https://github.com/image-rs/image), [resvg](https://github.com/linebender/resvg), [windows-rs](https://github.com/microsoft/windows-rs), [djvu-rs](https://crates.io/crates/djvu-rs) and [ImageMagick](https://imagemagick.org/).
 
 [DarkThumbs](https://github.com/fire-eggs/DarkThumbs) and [Calibre](https://calibre-ebook.com/) inspired the ebook and comic covers, [Flameshot](https://flameshot.org/) inspired the capture editor and [XnShell](https://www.xnview.com/) inspired the right-click tools.
@@ -365,6 +386,17 @@ Made by [LunarWerx Studios](https://lunarwerx.com) · [RepoYeti](https://repoyet
 <sub>Made with 🦀 for people who have too many weird files.</sub>
 
 </div>
+
+</details>
+
+## What SageThumbs 2K is
+
+<details>
+<summary>The longer description</summary>
+
+SageThumbs 2K is a thumbnail handler and preview tool for Windows File Explorer, written in Rust as a new version of the idea behind the original SageThumbs. It adds Explorer thumbnails for formats Windows does not show, such as PSD, HEIC, AVIF, camera RAW, CBZ and CBR comics, EPUB, CAD and 3D files, and it has a command line and an MCP server. It runs on 64-bit Intel, AMD and Arm PCs. It is made by [LunarWerx Studios](https://lunarwerx.com), an independent software studio.
+
+</details>
 
 ## ⭐ Star history
 
