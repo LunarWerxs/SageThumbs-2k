@@ -397,7 +397,3 @@ Made by [LunarWerx Studios](https://lunarwerx.com) · [RepoYeti](https://repoyet
 SageThumbs 2K is a thumbnail handler and preview tool for Windows File Explorer, written in Rust as a new version of the idea behind the original SageThumbs. It adds Explorer thumbnails for formats Windows does not show, such as PSD, HEIC, AVIF, camera RAW, CBZ and CBR comics, EPUB, CAD and 3D files, and it has a command line and an MCP server. It runs on 64-bit Intel, AMD and Arm PCs. It is made by [LunarWerx Studios](https://lunarwerx.com), an independent software studio.
 
 </details>
-
-## ⭐ Star history
-
-<a href="https://www.star-history.com/?repos=lunarwerxs%2Fsagethumbs-2k&type=date&legend=bottom-right"><img src="https://api.star-history.com/svg?repos=lunarwerxs%2Fsagethumbs-2k&type=Date&theme=dark&legend=bottom-right" width="100%" alt="SageThumbs 2K GitHub stars over time"></a>
