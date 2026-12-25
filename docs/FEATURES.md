@@ -513,28 +513,49 @@ plus these viewer-only extras:
   load remote trackers. A separate opt-in can live-load a `.url` or `.webloc` shortcut's real page
   in a throwaway session; left off, either one shows its target address as text. Adds next to nothing to the app size
   and never touches the shell-extension DLL (the browser engine ships with Windows 11).
-- **Rendered Markdown**, GitHub-style: headings, lists, block quotes, fenced code, and inline
-  **bold**/*italic*/`code`/~~strike~~ plus **clickable links** (http/https/mailto only), including
-  **bare URLs** typed straight into the text (`https://…` / `www.…`), GitHub-style, without needing
-  `[text](url)`. URLs inside code stay literal. README
-  "hero" sections written in raw HTML (centered banner + title + tagline + badges) render properly,
-  **images stored alongside the file display inline** (GitHub-style sizing, clickable when linked),
-  and **tables draw the full grid with shaded alternating rows and auto-fitted columns**. The text
-  column is capped and centered like a GitHub page. Web-hosted images (status badges and the like)
-  show as labeled chips by default; a **"Load web images"** button appears on the title bar
-  whenever the open document actually references any, and fetches and displays them (HTTPS only,
-  size-capped, in the background). Off by default, and your choice is remembered; the button stays lit
-  while web images are shown. SVG pictures draw their text (badge labels, diagram captions) with the
-  Windows fonts. HTML `<video>` and `<audio>` tags show as **media cards** with the file name; a click
-  opens the clip in your browser or player.
-  Markdown with headings also gets a **collapsible outline sidebar** (a "Contents" panel): a
-  clickable, indented list of the headings that jumps to a section on click (and selects it even
-  when the page is already at the bottom) and highlights the one you are reading as you scroll.
-  The panel slides open/closed via the outline button on the toolbar; the choice is remembered.
+- **A Markdown page you can read and write.** `.md` files open as a finished page: headings, nested
+  and ticked lists, quotes, tables, footnotes, coloured note boxes (`> [!TIP]`), highlights, sub-
+  and superscript, colour emoji, and links (http/https/mailto only), including **bare URLs**. Code
+  blocks are coloured, name their language and have a **copy button**. **Math** (`$x$`, `$$…$$`) and
+  **Mermaid diagrams** are drawn on your PC, in a separate process with a memory and time limit.
+  README "hero" sections written in raw HTML render properly, `<details>` sections open and close,
+  headings fold, and pictures stored alongside the file show in place. Web-hosted pictures show as
+  labeled chips until you press **"Load web images"** (HTTPS only, size-capped; off by default and
+  remembered). HTML `<video>` and `<audio>` tags show as **media cards**.
+  Markdown with headings also gets a **collapsible outline sidebar** that follows where you are.
+- **Edit Markdown right there.** Press **E** (or the pencil) and type into
+  the page itself: the `**` and `#` marks appear only around the caret. **`/`** opens a menu of
+  blocks, **`:`** finds emoji, and selecting text shows a small formatting bar. Enter continues
+  lists and quotes, Tab nests them, numbers keep counting, and tables grow with Tab and have their
+  own right-click menu. The usual Typora shortcuts work (Ctrl+B, Ctrl+1 to 6, Ctrl+K, Ctrl+T,
+  Ctrl+/ for the source, F8 to focus on one paragraph, F9 to keep the line in the middle).
+  **Ctrl+H** replaces, web pages paste as Markdown, pasted pictures are saved beside the file, and
+  Ctrl+Shift+E saves the document as a web page. **Ctrl+S** saves, keeping the file's encoding and
+  line endings; unsaved work is asked about on the way out and offered back after a crash. A file
+  changed by another program while you edit asks which version to keep.
+  **Spelling** is checked with Windows' own dictionaries while you edit: right-click an underlined
+  word for better ones, to add it to the dictionary or to ignore it. A handle beside each paragraph
+  **drags it elsewhere**; a click on it turns the block into another kind, duplicates or deletes it.
+  **Tables** have a handle on each row and column to drag it or open its menu, bars at the side and
+  foot that add one, and Alt+Up/Down to move a row. **Pictures** are resized by dragging their right
+  edge; the width is written as `<img width="…">`, and a picture back at its own size loses it.
+- **More for Markdown.** **Ctrl+P** goes to another Markdown file in the folder and the ones below
+  it, by name or by the words inside, and makes a new one when the name you type is free. **`[[`**
+  offers those files as a link while you write, and `[[#` the headings of this one. A document
+  opens where you left it, unless you had read it to the end. The **Aa** button (Ctrl+Shift+L) sets the page's colours
+  (the app's own, two light looks and two dark ones), letters, width and text size, and turns spelling on or off;
+  the choice is remembered. **Ctrl+Shift+P** saves the document as a **PDF** beside it, with math
+  and diagrams drawn in, printed on your PC with nothing fetched from the web. Click the word count
+  for characters and reading time.
 - **CSV/TSV/PSV column view**: spreadsheets-ish files render as a real gridded table (quoted
   fields, embedded commas/newlines, `;`-separated exports auto-detected, tab for `.tsv` and pipe
   for `.psv`), with a row-number column so you can keep your place, capped with a note for huge
   files.
+- **The default app for Markdown, if you want.** **Settings ▸ Quick preview** says which program `.md`
+  files open in, and **Use SageThumbs…** opens the default apps page in Windows, where you pick it
+  (Windows leaves that pick to you). The gear in a Markdown window offers the same. Nothing is
+  registered until you ask, and uninstalling takes it away. Without a trial or plan, a
+  double-clicked file asks Windows which other program to use, so it always opens.
 - **Find in the document with Ctrl+F**, in text, code, Markdown and CSV tables alike: a bar with a
   live match count, **Enter/F3** for the next hit and **Shift** for the previous, **Esc** to close.
   F3 reopens the last search without retyping it.
@@ -915,7 +936,8 @@ for good; it points at somewhere you have not looked, and is not a permanent bad
   microphone (with its level), **Pause**, a pen for drawing on the screen, start over, discard and
   **Stop**. **Open the trim window when done** shows the finished video, where the ends can be cut
   off and the rest saved as a new MP4 or an animated GIF (at most 15 frames a second and 960
-  pixels wide); the full recording is never changed. Start from the capture screen, the tray's **Record
+  pixels wide), at half speed up to four times as fast and with or without its sound; the full
+  recording is never changed. Start from the capture screen, the tray's **Record
   screen**, a custom action hotkey, or `SageThumbs2K.exe --record [x,y,w,h]`; the same again stops
   it. The file is H.264 video with AAC sound, made with Windows' own encoder. The control bar and
   the red frame are left out of the video on Windows 10 2004 and later. Needs the plan that

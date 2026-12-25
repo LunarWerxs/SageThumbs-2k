@@ -58,7 +58,7 @@ Extract the zip to its permanent folder and register the extension in **Settings
 | **Fit an attachment limit** | Right-click and choose **Compress to size** to target a file size. Use **Shrink for email** for preset dimensions. |
 | **Organize a folder** | Rename a selection with a pattern, sort files into folders, set a folder icon or combine pages into a PDF or CBZ comic. |
 | **Grab a color** | Choose **Pick color** to sample a pixel anywhere on your screen. |
-| **Check your work** | In Quick preview, browse photos, play audio or video, read email, inspect code and Markdown or search a PDF. |
+| **Check your work** | In Quick preview, browse photos, play audio or video, read email, inspect code, read and edit Markdown or search a PDF. |
 | **Reuse text from a picture** | Run OCR on a file or a screen selection. Correct recognized words before copying, or combine scans into a searchable PDF. |
 
 **Free for personal use** includes thumbnails, Explorer’s preview pane, conversion, resizing and file organization. Quick preview, screenshots and OCR each have a separate 14-day trial.

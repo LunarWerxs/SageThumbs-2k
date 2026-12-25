@@ -7,6 +7,69 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 8.0.0
+
+**TL;DR**
+
+**New**
+
+- **The Markdown page is rebuilt, and now you can write in it: open a `.md` file with Space and press E**
+- **Math, Mermaid diagrams, note boxes, footnotes and colour emoji in Markdown**
+- **Spelling, page colours and letters, PDF export and a file finder in Markdown**
+- **Edit tables, resize pictures and link notes right on the page**
+- **Make SageThumbs 2K the app your Markdown files open in, if you want**
+- **Select and move a screenshot area with the keyboard**
+- **`st2k batch --strict` tells a script when any file failed**
+
+**Changed**
+
+- **A new look for Quick preview**
+- **A new look for the screen recorder, and recordings saved slower or faster**
+- **The Convert window shows only the options that apply**
+- **Large PNG pictures need less than half the memory for a thumbnail**
+- **Shrinking a camera RAW photo no longer develops the whole photo first**
+
+**Fixed**
+
+- **Converted, resized and rotated photos keep their right colours**
+- **PDF pages convert, copy and print sharp**
+- **Removing metadata no longer leaves the location in a motion photo's video**
+- **A new badge colour shows on your files right away** ([#105](https://github.com/LunarWerxs/SageThumbs-2k/issues/105))
+- **More file types show their picture in the right-click menu**
+- **A recording that ends early says why, and is kept**
+- **See-through pictures print without black areas, and a PDF stays on its page**
+- **Find no longer skips the match you are on**
+- **Pressing Buy twice no longer loses the first purchase**
+- **Setting something back to its default now syncs to your other PCs**
+- **Fixed broken GitHub star functionality**
+
+**Everything in 8.0.0**
+
+- **A Markdown editor.** Open a `.md` file with Space, press **E** and type. The page stays a finished page; the marks (`**`, `#`) show only around the caret. Type `/` for a menu of blocks and `:` for emoji, or select text for a small formatting bar. Lists, quotes and tables continue by themselves, Ctrl+H replaces, Ctrl+/ shows the source, and Ctrl+Shift+E saves the document as a web page. Unsaved changes are asked about when you leave, and offered back if the PC goes down.
+- **A better Markdown page.** Math and Mermaid diagrams are drawn on your PC. GitHub's note boxes, footnotes, highlights, sub- and superscript, colour emoji and `<details>` sections work. Code blocks have a copy button, headings fold, and long documents open at once.
+- **Spelling, looks and files in the Markdown page.** Misspelled words get a red line while you write; right-click one for better words. Drag a paragraph by the handle beside it. **Ctrl+P** finds another Markdown file in the folder by name or by the words in it. The new **Aa** button sets the colours, letters, width and text size. Ctrl+Shift+P saves the document as a PDF, with its math and diagrams. The word count opens to show characters and reading time.
+- **Tables, pictures and links between notes.** Each table row and column has a handle to drag it or open its menu, and bars at the side and foot add one. Drag a picture's right edge to resize it. Type `[[` to link to another Markdown file in the folder, or `[[#` for a heading in this one. Ctrl+P also makes a new file when the name you type is free. A document opens where you left it, and typing in long files is faster.
+- **The default app for Markdown, if you want.** Settings ▸ Quick preview says which program `.md` files open in. **Use SageThumbs…** opens the default apps page in Windows, where you pick it. Nothing changes until you do.
+- **Screenshots from the keyboard.** Ctrl+A selects the screen the pointer is on. The arrow keys move the area, with Ctrl in bigger steps and with Shift to resize it.
+- **Command line.** `st2k batch --strict` fails when any file fails. A `--size` or `--resize` that is too large gives an error instead of a crash.
+- **Quick preview's new look.** The title shows the picture's or file's size and where you are in the folder. Windows and pictures fade in, buttons light up smoothly, the video bar shows the time under the pointer, zooming shows the percentage, and the find box has its own buttons and count. Files with no preview get a clear card with one button.
+- **The recorder's new look.** A tidy rounded bar, a countdown ring, a softer frame around the area, and a tidier trim window. The trim window can also save a recording at half speed up to four times as fast, with or without its sound.
+- **The Convert window.** It shows only the options that apply to the format and size you picked. A switched-off section is just its switch.
+- **Lighter thumbnails.** Large PNG pictures are made smaller while they are read. A 12-megapixel one needs about 24 MB of memory where it took 58. Small tiles of iPhone photos (HEIC) come from the small picture the phone stored, on a PC with no HEVC decoder of its own.
+- **Camera RAW, faster.** Shrinking a RAW photo uses the camera's own full picture when it is big enough, instead of developing the whole sensor.
+- **Right colours after a conversion.** Photos with an Adobe RGB, Display P3 or CMYK profile came out of Convert, Resize and Rotate with that profile applied twice. The files now look like the original.
+- **Sharp PDF pages.** Convert, Copy and Print used a small picture of the page. They now draw it at 2400 pixels, or at the size you ask for when that is larger.
+- **Motion photos.** Remove metadata now refuses a photo with a video attached, because the video can hold a location of its own. It used to clean the photo, leave the video and say it was done.
+- **Badge colours and other thumbnail settings.** Windows kept showing the old thumbnail until a file was moved or renamed. Saving a change now redraws them all, and Explorer stays open. **Refresh thumbnails** does the same.
+- **The right-click picture.** It was missing for many file types that have a thumbnail. It shows for them now.
+- **Recordings that end early.** If the screen is unplugged or changes size, or the disk cannot be written, the recording stops and says why. One that cannot be closed cleanly is kept instead of deleted.
+- **Quick preview, smaller things.** A PDF stays on its page when the file changes. A large CSV that is cut off says so. Pictures with see-through parts no longer print with black areas. The strip of PDF pages has a switch in Settings ▸ Quick preview.
+- **Find stays put.** Adding a letter to a search no longer skips the match you are on.
+- **Buying.** Pressing Buy again keeps the earlier purchase. If that one turns out to be paid, it is switched on and no second payment page opens.
+- **Settings sync.** A setting put back to its default now reaches your other PCs. A sync that arrives while Settings is open no longer replaces what you have changed and not saved.
+- **GitHub star.** Fixed the broken star functionality and rewrote it. The About window has a button for it, and a free copy may ask now and then.
+- **Licence and welcome window.** The welcome window says which features are paid and have a free trial. **Check now** no longer says the licence service cannot be reached when it was never asked.
+
 ## 7.1.0
 
 **TL;DR**
