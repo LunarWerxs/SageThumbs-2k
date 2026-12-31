@@ -466,6 +466,23 @@ trace behind.
 </details>
 
 <details>
+<summary><b>Does it update by itself?</b></summary>
+
+Yes, when it is installed in Program Files. A Windows task looks for a new version, checks that we
+signed it, and installs it while no SageThumbs window is open. Nothing appears and nothing of yours
+is closed. To be asked instead, open **Settings → Repair & updates** and turn off **Install new
+versions by itself**. On a shared PC one person turning it off is enough. Turning off
+**Automatically check for updates** stops both.
+
+For a whole company, set the DWORD `UpdateAutoInstall` to `0` under `HKLM\Software\SageThumbs2K`:
+that PC then installs nothing by itself, whatever its users choose.
+
+A portable copy, or one installed in another folder, tells you about a new version and leaves the
+rest to you.
+
+</details>
+
+<details>
 <summary><b>How do I uninstall?</b></summary>
 
 Open **Start**, search for **Uninstall SageThumbs 2K** and choose it. You can also use **Windows Settings → Apps → Installed apps → SageThumbs 2K → Uninstall**. Both remove the installed shell registrations. Windows can keep existing thumbnails. The optional cache reset at the next restart is off by default. Unattended uninstalls leave it off unless you pass `/RESETTHUMBCACHE`.

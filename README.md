@@ -2,15 +2,15 @@
 
 # SageThumbs 2K
 
-A Windows 11 and 10 shell extension that shows thumbnails for photos, camera RAW, Photoshop files, comics, ebooks, videos and 3D models in File Explorer. It covers 521 file types.
+A Windows 11 and 10 shell extension that shows thumbnails for photos, camera RAW, Photoshop files, comics, ebooks, videos and 3D models in File Explorer. It covers 548 file types.
 
 **[Download](https://github.com/LunarWerxs/SageThumbs-2k/releases/latest)** · [Website](https://sagethumbs.lunarwerx.com/) · [All formats](https://sagethumbs.lunarwerx.com/#formats) · [FAQ](#faq) · [Changelog](https://github.com/LunarWerxs/SageThumbs-2k/blob/main/docs/CHANGELOG.md)
 
-[![Release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver&color=2e7df6)](https://github.com/LunarWerxs/SageThumbs-2k/releases) [![Formats](https://img.shields.io/badge/formats-521-2e7df6)](https://sagethumbs.lunarwerx.com/#formats) [![Stars](https://img.shields.io/github/stars/LunarWerxs/SageThumbs-2k?color=f6b02e)](https://github.com/LunarWerxs/SageThumbs-2k/stargazers) [![SourceForge Rising Star](https://img.shields.io/badge/SourceForge-Rising_Star-ff6600)](https://sourceforge.net/projects/sagethumbs-2k/) [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
+[![Release](https://img.shields.io/github/v/release/LunarWerxs/SageThumbs-2k?sort=semver&color=2e7df6)](https://github.com/LunarWerxs/SageThumbs-2k/releases) [![Formats](https://img.shields.io/badge/formats-548-2e7df6)](https://sagethumbs.lunarwerx.com/#formats) [![Stars](https://img.shields.io/github/stars/LunarWerxs/SageThumbs-2k?color=f6b02e)](https://github.com/LunarWerxs/SageThumbs-2k/stargazers) [![SourceForge Rising Star](https://img.shields.io/badge/SourceForge-Rising_Star-ff6600)](https://sourceforge.net/projects/sagethumbs-2k/) [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
 
 ## TL;DR
 
-- **Thumbnails for 521 file types**, right in File Explorer.
+- **Thumbnails for 548 file types**, right in File Explorer.
 - **Convert, resize and organize** a whole selection from the right-click menu.
 - **Press Space** to look inside a photo, a PDF, an email, a video or source code without opening an app.
 - **Take screenshots, copy text out of pictures and pick a color** anywhere on the screen.
@@ -127,7 +127,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 <details>
 <summary>What changed in 7.0</summary>
 
-- **521 supported extensions — zero new dependencies.** Added pure-Rust decoders and previewers for **Bink 1 (`.bik`)** and **Smacker (`.smk`)** game video plus 22 creative, game-dev, and homebrew formats: Blizzard `.blp`, Unreal Engine `.uasset`, Adobe Substance 3D `.sbsar`, MagicaVoxel `.vox`, PaintTool SAI v2 `.sai2`, Figma `.fig`, PureRef `.pur`, Pyxel Edit `.pyxel`, Photoshop brushes `.abr`, Silhouette Studio `.studio3`, OpenImageIO `.tx`, Autodesk FLIC `.flc`, IES light profiles `.ies`, `.cube` LUTs, MuseScore `.mscz`, Standard MIDI `.mid`/`.midi`, Quake/GoldSrc/Doom `.wad`, Nintendo DS `.nds`, Switch `.nro`, 3DS `.3dsx`, and Sony PSP `.pbp`.
+- **548 supported extensions — zero new dependencies.** Added pure-Rust decoders and previewers for **Bink 1 (`.bik`)** and **Smacker (`.smk`)** game video plus 22 creative, game-dev, and homebrew formats: Blizzard `.blp`, Unreal Engine `.uasset`, Adobe Substance 3D `.sbsar`, MagicaVoxel `.vox`, PaintTool SAI v2 `.sai2`, Figma `.fig`, PureRef `.pur`, Pyxel Edit `.pyxel`, Photoshop brushes `.abr`, Silhouette Studio `.studio3`, OpenImageIO `.tx`, Autodesk FLIC `.flc`, IES light profiles `.ies`, `.cube` LUTs, MuseScore `.mscz`, Standard MIDI `.mid`/`.midi`, Quake/GoldSrc/Doom `.wad`, Nintendo DS `.nds`, Switch `.nro`, 3DS `.3dsx`, and Sony PSP `.pbp`.
 - **Tabbed Convert Studio and Resize Studio.** Redesigned dialogs with presets, single-dimension and custom resize, and a keep-aspect toggle.
 - **SFX & large-archive Quick preview.** Browse file listings inside PE self-extracting archives and multi-hundred-megabyte RAR/7z archives using seekable header reads.
 - **Sharper Clip Studio (`.clip`) previews.** Renders the full-resolution canvas when a file’s embedded `CanvasPreview` is downscaled, with stronger guards across ORA, XD, PDN, and preview-only formats.
@@ -149,7 +149,7 @@ Save up to 12 presets, recall them from the tray or turn on local capture histor
 
 | Feature | [SageThumbs 2K](https://sagethumbs.lunarwerx.com/#formats) | [Icaros](https://github.com/Xanashi/Icaros/releases/tag/v3.3.6) | [MysticThumbs](https://mysticcoder.net/MysticThumbsFormats) | [Original SageThumbs](https://sourceforge.net/projects/sagethumbs/) | [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/file-explorer) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Listed extensions | **521** ⭐ | 98 | 261 | 224 | 6 |
+| Listed extensions | **548** ⭐ | 98 | 261 | 224 | 6 |
 | Camera RAW extensions | **36** ⭐ | 0 | 35 | 29 | 0 |
 | Video frames · MKV | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Album art · FLAC | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -195,7 +195,7 @@ December 2026. We counted distinct filename extensions in each product’s own l
 <details>
 <summary>Every file type, by kind</summary>
 
-[Search all 521 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
+[Search all 548 extensions](https://sagethumbs.lunarwerx.com/#formats) or expand the groups below. A thumbnail may come from an embedded preview, cover art, a video frame or a rendered page.
 
 <details>
 <summary><b>Images, design, textures and 3D (340)</b> · PSD, PSB, HEIC, AVIF, EXR, SVG, PVR, STL</summary>
