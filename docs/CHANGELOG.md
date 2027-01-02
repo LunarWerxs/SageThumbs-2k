@@ -7,6 +7,31 @@ All notable user-facing changes to **SageThumbs 2K**. Newest first.
 > `export-release-notes.ps1`) takes everything under the exact `## <version>` heading as the
 > published release notes; this note is not part of what ships.
 
+## 8.2.0
+
+**TL;DR**
+
+**New**
+
+- **Microsoft Picture It! and PhotoDraw `.mix` files and FlashPix `.fpx` pictures get thumbnails**
+- **A switch hides the film edge Windows draws on videos** (#107)
+
+**Fixed**
+
+- **Your settings stay through updates, reinstalls and Settings Sync**
+- **Large Clip Studio `.clip` drawings convert at full size again** (#108)
+- **Resolution and running time stay readable on wide videos** (#107)
+- **HDR pictures no longer get a film edge** (#107)
+
+**Everything in 8.2.0**
+
+- **Microsoft Picture It! and PhotoDraw `.mix` files and FlashPix `.fpx` pictures get thumbnails.** Photos convert at full size; page layouts show the small preview saved in the file and cannot be converted.
+- **A switch hides the film edge Windows draws on videos** ([#107](https://github.com/LunarWerxs/SageThumbs-2k/issues/107)). Turn on **Hide the film edge Windows draws on videos** in **Settings → Appearance** (Advanced view). It is off by default.
+- **Your settings stay through updates, reinstalls and Settings Sync.** An emptied online copy no longer clears the settings on your PC, and a local copy brings them back when they go missing. Uninstalling keeps them too, unless you tick **Also delete my settings**.
+- **Large Clip Studio `.clip` drawings convert at full size again** ([#108](https://github.com/LunarWerxs/SageThumbs-2k/issues/108)). Folders, masks, clipping, offsets, fill layers, levels and tone curves are drawn, and blend modes have the right colours. A drawing that uses outlines, brightness and contrast or hue layers still converts from its smaller preview.
+- **Resolution and running time stay readable on wide videos** ([#107](https://github.com/LunarWerxs/SageThumbs-2k/issues/107)). They now sit inside the film edge Windows draws, clear of the format mark.
+- **HDR pictures no longer get a film edge** ([#107](https://github.com/LunarWerxs/SageThumbs-2k/issues/107)). This happened when another program had marked `.hdr` as video.
+
 ## 8.1.0
 
 **TL;DR**
